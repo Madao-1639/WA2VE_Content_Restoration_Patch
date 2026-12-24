@@ -1,0 +1,35 @@
+name: Offline Gates & Repo Hygiene
+
+on:
+  push:
+    branches:
+      - main
+      - "pre-release/**"
+  pull_request:
+    branches:
+      - main
+      - "pre-release/**"
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Repo hygiene (privacy & no shebang)
+        run: python script/checks/check_repo_hygiene.py
+
+      - name: Gate C - PC/PS3 official carrier map
+        run: python script/checks/check_pc_ps3_carrier.py
+
+      - name: P2 scope gate (offline)
+        run: python script/checks/check_pc_ps3_scope.py --offline
+
+      - name: P2 wrap-up gate (corpus & asset manifest)
+        run: python script/checks/check_p2_wrapup.py
