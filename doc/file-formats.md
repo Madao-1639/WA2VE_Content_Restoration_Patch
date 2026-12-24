@@ -36,14 +36,20 @@ Little-Endian 布局：
   - `+0x24` `u32 offset`
 - **语音实测（WA2 EE）**：`VOICE.PAK` 含 38,736 条 `.ogg`、`IC/VOICE.PAK` 含 7,271 条 `.ogg`（均未压缩，直接为 `OggS`），命名形如 `<场景号>_<序号>_<角色ID>.OGG`（如 `1002_0000_10.OGG`）。
 
-### 3. 脚本组织（`script.pak` / `IC/script.pak` / `ck-gal.pak`）
+### 3. 脚本组织与 `LSCR` 字节码（`script.pak` / `IC/script.pak` / `ck-gal.pak`）
+
+只读解析库：`tool/lscr.py`（纯 Python 标准库，已对 EE 全部 187 对剧本验证 100% 线性平铺、0 越界、全跳转目标落于 token 边界）。
 
 - EE `script.pak` 共 379 成员，已完整包含 IC + CC + Coda 全部 **187 对剧本（`.bnr` + `.txt`）**，另含 `GFLAG.dat`、`GlobalDebug.dat`、`Global.vrb`、`LFScriptFunc.fnc`、`LFScriptFuncEx.fnc`（`IC/script.pak` 的 65 个有效成员为其真子集）。
   - 编号分布：`1xxx`（IC）30 场、`2xxx`（CC）85 场、`3xxx`（Coda）57 场、`5xxx` 10 场、`9xxx` 1 场、命名脚本 4 场（`LF3`、`catch`、`catch2`、`catch3`）。
-- **代码与文本彻底分离**：
-  - `*.bnr`：魔数 `"LSCR"`，保存脚本字节码指令流与对文本表项的索引。实测 `script.pak` 与 `ck-gal.pak` 的 187 个 `.bnr` **逐字节 100% 相同**。
-  - `*.txt`：CP932 编码，以英文逗号 `,` 分隔的字符串表（包含资源名如 `mv01`、`sepia.AMP`、角色名、带 `\n` 与 `<R汉字|注音>` 的对白）。
-  - **CK-GAL 汉化文本编码注意**：`ck-gal.pak` 的 `.txt` 为兼容原版日文 exe 的 CP932 渲染，使用自定义字库码位映射（并非标准 GBK），提取其简体中文语料时须配合对应码表还原。
+  - 代码与文本彻底分离：实测 `script.pak` 与 `ck-gal.pak` 的 187 个 `.bnr` **逐字节 100% 相同**；`ck-gal.pak` 的 `.txt` 为兼容原版日文 exe 的 CP932 渲染，使用自定义字库码位映射（并非标准 GBK）。
+- **`*.txt` 字符串表**：CP932 编码，首尾均带 ASCII 逗号 `0x2C`，直接按字节 `0x2C` 切分即得到与 `.bnr` 中 `(3, X)` 索引严格一致的字段空间（含首尾空字段；CP932 尾字节恒 `>= 0x40`，无转义/引号）。全库 187 文件共 118,908 字段，118,534 处引用 0 越界。
+- **`*.bnr`（`LSCR` 32 位栈式字节码）**：
+  - 头部：`4B magic "LSCR"` + `u32 header_size (= 12 + 8 × label_count)` + `u32 label_count` + `label_count × (u32 label_id, u32 byte_offset)` + `8B padding`；代码流起于 `code_offset = header_size + 8`，全为 `u32` 对齐词法项。
+  - 词法项（`tag = words[pos]`）：`0` 控制流（`sub` 决定定长 2–6 words，特例 `sub=7` 为 `switch`，长 `4 + 2 × n` words；全部非零目标为文件内绝对字节偏移）；`1` 全局变量引用（2 words）；`2` 局部数组引用（2 words）；`3` 文本表索引（2 words）；`4` 引擎函数调用（2 words，操作数为函数 id）；`5` 立即数入栈（3 words：`subtype=3` i32 / `subtype=4` f32）；`6` RPN 运算符（2 words，`op=30` 为语句结束符）。
+  - 关键语义映射（实测 71,243 行槽）：`SLoad`/`SCall`（op `0`/`1`）为跨脚本跳转；`SetMessageE`（op `131`）为常规对白（70,793）；`SetMessage`/`SetMessage2`（op `130`/`133`）为段内暂停/系统文本（380）；`SetSelectMess`（op `208`）为选项条目（70 条 / 34 组）；`VI`（op `137`）设置语音场景号、`VV`/`VX`（op `138`/`139`）拼装 `SSSS_LLLL_CC.OGG`（全库 46,015 条语音指令命中归档 46,014 条，正篇 100% 命中，唯一未命中为测试脚本 `LF3` 合成参数）。
+- **`LFScriptFunc*.fnc` 函数签名表**：`u32 base_id`（`LFScriptFunc.fnc` 为 `0`、19 条；`LFScriptFuncEx.fnc` 为 `128`、111 条；合计 130 条）+ 若干定长 120 字节记录（`name[32], u32 flags, u32 return_type, u8 arg_types[16], i32 defaults[16]`）+ `argc` 字节 `,` 分隔符；`flags & 0xFF` 为参数数，`flags & 0x100` 为阻塞标记。
+- **`GFLAG.dat` 与 `Global.vrb`**：`GFLAG.dat` 为 `u32 count` + `count × (u32 index, char[256] cp932_name)`（62 条）；`Global.vrb` 为 CRLF 文本 CSV `type,name,init`（29 条全局变量）。
 
 ---
 
