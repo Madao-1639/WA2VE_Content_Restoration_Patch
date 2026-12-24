@@ -2,7 +2,7 @@
 
 本目录存放还原流水线的**声明式输入表**（对齐承载图、范围定案、共存配置、画面/语音判定表与语料）。表是产出端脚本的产物、消费端脚本的输入；修改结构时必须同步更新产出端、消费端与本索引。
 
-> **状态**：当前处于发售前预研阶段，尚未生成正式入库表。每张表落地时在此补充字段定义、生产者与消费方。
+> **状态**：当前处于发售前预研阶段，已落地 `pc_ps3_restore_scope.json` 与 `pc_ps3_carrier_map.json`（视基线可用性降级生成）。每张表落地时在此补充字段定义、生产者与消费方。
 
 ---
 
@@ -11,7 +11,7 @@
 | 表 | 阶段 | 用途 | 生产者 | 消费方 | 状态 |
 |---|---|---|---|---|---|
 | `pc_ps3_carrier_map.json` | 发售前 | PC 原版行 ↔ PS3 槽位的双锚点（语音/日文 LCS）对齐承载图 | `script/scan/align_pc_ps3.py` | `script/scope/` | ⬜ 脚本与闸已就绪；待纯净日文 PS3 `EBOOT.BIN` 补齐后生成正式表 |
-| `pc_ps3_restore_scope.json` | 发售前 | 本体（IC/CC/Coda）全年龄改动图谱与逐段语义定案（纯删 / 覆盖 / 独立新写共存候选） | `script/scope/` | 发售后 VE 差分核验、计划生成 | ⬜ 待构建 |
+| `pc_ps3_restore_scope.json` | 发售前 | 本体（IC/CC/Coda）全年龄改动图谱与逐段语义定案（纯删 / 覆盖 / 独立新写共存候选） | `script/scope/build_pc_ps3_scope.py` | `script/checks/check_pc_ps3_scope.py`、发售后 VE 差分核验与计划生成 | ✅ 已落地（1,057 / 1,057 候选区间闭合） |
 | `ve_carrier_map.json` | 发售后 | PC 原版行 ↔ WA2VE 槽位最终承载图（基于 PS3 基线快速校验增量） | `script/build/` | 计划生成、演出同步 | ⬜ 待发售 |
 | `restore_plan.json` | 发售后 | 逐脚本精确写回计划（插入区间、删除槽、接缝归一化点） | `script/build/` | 写盘器、验收闸 | ⬜ 待发售 |
 | `censor_map.json` | 发售后 | 同名图形冲突判定台账（区分和谐改画 / 裁切 / 无和谐高清重绘 / 噪声） | 图像比对 + 人工定案 | 资源写盘器、验收闸 | ⬜ 待发售 |
@@ -21,6 +21,15 @@
 ---
 
 ## 已落地表结构
+
+### `pc_ps3_restore_scope.json`
+
+- **生产者**：`script/scope/build_pc_ps3_scope.py`（消费 `tmp/diff_packets/index.json`、`tmp/diff_packets/<sid>.json` 与 `tmp/p2b_shards/{S,R}*_verdicts.json`，幂等复跑；同时生成 `tmp/p2_semantic_scope_report.md` 供人工审阅）。
+- **消费方**：`script/checks/check_pc_ps3_scope.py` 自动化验收闸；发售后 VE 差分核验、还原计划与共存路由生成。
+- **顶层字段**：`meta`（`schema`、`inputs`、187 共同剧本 = 83 零差异 + 104 候选的计数、`blocks_total`/`restore_blocks_total`/`restore_scripts_total`、`blocks_by_kind`/`blocks_by_verdict`/`blocks_by_action`、`chapters` 分章统计、`restore_media_totals`、`verdict_action_map` 与封闭枚举清单）、`zero_diff_scripts`（83 个零差异剧本编号）与 `scripts`（104 个候选剧本，按剧本编号索引）。
+- **单剧本字段**：`chapter`、`pc_rows`、`ps3_rows`、`blocks_total`、`verdict_counts`、`restore_blocks`、`restore_pc_rows`、`restore_media`（去重后的 `voices` / `cg_or_bg_events` / `bgm_se_events` 汇总）与 `blocks[]`。
+- **块字段**：`block_index`、`kind`（`voice_match_diff`/`diff_gap`/`pc_only`/`ps3_only`）、`pc_row_range`、`ps3_row_range`、`pc_row_count`、`ps3_row_count`、`verdict`、`censor_category`、`action`、`confidence`、`rationale`、`restore_required`；仅需还原区间（`pure_delete`/`overwrite_censor`/`coexist_candidate`/`relocated_or_partial`）附带 `pc_media`（PC 侧 `voices`、`cg_or_bg_events`、`bgm_se_events` 引用清单）。
+- **语义与枚举约束**：`verdict` 封闭 7 类且 `action` 严格映射；覆盖全部 1,057 个候选区间、零重复零遗漏；需还原区间非零且 IC / CC / Coda 三章均有覆盖；表内零本机绝对路径。
 
 ### `pc_ps3_carrier_map.json`
 
