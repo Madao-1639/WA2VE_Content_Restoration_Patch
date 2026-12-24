@@ -20,6 +20,8 @@ Standard library only; idempotent; writes zero local absolute paths.
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_right
+from collections import deque
 import json
 import os
 from pathlib import Path
@@ -32,6 +34,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tool.leafpak import KcapArchive, LacArchive
+from tool.lscr import iter_statements, parse_fnc, parse_lscr
 
 
 LOCAL_PATH_PATTERNS = [
@@ -48,6 +51,15 @@ BG_ARCHIVES = ("bak.pak", "IC/bak.pak")
 CG_ARCHIVES = ("grp.pak", "IC/grp.pak")
 MAGIC_KCAP = b"KCAP"
 MAGIC_LAC0 = b"LAC\x00"
+CG_CALL_FNS = ("V", "V2", "H", "H2")
+SCRIPT_ARCHIVE_CANDIDATES = ("script.pak", "IC/script.pak")
+FNC_MEMBER_NAMES = ("LFScriptFunc.fnc", "LFScriptFuncEx.fnc")
+MAX_ABSTRACT_DOMAIN = 64
+MAX_DATAFLOW_STEPS = 500000
+BINARY_OP_SYMBOLS = {16: "+", 17: "-", 18: "*", 19: "/", 20: "%", 21: "&", 22: "|"}
+COMPARE_OP_SYMBOLS = {8: "==", 9: "<", 10: ">", 11: "<=", 12: ">=", 13: "&&", 14: "||", 15: "!="}
+ASSIGN_OP_SYMBOLS = {0: "=", 1: "+=", 2: "-=", 3: "*=", 4: "/=", 5: "%=", 6: "&=", 7: "|="}
+COMPOUND_ASSIGN_BINARY = {1: 16, 2: 17, 3: 18, 4: 19, 5: 20, 6: 21, 7: 22}
 
 
 def fail(message: str) -> None:
@@ -259,11 +271,637 @@ def extract_params(kind: str, fn: str, args: list[Any]) -> dict[str, Any]:
     return params
 
 
+def abstract_binary(op: int, left: Any, right: Any) -> frozenset | None:
+    if not isinstance(left, frozenset) or not isinstance(right, frozenset):
+        return None
+    result: set[int] = set()
+    for a in left:
+        for b in right:
+            if op == 16:
+                value = a + b
+            elif op == 17:
+                value = a - b
+            elif op == 18:
+                value = a * b
+            elif op == 19:
+                if b == 0:
+                    return None
+                value = int(a / b)
+            elif op == 20:
+                if b == 0:
+                    return None
+                value = a - int(a / b) * b
+            elif op == 21:
+                value = a & b
+            elif op == 22:
+                value = a | b
+            else:
+                return None
+            result.add(value)
+            if len(result) > MAX_ABSTRACT_DOMAIN:
+                return None
+    return frozenset(result)
+
+
+def merge_abstract(left: Any, right: Any) -> frozenset | None:
+    if not isinstance(left, frozenset) or not isinstance(right, frozenset):
+        return None
+    merged = left | right
+    if len(merged) > MAX_ABSTRACT_DOMAIN:
+        return None
+    return merged
+
+
+def merge_states(left: dict, right: dict) -> dict:
+    merged: dict = {}
+    for key in set(left) | set(right):
+        # Unassigned local array elements read as 0 in the VM.
+        value_a = left.get(key, frozenset({0}))
+        value_b = right.get(key, frozenset({0}))
+        merged[key] = merge_abstract(value_a, value_b)
+    return merged
+
+
+def format_statement(tokens: list, fn_info: dict[int, tuple[str, int]]) -> str:
+    stack: list[str] = []
+
+    def pop() -> str:
+        return stack.pop() if stack else "?"
+
+    for tok in tokens:
+        if tok.kind == "push_int":
+            stack.append(str(tok.value))
+        elif tok.kind == "push_float":
+            stack.append(str(tok.value))
+        elif tok.kind == "text_ref":
+            stack.append(f"T{tok.value}")
+        elif tok.kind == "global_ref":
+            stack.append(f"G{tok.value}")
+        elif tok.kind == "local_array_ref":
+            stack.append(f"L{tok.value}")
+        elif tok.kind == "call":
+            name, argc = fn_info.get(tok.value, (f"fn{tok.value}", 0))
+            args = [pop() for _ in range(argc)]
+            args.reverse()
+            stack.append(f"{name}({', '.join(args)})")
+        elif tok.kind == "operator":
+            op = tok.value
+            if op == 30:
+                break
+            if op == 27:
+                index = pop()
+                target = pop()
+                stack.append(f"{target}[{index}]")
+            elif op in ASSIGN_OP_SYMBOLS:
+                value = pop()
+                target = pop()
+                stack.append(f"{target} {ASSIGN_OP_SYMBOLS[op]} {value}")
+            elif op in BINARY_OP_SYMBOLS:
+                right = pop()
+                left = pop()
+                stack.append(f"({left} {BINARY_OP_SYMBOLS[op]} {right})")
+            elif op in COMPARE_OP_SYMBOLS:
+                right = pop()
+                left = pop()
+                stack.append(f"({left} {COMPARE_OP_SYMBOLS[op]} {right})")
+            elif op == 23:
+                stack.append(f"(-{pop()})")
+            elif op == 24:
+                stack.append(f"(!{pop()})")
+            elif op == 25:
+                stack.append(f"{pop()}++")
+            elif op == 26:
+                stack.append(f"{pop()}--")
+            else:
+                stack.append(f"op{op}")
+    return "; ".join(stack)
+
+
+def primary_control(tokens: list):
+    for tok in tokens:
+        if tok.kind == "control" and tok.sub in (0, 1, 2, 4, 5, 7, 8, 10, 12):
+            return tok
+    return None
+
+
+class ScriptStaticAnalysis:
+    """Static reachable-domain analysis for dynamic CG variants in PC ``.bnr``.
+
+    Opens the read-only PC script archive, parses each involved script's LSCR
+    program, builds a statement-level CFG from the control tokens and runs a
+    forward abstract interpretation tracking finite integer domains of local
+    array elements (unassigned elements read as 0, matching the VM). Dynamic
+    variant arguments of CG calls are captured at their call site together
+    with the assignment provenance that produced the domain.
+    """
+
+    def __init__(self, ee_dir: Path) -> None:
+        self._archives: list[KcapArchive] = []
+        for rel in SCRIPT_ARCHIVE_CANDIDATES:
+            path = ee_dir / rel
+            if not path.is_file():
+                continue
+            try:
+                self._archives.append(KcapArchive(path))
+            except ValueError:
+                continue
+        self.fn_info: dict[int, tuple[str, int]] = {}
+        for archive in self._archives:
+            for member in FNC_MEMBER_NAMES:
+                entry = archive.get(member)
+                if entry is None:
+                    continue
+                try:
+                    for fn in parse_fnc(archive.read_entry(entry)):
+                        self.fn_info[fn.func_id] = (fn.name, fn.argc)
+                except ValueError:
+                    continue
+        self._scripts: dict[str, dict[str, Any] | None] = {}
+
+    def close(self) -> None:
+        for archive in self._archives:
+            archive.close()
+        self._archives = []
+
+    def _read_member(self, member: str) -> bytes | None:
+        for archive in self._archives:
+            entry = archive.get(member)
+            if entry is not None:
+                return archive.read_entry(entry)
+        return None
+
+    def _set_select_counts(self, stmts: list[list]) -> dict[int, int]:
+        def call_names(stmt: list) -> set[str]:
+            return {
+                self.fn_info.get(tok.value, ("", 0))[0]
+                for tok in stmt
+                if tok.kind == "call"
+            }
+
+        counts: dict[int, int] = {}
+        for index, stmt in enumerate(stmts):
+            if "SetSelect" not in call_names(stmt):
+                continue
+            count = 0
+            back = index - 1
+            while back >= 0 and "SetSelectMess" in call_names(stmts[back]):
+                count += 1
+                back -= 1
+            if count:
+                counts[index] = count
+        return counts
+
+    def _eval_statement(
+        self, stmt: list, state: dict, option_count: int | None
+    ) -> tuple[list[tuple[str, list[Any]]], list[tuple[tuple[int, int], Any]]]:
+        stack: list[Any] = []
+        calls: list[tuple[str, list[Any]]] = []
+        assignments: list[tuple[tuple[int, int], Any]] = []
+
+        def pop() -> Any:
+            return stack.pop() if stack else None
+
+        def deref(value: Any) -> Any:
+            if isinstance(value, tuple) and len(value) == 3 and value[0] == "ref":
+                arr_index = value[1]
+                elems = value[2] if isinstance(value[2], frozenset) else frozenset({0})
+                result: frozenset | None = frozenset()
+                for elem in sorted(elems):
+                    current = state.get((arr_index, elem), frozenset({0}))
+                    result = merge_abstract(result, current) if result is not None else None
+                    if result is None:
+                        return None
+                return result
+            if isinstance(value, frozenset):
+                return value
+            return None
+
+        for tok in stmt:
+            kind = tok.kind
+            if kind == "push_int":
+                stack.append(frozenset({tok.value}))
+            elif kind == "push_float":
+                stack.append(None)
+            elif kind in ("text_ref", "global_ref"):
+                stack.append(None)
+            elif kind == "local_array_ref":
+                stack.append(("ref", tok.value, None))
+            elif kind == "call":
+                name, argc = self.fn_info.get(tok.value, (f"fn{tok.value}", 0))
+                args = [deref(pop()) for _ in range(argc)]
+                args.reverse()
+                calls.append((name, args))
+                if name == "SetSelect":
+                    if option_count:
+                        stack.append(frozenset(range(option_count)))
+                    else:
+                        stack.append(None)
+                else:
+                    stack.append(None)
+            elif kind == "operator":
+                op = tok.value
+                if op == 30:
+                    stack.clear()
+                elif op == 27:
+                    index = deref(pop())
+                    target = pop()
+                    if (
+                        isinstance(target, tuple)
+                        and len(target) == 3
+                        and target[0] == "ref"
+                        and target[2] is None
+                        and isinstance(index, frozenset)
+                    ):
+                        stack.append(("ref", target[1], index))
+                    else:
+                        stack.append(None)
+                elif op in ASSIGN_OP_SYMBOLS:
+                    value = deref(pop())
+                    target = pop()
+                    if (
+                        isinstance(target, tuple)
+                        and len(target) == 3
+                        and target[0] == "ref"
+                    ):
+                        arr_index = target[1]
+                        elems = (
+                            target[2]
+                            if isinstance(target[2], frozenset)
+                            else frozenset({0})
+                        )
+                        if op == 0:
+                            if isinstance(value, frozenset) and len(value) > MAX_ABSTRACT_DOMAIN:
+                                value = None
+                            for elem in sorted(elems):
+                                state[(arr_index, elem)] = value
+                                assignments.append(((arr_index, elem), value))
+                        else:
+                            bin_op = COMPOUND_ASSIGN_BINARY[op]
+                            for elem in sorted(elems):
+                                current = state.get((arr_index, elem), frozenset({0}))
+                                new_value = abstract_binary(bin_op, current, value)
+                                state[(arr_index, elem)] = new_value
+                                assignments.append(((arr_index, elem), new_value))
+                elif op in (25, 26):
+                    target = pop()
+                    delta = frozenset({1}) if op == 25 else frozenset({-1})
+                    if (
+                        isinstance(target, tuple)
+                        and len(target) == 3
+                        and target[0] == "ref"
+                    ):
+                        elems = (
+                            target[2]
+                            if isinstance(target[2], frozenset)
+                            else frozenset({0})
+                        )
+                        for elem in sorted(elems):
+                            current = state.get((target[1], elem), frozenset({0}))
+                            new_value = abstract_binary(16, current, delta)
+                            state[(target[1], elem)] = new_value
+                            assignments.append(((target[1], elem), new_value))
+                elif op in BINARY_OP_SYMBOLS:
+                    right = deref(pop())
+                    left = deref(pop())
+                    stack.append(abstract_binary(op, left, right))
+                elif op in COMPARE_OP_SYMBOLS:
+                    pop()
+                    pop()
+                    stack.append(None)
+                elif op == 23:
+                    value = deref(pop())
+                    if isinstance(value, frozenset):
+                        stack.append(frozenset(-v for v in value))
+                    else:
+                        stack.append(None)
+                elif op == 24:
+                    pop()
+                    stack.append(None)
+                else:
+                    pop()
+                    pop()
+                    stack.append(None)
+        return calls, assignments
+
+    def _analyze_script(self, script_id: str) -> dict[str, Any] | None:
+        if script_id in self._scripts:
+            return self._scripts[script_id]
+        result: dict[str, Any] | None = None
+        raw = self._read_member(f"{script_id}.bnr")
+        if raw is not None:
+            try:
+                program = parse_lscr(raw)
+            except ValueError:
+                program = None
+            if program is not None:
+                stmts = list(iter_statements(program.tokens))
+                result = self._build_script_model(program, stmts)
+        self._scripts[script_id] = result
+        return result
+
+    def _build_script_model(self, program, stmts: list[list]) -> dict[str, Any] | None:
+        if not stmts:
+            return None
+        starts = [stmt[0].offset for stmt in stmts]
+        count = len(stmts)
+
+        def index_for_target(offset: int) -> int | None:
+            idx = bisect_right(starts, offset) - 1
+            if idx < 0:
+                idx = 0
+            if idx >= count:
+                return None
+            # A target on the statement's trailing OP30 is a no-op end marker:
+            # execution continues at the next statement.
+            last_offset = stmts[idx][-1].offset
+            if offset > last_offset and idx + 1 < count:
+                return idx + 1
+            if offset == last_offset and idx + 1 < count and stmts[idx][-1].value == 30:
+                return idx + 1
+            return idx
+
+        controls = [primary_control(stmt) for stmt in stmts]
+        else_end: dict[int, int] = {}
+        if_stack: list[dict[str, int]] = []
+        for index in range(count):
+            offset = starts[index]
+            while if_stack and if_stack[-1]["end"] <= offset:
+                if_stack.pop()
+            ctrl = controls[index]
+            if ctrl is None:
+                continue
+            if ctrl.sub == 2 and len(ctrl.operands) >= 2:
+                if_stack.append(
+                    {"end": ctrl.operands[1], "else": ctrl.operands[0]}
+                )
+            elif ctrl.sub == 4 and if_stack:
+                else_end[index] = if_stack[-1]["end"]
+
+        successors: list[list[int]] = []
+        for index in range(count):
+            ctrl = controls[index]
+            nxt = index + 1 if index + 1 < count else None
+            succ: list[int] = []
+            if ctrl is None:
+                if nxt is not None:
+                    succ.append(nxt)
+            elif ctrl.sub == 1:
+                pass
+            elif ctrl.sub == 2 and len(ctrl.operands) >= 2:
+                if nxt is not None:
+                    succ.append(nxt)
+                else_addr, end_addr = ctrl.operands[0], ctrl.operands[1]
+                target_off = else_addr + 8 if else_addr else end_addr
+                target = index_for_target(target_off)
+                if target is not None:
+                    succ.append(target)
+            elif ctrl.sub == 4:
+                end = else_end.get(index)
+                if end is not None:
+                    target = index_for_target(end)
+                    if target is not None:
+                        succ.append(target)
+                elif nxt is not None:
+                    succ.append(nxt)
+            elif ctrl.sub == 12:
+                target = index_for_target(ctrl.operands[0])
+                if target is not None:
+                    succ.append(target)
+            elif ctrl.sub in (5, 7):
+                offsets: list[int] = []
+                if ctrl.sub == 5:
+                    offsets = list(ctrl.operands[:4])
+                else:
+                    switch_n = ctrl.operands[0]
+                    payload = ctrl.operands[1:]
+                    offsets = [
+                        payload[i] for i in range(0, 2 * switch_n, 2)
+                    ]
+                    if len(payload) > 2 * switch_n:
+                        offsets.append(payload[2 * switch_n])
+                for off in offsets:
+                    if off == 0:
+                        continue
+                    target = index_for_target(off)
+                    if target is not None:
+                        succ.append(target)
+                if nxt is not None:
+                    succ.append(nxt)
+            elif ctrl.sub == 10:
+                pass
+            else:
+                if nxt is not None:
+                    succ.append(nxt)
+            deduped: list[int] = []
+            for item in succ:
+                if item not in deduped:
+                    deduped.append(item)
+            successors.append(deduped)
+
+        entry_offset = None
+        for label in program.labels:
+            if label.label_id == 0:
+                entry_offset = label.offset
+                break
+        if entry_offset is None:
+            entry_offset = starts[0]
+        entry_index = index_for_target(entry_offset)
+        if entry_index is None:
+            return None
+
+        option_counts = self._set_select_counts(stmts)
+        in_states: list[dict | None] = [None] * count
+        in_states[entry_index] = {}
+        work = deque([entry_index])
+        steps = 0
+        while work:
+            steps += 1
+            if steps > MAX_DATAFLOW_STEPS:
+                return None
+            index = work.popleft()
+            state = dict(in_states[index])
+            self._eval_statement(stmts[index], state, option_counts.get(index))
+            for target in successors[index]:
+                prev = in_states[target]
+                if prev is None:
+                    in_states[target] = dict(state)
+                    work.append(target)
+                else:
+                    merged = merge_states(prev, state)
+                    if merged != prev:
+                        in_states[target] = merged
+                        work.append(target)
+
+        captures: dict[int, list[tuple[str, list[Any]]]] = {}
+        assignment_log: dict[int, list[tuple[tuple[int, int], Any]]] = {}
+        for index, state in enumerate(in_states):
+            if state is None:
+                continue
+            work_state = dict(state)
+            calls, assignments = self._eval_statement(
+                stmts[index], work_state, option_counts.get(index)
+            )
+            if calls:
+                captures[index] = calls
+            if assignments:
+                assignment_log[index] = assignments
+
+        return {
+            "starts": starts,
+            "statements": stmts,
+            "captures": captures,
+            "assignment_log": assignment_log,
+            "option_counts": option_counts,
+        }
+
+    def _slot_assignments(
+        self, model: dict[str, Any], slot: tuple[int, int]
+    ) -> list[dict[str, Any]]:
+        records: list[dict[str, Any]] = []
+        for index in sorted(model["assignment_log"]):
+            for assigned_slot, value in model["assignment_log"][index]:
+                if assigned_slot != slot:
+                    continue
+                records.append(
+                    {
+                        "pc_offset": model["starts"][index],
+                        "expression": format_statement(
+                            model["statements"][index], self.fn_info
+                        ),
+                        "values": sorted(value) if isinstance(value, frozenset) else None,
+                        "option_count": model["option_counts"].get(index),
+                    }
+                )
+        return records
+
+    def resolve_variant(
+        self,
+        fn: str,
+        cg_id: int,
+        locations: list[tuple[str, int]],
+        archive_names: dict[str, dict[str, str]],
+    ) -> dict[str, Any] | None:
+        if not locations:
+            return None
+        domains: set[int] = set()
+        notes: list[str] = []
+        for script_id, pc_offset in locations:
+            model = self._analyze_script(script_id)
+            if model is None:
+                return None
+            starts = model["starts"]
+            index = bisect_right(starts, pc_offset) - 1
+            if index < 0 or index >= len(starts):
+                return None
+            args = None
+            for call_name, call_args in model["captures"].get(index, []):
+                if call_name != fn or len(call_args) < 3:
+                    continue
+                if call_args[1] != frozenset({cg_id}):
+                    continue
+                args = call_args
+                break
+            if args is None or not isinstance(args[2], frozenset):
+                return None
+            variant_domain = args[2]
+            if len(variant_domain) > MAX_ABSTRACT_DOMAIN:
+                return None
+            domains |= variant_domain
+            if len(domains) > MAX_ABSTRACT_DOMAIN:
+                return None
+            # Locate local array slots referenced by the variant expression.
+            slots: list[tuple[int, int]] = []
+            stmt = model["statements"][index]
+            for pos in range(len(stmt) - 2):
+                tok = stmt[pos]
+                if (
+                    tok.kind == "local_array_ref"
+                    and stmt[pos + 1].kind == "push_int"
+                    and stmt[pos + 2].kind == "operator"
+                    and stmt[pos + 2].value == 27
+                ):
+                    slot = (tok.value, stmt[pos + 1].value)
+                    if slot not in slots:
+                        slots.append(slot)
+            if not slots:
+                return None
+            slot_parts: list[str] = []
+            for arr_index, elem_index in slots:
+                records = self._slot_assignments(model, (arr_index, elem_index))
+                if not records:
+                    return None
+                steps: list[str] = []
+                for record in records:
+                    step = record["expression"]
+                    if record["option_count"]:
+                        step += (
+                            " [SetSelect -> 0.."
+                            f"{record['option_count'] - 1} from "
+                            f"{record['option_count']} SetSelectMess registrations]"
+                        )
+                    values_text = (
+                        "{" + ", ".join(str(v) for v in record["values"]) + "}"
+                        if record["values"] is not None
+                        else "unknown"
+                    )
+                    steps.append(
+                        f"`{step}` @0x{record['pc_offset']:x} -> {values_text}"
+                    )
+                slot_parts.append(
+                    f"L{arr_index}[{elem_index}] reachable values "
+                    + "{"
+                    + ", ".join(str(v) for v in sorted(domains))
+                    + "} from "
+                    + "; ".join(steps)
+                )
+            notes.append(
+                f"{script_id}.bnr: "
+                + (" | ".join(slot_parts) if slot_parts else "no local slot")
+                + f"; variant arg evaluates to "
+                + "{"
+                + ", ".join(str(v) for v in sorted(variant_domain))
+                + "}"
+            )
+        prefix = "h" if fn in ("H", "H2") else "v"
+        base = f"{prefix}{cg_id:05d}"
+        candidates = [f"{base}{value}.tga" for value in sorted(domains)]
+        matched: list[str] = []
+        archives: set[str] = set()
+        missing: list[str] = []
+        for member in candidates:
+            hits = archives_containing(archive_names, CG_ARCHIVES, member)
+            if hits:
+                matched.append(member)
+                archives.update(hits)
+            else:
+                missing.append(member)
+        if missing:
+            return {
+                "resolved": False,
+                "resolution_note": (
+                    "static .bnr analysis resolved variant domain "
+                    f"{sorted(domains)} but members missing in grp archive: {missing}"
+                ),
+            }
+        return {
+            "resolved": True,
+            "matched_members": matched,
+            "archives": sorted(archives),
+            "resolution_note": (
+                "static .bnr local-array constant analysis: "
+                + " ; ".join(notes)
+                + f"; resolved exact grp members {matched}"
+            ),
+        }
+
+
 def resolve_cg_event(
     kind: str,
     fn: str,
     args: list[Any],
     archive_names: dict[str, dict[str, str]],
+    dynamic_analyzer: ScriptStaticAnalysis | None = None,
+    locations: list[tuple[str, int]] | None = None,
 ) -> dict[str, Any]:
     result: dict[str, Any] = {
         "status": "unresolved",
@@ -291,6 +929,21 @@ def resolve_cg_event(
         base = f"{prefix}{cg_id:05d}"
         candidates = find_any_members(archive_names, CG_ARCHIVES, base)
         result["candidate_members"] = candidates
+        if dynamic_analyzer is not None and locations:
+            resolved = dynamic_analyzer.resolve_variant(
+                fn, cg_id, locations, archive_names
+            )
+            if resolved is not None:
+                if resolved.get("resolved"):
+                    result.update(
+                        status="resolved",
+                        matched_members=resolved["matched_members"],
+                        archives=resolved["archives"],
+                        resolution_note=resolved["resolution_note"],
+                    )
+                    return result
+                result["resolution_note"] = resolved["resolution_note"]
+                return result
         result["resolution_note"] = (
             f"dynamic variant expression {variant!r}; base {base}* members exist "
             "but exact runtime variant requires manual audit"
@@ -494,7 +1147,7 @@ def resolve_bgm_se_event(
 
 def row_event_schedule(
     rows: list[dict[str, Any]],
-) -> dict[int, list[tuple[str, dict[str, Any], int]]]:
+) -> dict[int, list[tuple[str, dict[str, Any], int, int | None]]]:
     """Return row_idx -> [(event_key, core_event, time_mode_at_event)].
 
     ``SetTimeMode`` (effect kind) updates the active background time-of-day
@@ -504,7 +1157,7 @@ def row_event_schedule(
     time_mode = 0
     for row in rows:
         row_idx = row.get("row_idx")
-        events_here: list[tuple[str, dict[str, Any], int]] = []
+        events_here: list[tuple[str, dict[str, Any], int, int | None]] = []
         for event in row.get("media_events") or []:
             if event.get("fn") == "SetTimeMode" and event.get("kind") == "effect":
                 args = event.get("args") or []
@@ -515,7 +1168,7 @@ def row_event_schedule(
             if kind not in ("cg", "bg", "bgm", "se"):
                 continue
             core = event_core(event)
-            events_here.append((event_key(core), core, time_mode))
+            events_here.append((event_key(core), core, time_mode, event.get("pc_offset")))
         if events_here:
             schedule[row_idx] = events_here
     return schedule
@@ -526,6 +1179,7 @@ def build_manifest(
     pc_timeline: dict,
     archive_inventory: dict[str, dict],
     archive_names: dict[str, dict[str, str]],
+    dynamic_analyzer: ScriptStaticAnalysis | None = None,
 ) -> dict[str, Any]:
     if scope.get("schema") != "wa2_pc_ps3_restore_scope/v1":
         fail(f"unexpected scope schema: {scope.get('schema')!r}")
@@ -547,6 +1201,7 @@ def build_manifest(
     event_scripts: dict[str, set[str]] = {}
     event_blocks: dict[str, set[tuple[str, int]]] = {}
     event_meta: dict[str, dict[str, Any]] = {}
+    event_locations: dict[str, list[tuple[str, int]]] = {}
     event_time_modes: dict[str, set[int]] = {}
     event_occurrences: dict[str, int] = {}
     script_voices: dict[str, list[str]] = {}
@@ -605,13 +1260,17 @@ def build_manifest(
             observed_cg: set[str] = set()
             observed_bs: set[str] = set()
             for row_idx in indices:
-                for key, core, time_mode in schedule.get(row_idx, []):
+                for key, core, time_mode, pc_offset in schedule.get(row_idx, []):
                     kind = core["kind"]
                     if kind in ("cg", "bg"):
                         observed_cg.add(key)
                     else:
                         observed_bs.add(key)
                     event_meta.setdefault(key, core)
+                    if is_int(pc_offset):
+                        location = (script_id, pc_offset)
+                        if location not in event_locations.setdefault(key, []):
+                            event_locations[key].append(location)
                     event_scripts.setdefault(key, set()).add(script_id)
                     event_blocks.setdefault(key, set()).add((script_id, block_index))
                     event_time_modes.setdefault(key, set()).add(time_mode)
@@ -680,7 +1339,14 @@ def build_manifest(
             params = extract_params(kind, fn, args)
             if category == "cg_bg":
                 if kind == "cg":
-                    resolved = resolve_cg_event(kind, fn, args, archive_names)
+                    resolved = resolve_cg_event(
+                        kind,
+                        fn,
+                        args,
+                        archive_names,
+                        dynamic_analyzer=dynamic_analyzer,
+                        locations=event_locations.get(key, []),
+                    )
                 else:
                     resolved = resolve_bg_event(
                         fn,
@@ -1058,9 +1724,20 @@ def main() -> int:
 
     scope = load_json(ROOT / args.scope)
     pc_timeline = load_json(ROOT / args.pc_timeline)
-    archive_inventory, archive_names = scan_ee_archives(Path(args.ee_dir))
+    ee_dir = Path(args.ee_dir)
+    archive_inventory, archive_names = scan_ee_archives(ee_dir)
+    dynamic_analyzer = ScriptStaticAnalysis(ee_dir)
 
-    manifest = build_manifest(scope, pc_timeline, archive_inventory, archive_names)
+    try:
+        manifest = build_manifest(
+            scope,
+            pc_timeline,
+            archive_inventory,
+            archive_names,
+            dynamic_analyzer=dynamic_analyzer,
+        )
+    finally:
+        dynamic_analyzer.close()
     scan_local_paths(manifest, "asset manifest")
 
     corpus_index = None

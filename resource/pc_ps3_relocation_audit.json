@@ -1,0 +1,5506 @@
+{
+  "schema": "wa2_pc_ps3_relocation_audit/v1",
+  "meta": {
+    "generator": "script/scope/build_relocation_audit.py",
+    "inputs": {
+      "scope": "resource/pc_ps3_restore_scope.json",
+      "audit_shards_dir": "tmp/p2f_relocation_shards",
+      "shard_files": [
+        "G1.json",
+        "G2.json",
+        "G3.json",
+        "G4.json",
+        "G5.json",
+        "G6.json",
+        "G7.json"
+      ],
+      "timelines": [
+        "tmp/pc_ee_timeline.json",
+        "tmp/pc_ee_cn_timeline.json",
+        "tmp/ps3_jp_timeline.json"
+      ]
+    },
+    "blocks_total": 39,
+    "scripts_total": 14,
+    "scripts": [
+      "1012_030",
+      "2017",
+      "2031",
+      "2313",
+      "2402",
+      "2511",
+      "2513",
+      "3015",
+      "3901",
+      "3902",
+      "3904",
+      "3905",
+      "3906",
+      "3907"
+    ],
+    "relocation_types": [
+      "moved_earlier",
+      "moved_later",
+      "merged_into_neighbor",
+      "split_half_line",
+      "mixed_delete_and_retain"
+    ],
+    "relocation_type_counts": {
+      "moved_earlier": 11,
+      "moved_later": 9,
+      "merged_into_neighbor": 3,
+      "split_half_line": 6,
+      "mixed_delete_and_retain": 10
+    },
+    "totals": {
+      "pc_rows_to_insert": 460,
+      "pc_rows_already_carried": 33,
+      "ps3_rows_to_remove": 30,
+      "ps3_rows_to_keep": 35
+    },
+    "field_notes": {
+      "paired_blocks": "同剧本内与本块存在挪位/配对关系的块号（含本块自身）",
+      "relocation_type": "封闭枚举：moved_earlier / moved_later / merged_into_neighbor / split_half_line / mixed_delete_and_retain",
+      "pc_rows_to_insert": "还原时须从 PC 原版插回的精确 row_idx",
+      "pc_rows_already_carried": "PC 原行已无损存在于 PS3 保留位、无须重复插回的 row_idx",
+      "ps3_rows_to_remove": "为防读两遍或防半句残留而须删去的 PS3 row_idx",
+      "ps3_rows_to_keep": "该块内仍保留不动的 PS3 row_idx",
+      "line_mappings": "逐处挪位/合并/拆句的 PC 原行与 PS3 对应行关系",
+      "anti_dup_note": "防重复阅读与防半句截断结论"
+    },
+    "scope_meta_blocks_by_verdict_relocated_or_partial": 39
+  },
+  "blocks": [
+    {
+      "script_id": "1012_030",
+      "block_index": 43,
+      "chapter": "1xxx IC",
+      "kind": "ps3_only",
+      "censor_category": "relocated_dialogue",
+      "confidence": "medium",
+      "paired_blocks": [
+        43,
+        53,
+        55
+      ],
+      "relocation_type": "moved_earlier",
+      "pc_row_range": [],
+      "ps3_row_range": [
+        452,
+        454
+      ],
+      "pc_row_count": 0,
+      "ps3_row_count": 3,
+      "pc_rows_to_insert": [],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [
+        452,
+        453,
+        454
+      ],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 558,
+          "ps3_row_idx": 452,
+          "relation": "relocated_summary",
+          "note": "PC r558-566（かずさの苦鳴、旁白与喘息整段）在 PS3 被整段删去，仅由 PS3 r452「俺の隣で、かずさがすすり泣く。」一句概括替代；PC r558-567 由块 #45 在原位整行插回，故 PS3 r452 的概括句须删，否则同段读两遍"
+        },
+        {
+          "pc_row_idx": 564,
+          "ps3_row_idx": 452,
+          "relation": "relocated_rewrite",
+          "note": "PC r564「俺の体の下で、かずさが痛みと苦しみで悶える。」被挪到 PS3 r452 并软化为「俺の隣で、かずさがすすり泣く。」（删除性爱体位与痛苦描写）；PC r564 由块 #45 原位插回，PS3 r452 须删"
+        },
+        {
+          "pc_row_idx": 565,
+          "ps3_row_idx": 453,
+          "relation": "relocated_verbatim",
+          "note": "PC r565「だけど…」与 PS3 r453 日文逐字相同，系挪位复述；PC r565 由块 #45 原位插回，PS3 r453 须删以免同句读两遍"
+        },
+        {
+          "pc_row_idx": 567,
+          "ps3_row_idx": 454,
+          "relation": "relocated_near_verbatim",
+          "note": "PC r567「その表情は、なんだか痛々しいくらいに幸せそうで、俺の胸を締めつける。」几乎逐字挪到 PS3 r454（仅中文末句措辞略异）；PC r567 由块 #45 原位插回，PS3 r454 须删"
+        }
+      ],
+      "anti_dup_note": "本块无 PC 行；PS3 r452-454 是把 PC 后文 r564、r565、r567 的事后描写挪到此处并压缩改写（r453 与 PC r565 逐字相同、r454 与 PC r567 几乎逐字相同），而 PC r558-567 已由块 #45 在原位整行插回，故 r452-454 全部删除，插回后读序为 PS3 r455（PC r557）→ PC r558-567 → PS3 r456（PC r568），无同句读两遍也无半句残留。",
+      "audit_group": "G1"
+    },
+    {
+      "script_id": "1012_030",
+      "block_index": 53,
+      "chapter": "1xxx IC",
+      "kind": "diff_gap",
+      "censor_category": "relocated_dialogue",
+      "confidence": "medium",
+      "paired_blocks": [
+        43,
+        53,
+        55
+      ],
+      "relocation_type": "moved_earlier",
+      "pc_row_range": [
+        621,
+        621
+      ],
+      "ps3_row_range": [
+        510,
+        512
+      ],
+      "pc_row_count": 1,
+      "ps3_row_count": 3,
+      "pc_rows_to_insert": [
+        621
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [
+        510,
+        511,
+        512
+      ],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 621,
+          "ps3_row_idx": 510,
+          "relation": "censored_rewrite_in_place",
+          "note": "PC r621「抱きあって、絡みあって、睦みあって、そして泣きあって…」在 PS3 r510 同位被软化改写为「抱きしめて、キスをして、そして泣きあって…」，删去「絡みあって、睦みあって」并替换为「キスをして」，属净化改删而非无损承载，须插回 PC r621 原文并删 PS3 r510"
+        },
+        {
+          "pc_row_idx": 623,
+          "ps3_row_idx": 511,
+          "relation": "relocated_verbatim",
+          "note": "PC r623「俺たちは、最後の夜を…」被挪到 PS3 r511（早于 PC r622 所对应的 PS3 r513），日文与中文逐字相同；由块 #55 在 PC 原位插回 PC r623，故 PS3 r511 须删"
+        },
+        {
+          "pc_row_idx": 624,
+          "ps3_row_idx": 512,
+          "relation": "relocated_censored",
+          "note": "PC r624「お互いの肌のぬくもりを感じながら、眠った。」被挪到 PS3 r512 时删去「肌の」成为「お互いのぬくもりを感じながら」，抹去肌肤语境，非无损承载；由块 #55 原位插回 PC r624 原文，故 PS3 r512 须删"
+        }
+      ],
+      "anti_dup_note": "PS3 r510 是 PC r621 删去「絡みあって、睦みあって」的同位软化句，PS3 r511-512 是 PC 后文 r623-624 挪到 PC r622 对应行之前的复述（且 r512 删「肌の」），三行均不可保留；还原时插回 PC r621 原文替换 PS3 r510，并由块 #55 原位插回 PC r623-624，同时删除 PS3 r510-512，读序回到 PC 原序 r621→r622→r623→r624，无同句读两遍也无半句残留。",
+      "audit_group": "G1"
+    },
+    {
+      "script_id": "1012_030",
+      "block_index": 55,
+      "chapter": "1xxx IC",
+      "kind": "pc_only",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        43,
+        53,
+        55
+      ],
+      "relocation_type": "moved_earlier",
+      "pc_row_range": [
+        623,
+        624
+      ],
+      "ps3_row_range": [],
+      "pc_row_count": 2,
+      "ps3_row_count": 0,
+      "pc_rows_to_insert": [
+        623,
+        624
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 623,
+          "ps3_row_idx": 511,
+          "relation": "relocated_verbatim",
+          "note": "PC r623「俺たちは、最後の夜を…」在 PC 原位被删，PS3 已在 r511（块 #53，位于 PC r622 对应行 PS3 r513 之前）逐字复述；PS3 r511 在块 #53 判定删除，故 PC r623 须在原位整行插回，不再由 PS3 承载"
+        },
+        {
+          "pc_row_idx": 624,
+          "ps3_row_idx": 512,
+          "relation": "relocated_censored",
+          "note": "PC r624「絶対にしないって誓った後悔にまみれて、そして、お互いの肌のぬくもりを感じながら、眠った。」在 PS3 r512 被删去「肌の」成为「お互いのぬくもり」，属净化改删不得视为无损承载；PS3 r512 在块 #53 判定删除，故 PC r624 须原样原位插回"
+        }
+      ],
+      "anti_dup_note": "PC r623-624 在原位被删、内容被挪到 PS3 r511-512（r512 还删去「肌の」）；PS3 r511-512 已在块 #53 判定删除，故本块须原位插回 PC r623、r624 原文，还原后读序为 PC r622→r623→r624，既不与 PS3 保留行读两遍，也补回被删的「肌の」半句。",
+      "audit_group": "G1"
+    },
+    {
+      "script_id": "2017",
+      "block_index": 0,
+      "chapter": "2xxx CC",
+      "kind": "voice_match_diff",
+      "censor_category": "relocated_dialogue",
+      "confidence": "medium",
+      "paired_blocks": [
+        0,
+        1
+      ],
+      "relocation_type": "merged_into_neighbor",
+      "pc_row_range": [
+        162,
+        162
+      ],
+      "ps3_row_range": [
+        162,
+        162
+      ],
+      "pc_row_count": 1,
+      "ps3_row_count": 1,
+      "pc_rows_to_insert": [
+        162
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [
+        162
+      ],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 162,
+          "ps3_row_idx": 162,
+          "relation": "truncated_voice_echo",
+          "note": "PC r162 浜田台词「しかしこれ…／横綱あ○れにお○ぎりせん○いに、チー○お○きってなぁ…」（voice 2017_0102_30）在 PS3 r162 仅剩起句「しかしこれ…」，列举部分被移出，PS3 r162 为被截断的半句，须删"
+        },
+        {
+          "pc_row_idx": 162,
+          "ps3_row_idx": 163,
+          "relation": "relocated_into_neighbor_line",
+          "note": "PC r162 的列举内容（横綱あられ／おにぎりせんべい／チーおかき）被挪进 PS3 r163 松冈台词句首「あられにせんべいに、おかきって…。」，说话人由浜田变成松冈且去掉了打码口癖，不构成无损承载；随块 #1 删除 PS3 r163 并插回 PC r162 原文"
+        }
+      ],
+      "anti_dup_note": "PC r162 浜田完整列举在 PS3 r162 被截成「しかしこれ…」、列举部分被并入 PS3 r163 松冈台词，两处都不构成无损承载；还原时整行插回 PC r162（含 voice 2017_0102_30）并删除 PS3 r162，同时块 #1 插回 PC r163 并删除 PS3 r163 的合并句，避免「不过这些…」与列举内容读两遍。",
+      "audit_group": "G1"
+    },
+    {
+      "script_id": "2017",
+      "block_index": 1,
+      "chapter": "2xxx CC",
+      "kind": "voice_match_diff",
+      "censor_category": "relocated_dialogue",
+      "confidence": "medium",
+      "paired_blocks": [
+        0,
+        1
+      ],
+      "relocation_type": "merged_into_neighbor",
+      "pc_row_range": [
+        163,
+        163
+      ],
+      "ps3_row_range": [
+        163,
+        163
+      ],
+      "pc_row_count": 1,
+      "ps3_row_count": 1,
+      "pc_rows_to_insert": [
+        163
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [
+        163
+      ],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 163,
+          "ps3_row_idx": 163,
+          "relation": "merged_with_relocated_prefix",
+          "note": "PC r163 松冈「しかも全部お徳用…」在 PS3 r163 句首多出「あられにせんべいに、おかきって…。」（即 PC r162 浜田的列举被挪来合并），整行不再等于 PC 原文，须删除 PS3 r163 并插回 PC r163 原文"
+        },
+        {
+          "pc_row_idx": 162,
+          "ps3_row_idx": 163,
+          "relation": "relocated_prefix_source",
+          "note": "PS3 r163 句首的前缀源于块 #0 的 PC r162；块 #0 已判定原位插回 PC r162，若保留 PS3 r163 前缀则列举内容读两遍，故前缀须随 PS3 r163 一同删除"
+        }
+      ],
+      "anti_dup_note": "PS3 r163 句首「あられにせんべいに、おかきって…。」是 PC r162 被挪来的列举，块 #0 插回 PC r162 后若保留 PS3 r163 就会连读两遍列举；故 PS3 r163 整行删除、原位插回 PC r163 原文「しかも全部お徳用…」，与 PC r162 组合后完全等于 PC 原序，无重复也无半句残留。",
+      "audit_group": "G1"
+    },
+    {
+      "script_id": "2031",
+      "block_index": 21,
+      "chapter": "2xxx CC",
+      "kind": "voice_match_diff",
+      "censor_category": "relocated_dialogue",
+      "confidence": "medium",
+      "paired_blocks": [
+        21
+      ],
+      "relocation_type": "moved_earlier",
+      "pc_row_range": [
+        564
+      ],
+      "ps3_row_range": [
+        559
+      ],
+      "pc_row_count": 1,
+      "ps3_row_count": 1,
+      "pc_rows_to_insert": [
+        564
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [
+        559
+      ],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 564,
+          "ps3_row_idx": 559,
+          "relation": "displaced_by_relocated_line",
+          "note": "本块唯一 PC 行 r564 是雪菜喘息「んっ…んんっ…ん～っ！／んぷ…ちゅぷ、あ、はぁ、は、ぁ、ぁぁ…っ」（voice 2031_0394_02）；PS3 r559 占着同一语音格却写着 PC r566 的台词，PC r564 的喘息文本在 PS3 侧已彻底丢失，须整行插回"
+        },
+        {
+          "pc_row_idx": 566,
+          "ps3_row_idx": 559,
+          "relation": "relocated_copy_removed",
+          "note": "PS3 r559「ん、んく…んく…／ああ、春希くんのキスだぁ…嬉しい、嬉し…んっ」是 PC r566（voice 2031_0395_02）台词的删节版：少了「は、ぁぁ…」、末字「んくっ」压成「んっ」，整体被向前挪到 PC r564 的格子；块#22（pc 565-568／ps3 560-561，overwrite_with_pc）会把 PC r565-568 原位插回，保留 PS3 r559 必与插回的 PC r566 读两遍，故删除"
+        },
+        {
+          "pc_row_idx": 564,
+          "ps3_row_idx": null,
+          "relation": "voice_slot_realigned",
+          "note": "删除 PS3 r559 并插回 PC r564 后，语音 2031_0394_02 恢复配它的原始喘息文本（本块 pc_media 语音即 2031_0394_02.OGG），PC r566 的 2031_0395_02 则随块#22 归位，两条雪菜台词各只读一遍"
+        }
+      ],
+      "anti_dup_note": "插回 PC r564 的喘息、删除被挪来顶位的 PS3 r559（它其实是 PC r566 台词的删节副本），读序恢复为 PS3 r558「雪菜が何と言ったって…」→ PC r564 喘息 → 块#22 插回的 PC r565-568（含完整 PC r566）→ PS3 r560 起，全剧本内 2031_0394_02 与 2031_0395_02 两条雪菜台词各只读一遍，既无重复阅读也无半句截断。",
+      "audit_group": "G2"
+    },
+    {
+      "script_id": "2313",
+      "block_index": 30,
+      "chapter": "2xxx CC",
+      "kind": "diff_gap",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        30
+      ],
+      "relocation_type": "moved_later",
+      "pc_row_range": [
+        607,
+        644
+      ],
+      "ps3_row_range": [
+        343,
+        344
+      ],
+      "pc_row_count": 38,
+      "ps3_row_count": 2,
+      "pc_rows_to_insert": [
+        607,
+        608,
+        609,
+        610,
+        611,
+        612,
+        613,
+        614,
+        615,
+        616,
+        617,
+        618,
+        619,
+        620,
+        621,
+        622,
+        623,
+        624,
+        625,
+        626,
+        627,
+        628,
+        629,
+        630,
+        631,
+        632,
+        633,
+        634,
+        635,
+        636,
+        637,
+        638,
+        639,
+        640,
+        641,
+        642,
+        643,
+        644
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [
+        343,
+        344
+      ],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 607,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r607 小春喘息「ん～、んぅっ！／んっ、んっ、んっ…ん、ん～…んぅぅぅぅ…」（voice 2313_0409_03）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 608,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r608 旁白「そんな、痛々しい時間は、数秒だったのか数分だったのか数時間だったのか」：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 609,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r609 小春「んぅぅ…んむ…／ちゅ…ぷ、ぁ…は、はぁん…む、むぅぅ…んっ」（voice 2313_0410_03）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 610,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r610 旁白「やっと…」：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 611,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r611 旁白「ずっと激しく突かれたままの小春が、息も絶え絶えに、ゆっくり力を失っていく」：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 612,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r612 小春「はぁ、はぁ、はっ…／ひっ…ぅぅ…ふえぇぇぇ…っ」（voice 2313_0411_03）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 613,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r613 春希「そろそろ…俺」（voice 2313_0412_00）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 614,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r614 旁白「小春の波が引くのと入れ替わりに、俺の波が徐々に近づいてくる」：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 615,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r615 小春「せ、先輩…わたし…／こんな、ごめ…っ」（voice 2313_0413_03）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 616,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r616 春希「受け止めてくれよな…小春」（voice 2313_0414_00）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 617,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r617 小春「ごめんなさぁ…あ、あ…っ、／はぁぁ、あんっ、あっ、あぁぁ…っ」（voice 2313_0415_03）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 618,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r618 旁白「限界に近い俺を受け入れてる小春の表情は、後悔と違和感に彩られてた」：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 619,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r619 旁白「いつになったら、快感と至福に悶えてくれる日が訪れるのかな…」：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 620,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r620 小春「はぁぁっ、ああっ、あんっ、ん、ん…／わ、わたし…ひぅっ…」（voice 2313_0416_03）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 621,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r621 春希「あ、あ、あ…こ、小春…小春っ」（voice 2313_0417_00）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 622,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r622 小春「せ、先輩のが…おっきく…んんんっ！？」（voice 2313_0418_03）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 623,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r623 旁白「最後は、全てを繋げて…」：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 624,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r624 旁白「唇をぴったり合わせて、舌を奥まで絡めて、歯を、ぶつかるまで近づけて」：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 625,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r625 小春「く、くる…来ますよ、ね？」（voice 2313_0419_03）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 626,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r626 春希「ああ…もう」（voice 2313_0420_00）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 627,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r627 旁白「胸を合わせて、背中で腕を繋いで、お腹とお腹が汗で滑って」：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 628,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r628 小春「せ、先輩、せんぱい…っ、／わたしの…わたし、の…っ」（voice 2313_0421_03）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 629,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r629 旁白「小春の両脚は俺の腰に巻きつき、俺の膝は小春のお尻を支え、その中心は、一番深くまで繋がり…」：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 630,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r630 小春「あ、あ…あ～っ、／ああああああああああっ」（voice 2313_0422_03）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 631,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r631 春希「うあ…あぁぁぁっ」（voice 2313_0423_00）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 632,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r632 旁白「小春の胎内で、暴発した」：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 633,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r633 小春「あっ…あっ…あ～っ、／ふ、う、あ…あああああ…あぁぁぁぁ…んっ」（voice 2313_0424_03）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 634,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r634 旁白「全身を駆け巡る激しすぎる快感。紅く染まった肌から立ち上る芳醇な小春の香り」：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 635,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r635 小春「き、来まし、た…先輩…の…」（voice 2313_0425_03）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 636,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r636 春希「こ、はる…」（voice 2313_0426_00）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 637,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r637 旁白「思わず、壊してしまいたくなるくらいの愛しさを、必死で爪を隠して耐え切った」：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 638,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r638 小春「まだ…出てるの、わかります」（voice 2313_0427_03）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 639,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r639 旁白「薄い膜で隔てられている俺たちの繋がりは、それでも、こちらの情欲の発露を相手に伝えていた」：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 640,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r640 旁白「弾けた瞬間に俺のものに宿った熱と、彼女の胎内を押し拡げる勢いと、ほとばしった精液が、奥を叩く勢いによって」：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 641,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r641 春希「あ、はぁ…ぁ、ぁ…」（voice 2313_0428_00）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 642,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r642 小春「んっ…あ、はぁぁ…ぁぁぁぁ…／先輩…先輩…先輩ぃ…っ」（voice 2313_0429_03）：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 643,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r643 旁白「さっきまで傷つけていた俺の背中を、小春の両の手のひらが必死で撫でつける」：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 644,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_climax_row",
+          "note": "PC r644 旁白「繋がったまま、抱きあったまま、全身を重ね合わせ、体液と、体温と、体臭までも交換する」：PS3 侧射精高潮 H 段被整段清除，PS3 r341「驚き、開いてしまった小春の唇に…」之后直接跳到挪来的 r343-344，本行在 PS3 无任何对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 292,
+          "ps3_row_idx": 343,
+          "relation": "relocated_source_line_removed",
+          "note": "PS3 r343「俺たちの、三日間の同棲生活は、まだ始まったばかりだったのに…」是 PC r292 旁白的逐字回述（仅「俺たちの」措辞级微差），原文位置（块#4 的 pc 291-447／ps3 291-294）已被 PS3 删去；PC r292 归块#4 原位插回，保留 PS3 r343 必读两遍，故删除"
+        },
+        {
+          "pc_row_idx": 293,
+          "ps3_row_idx": 344,
+          "relation": "relocated_source_line_removed",
+          "note": "PS3 r344「まるで今生の別れのように、二人とも、最初から激しくお互いを求め合った」是 PC r293 旁白的逐字回述，被挪到 H 段结尾处；PC r293 归块#4 原位插回，保留 PS3 r344 必读两遍，故删除"
+        }
+      ],
+      "anti_dup_note": "本块区间 PC r607-644 共 38 行（21 条语音 2313_0409_03…2313_0429_03，PS3 侧全无该批语音）须整段插回；PS3 r343-344 只是 PC r292-293 被挪到 H 段结尾的副本（原位置由块#4 原位插回），必须删除，否则「三天的同居生活才刚开始／如同今生别离般互相追求」读两遍；删除后读序为 PS3 r342 → 插回的 PC r607-644 → PS3 r345「………」，无半句残留。",
+      "audit_group": "G2"
+    },
+    {
+      "script_id": "2313",
+      "block_index": 52,
+      "chapter": "2xxx CC",
+      "kind": "pc_only",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        52
+      ],
+      "relocation_type": "split_half_line",
+      "pc_row_range": [
+        1239,
+        1239
+      ],
+      "ps3_row_range": [],
+      "pc_row_count": 1,
+      "ps3_row_count": 0,
+      "pc_rows_to_insert": [],
+      "pc_rows_already_carried": [
+        1239
+      ],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 1239,
+          "ps3_row_idx": 925,
+          "relation": "carried_in_merged_line",
+          "note": "PC r1239「…一応、初めて渡す本命チョコなわけですし」是 PC r1238（voice 2313_0825_03）同一句台词被拆出的下半截（无语音、speaker 仍标小春）；PS3 r925 把整句并成一行「どうしてもバレンタイン当日に渡したかったんです。／…一応、初めて渡す本命チョコなわけですし」（中文「…因为，姑且是第一次送给喜欢的人的巧克力」亦逐字在内），下半句已无损落在 PS3 r925 内，故不插回"
+        },
+        {
+          "pc_row_idx": 1238,
+          "ps3_row_idx": 925,
+          "relation": "voice_line_merged_upper_half",
+          "note": "PC r1238（上半句，块#51 与 PS3 r925 配对保留）+ PC r1239（下半句，本块）共同构成 PS3 r925 这一行；块#51 判 no_action 保留 PS3 r925 整句，因此本块下半句只能判 already_carried，绝不单独插回，否则「因为，姑且是第一次送给喜欢的人的巧克力」读两遍"
+        }
+      ],
+      "anti_dup_note": "PS3 r925 已用一行完整承载 PC r1238 + r1239 的双行拆句，PC r1239 判为已承载不插回、本块无 PS3 行可删，读序中该台词只出现一次且是完整整句，不存在半句重复或截断。",
+      "audit_group": "G2"
+    },
+    {
+      "script_id": "2402",
+      "block_index": 4,
+      "chapter": "2xxx CC",
+      "kind": "diff_gap",
+      "censor_category": "relocated_dialogue",
+      "confidence": "medium",
+      "paired_blocks": [
+        4,
+        5,
+        11,
+        29,
+        31
+      ],
+      "relocation_type": "moved_earlier",
+      "pc_row_range": [
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209
+      ],
+      "ps3_row_range": [
+        202
+      ],
+      "pc_row_count": 7,
+      "ps3_row_count": 1,
+      "pc_rows_to_insert": [
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [
+        202
+      ],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 203,
+          "ps3_row_idx": null,
+          "relation": "dropped_in_ps3",
+          "note": "PC r203 千晶「んぅっ！？／ん、ん、ん～っ」（voice 2402_0110_04）是被删舌吻段首句，PS3 全文无对应行且语音号缺位，须整行插回"
+        },
+        {
+          "pc_row_idx": 204,
+          "ps3_row_idx": null,
+          "relation": "dropped_in_ps3",
+          "note": "PC r204 旁白「一回の量を聞いていなかったから、念のため、少し多めに服用する。」属被删段，PS3 无对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 205,
+          "ps3_row_idx": null,
+          "relation": "dropped_in_ps3",
+          "note": "PC r205 春希「んく…ん、んぅぅ…っ」（voice 2402_0111_00）PS3 侧无对应行、语音号缺位，须整行插回"
+        },
+        {
+          "pc_row_idx": 206,
+          "ps3_row_idx": null,
+          "relation": "dropped_in_ps3",
+          "note": "PC r206 千晶「ん～、んぅぅぅぅ～っ！／あ、あむっ、ひぅっ、ん、んむぅ…」（voice 2402_0112_04）PS3 侧无对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 207,
+          "ps3_row_idx": null,
+          "relation": "dropped_in_ps3",
+          "note": "PC r207 旁白「今度は、こっちから舌を入れ…音を立てて飲み込む。」整段被删，PS3 无对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 208,
+          "ps3_row_idx": null,
+          "relation": "dropped_in_ps3",
+          "note": "PC r208 春希「こう、か？」（voice 2402_0113_00）PS3 侧无对应行、语音号缺位，须整行插回"
+        },
+        {
+          "pc_row_idx": 209,
+          "ps3_row_idx": null,
+          "relation": "dropped_in_ps3",
+          "note": "PC r209 千晶「はぁ、はぁ、はぁぁ…そ、そう…こうやって休むの」（voice 2402_0114_04）PS3 侧无对应行，须整行插回"
+        },
+        {
+          "pc_row_idx": 214,
+          "ps3_row_idx": 202,
+          "relation": "relocated_earlier",
+          "note": "PS3 r202 与 PC r214 旁白「そうやって、人には適当なことばかり言って…お調子者の口をまた塞ぐ。」日文与中文逐字相同，是 PS3 为顶替被删的 r203-r209 把 PC 后文 r214 提前挪到此处；该句归属 #5 的 PC r214，保留 PS3 r202 就会与插回的 PC r214 读两遍、且原句位置被挪到 PC r210-r212 之前，故删除 PS3 r202，由 #5 按 PC 原位插回"
+        }
+      ],
+      "anti_dup_note": "PC r203-r209 七行在 PS3 既无对应行也无任何残片，整段插回；PS3 r202 是 PC r214 被提前挪来的顶替句，须删除以免与 #5 插回的 PC r214 读两遍，删后该槽位正好由 PC r203-r209 填补，读序恢复为 PS3 r201（PC r202）→ PC r203-r209 → PS3 r203（PC r210），不重句也不留半句。",
+      "audit_group": "G3"
+    },
+    {
+      "script_id": "2402",
+      "block_index": 5,
+      "chapter": "2xxx CC",
+      "kind": "pc_only",
+      "censor_category": "relocated_dialogue",
+      "confidence": "medium",
+      "paired_blocks": [
+        4,
+        5,
+        11,
+        29,
+        31
+      ],
+      "relocation_type": "moved_earlier",
+      "pc_row_range": [
+        213,
+        214
+      ],
+      "ps3_row_range": [],
+      "pc_row_count": 2,
+      "ps3_row_count": 0,
+      "pc_rows_to_insert": [
+        213,
+        214
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 213,
+          "ps3_row_idx": null,
+          "relation": "dropped_in_ps3",
+          "note": "PC r213 千晶「ん、んぅ…ぷぅ…あ、んむ…」（voice 2402_0118_04）属 H 湿吻喘息，PS3 侧无对应行、语音号缺位，须整行插回，落点在 PS3 r205（PC r212）之后、PS3 r206（PC r215）之前"
+        },
+        {
+          "pc_row_idx": 214,
+          "ps3_row_idx": 202,
+          "relation": "relocated_earlier",
+          "note": "PC r214 旁白被 PS3 提前挪到 PS3 r202 顶替被删的舌吻段，该提前副本已在 #4 判定删除；本行按 PC 原位（PC r213 之后、PC r215 之前）整行插回，与 #4 的 ps3_rows_to_remove 互补闭合"
+        }
+      ],
+      "anti_dup_note": "PC r213 是 PS3 完全缺位的 H 喘息句，PC r214 的 PS3 提前副本已在 #4 删除，本块只按 PC 原位插回 r213、r214，该句全程只读一遍，且 r213 后紧跟 r214 旁白，不留半句也不产生第二份副本。",
+      "audit_group": "G3"
+    },
+    {
+      "script_id": "2402",
+      "block_index": 11,
+      "chapter": "2xxx CC",
+      "kind": "diff_gap",
+      "censor_category": "relocated_dialogue",
+      "confidence": "medium",
+      "paired_blocks": [
+        4,
+        5,
+        11,
+        29,
+        31
+      ],
+      "relocation_type": "moved_later",
+      "pc_row_range": [
+        244,
+        245
+      ],
+      "ps3_row_range": [
+        221
+      ],
+      "pc_row_count": 2,
+      "ps3_row_count": 1,
+      "pc_rows_to_insert": [
+        244,
+        245
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [
+        221
+      ],
+      "line_mappings": [
+        {
+          "pc_row_idx": 244,
+          "ps3_row_idx": null,
+          "relation": "dropped_in_ps3",
+          "note": "PC r244 春希「千晶…千晶ぃ…っ」（voice 2402_0141_00）在 PS3 全文既无文本也无语音号，须整行插回，落点在 PS3 r221 之后、PS3 r222（PC r246「………」）之前"
+        },
+        {
+          "pc_row_idx": 245,
+          "ps3_row_idx": null,
+          "relation": "dropped_in_ps3",
+          "note": "PC r245 千晶「あ、あ、あ…ああぁぁぁ～っ！」（voice 2402_0142_04）高潮叫声在 PS3 全文缺位，须整行插回，紧随 PC r244 之后"
+        },
+        {
+          "pc_row_idx": 229,
+          "ps3_row_idx": 221,
+          "relation": "relocated_later",
+          "note": "PS3 r221「あまりにも腹が立つから、黙らせてやらないと気がすまない。」与 PC r229 旁白日文逐字相同（PS3 中文译法略异但同义），是 PC r229 被后移到 PS3 r218-r220（PC r241-r243「ち・あ・き♪／………千晶／うん…んぅっ！」）之后当接吻旁白使用；PC r229 不在本剧本任何 relocated 块的插回清单内，删掉 PS3 r221 会彻底丢失该原句，故保留不删、也不重复插回 PC r229"
+        }
+      ],
+      "anti_dup_note": "PC r244、r245 在 PS3 全文缺位故整行插回；同区间 PS3 r221 实为 PC r229 后移来的同句承接位，而 PC r229 未被任何块列入 pc_rows_to_insert，保留 PS3 r221 既不重复阅读也不丢失原句，插回 r244/r245 后与 PS3 r222 起的「………」序列自然续接，无半句残留。",
+      "audit_group": "G3"
+    },
+    {
+      "script_id": "2402",
+      "block_index": 29,
+      "chapter": "2xxx CC",
+      "kind": "voice_match_diff",
+      "censor_category": "relocated_dialogue",
+      "confidence": "medium",
+      "paired_blocks": [
+        4,
+        5,
+        11,
+        29,
+        31
+      ],
+      "relocation_type": "split_half_line",
+      "pc_row_range": [
+        1006
+      ],
+      "ps3_row_range": [
+        765
+      ],
+      "pc_row_count": 1,
+      "ps3_row_count": 1,
+      "pc_rows_to_insert": [
+        1006
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [
+        765
+      ],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 1006,
+          "ps3_row_idx": null,
+          "relation": "dropped_in_ps3",
+          "note": "PC r1006 千晶「あ、あ、あ…あぁ…っ」（被拉进被子时的喘息，voice 2402_0566_04）在 PS3 侧无对应文本，PS3 r765 虽沿用同一语音号 2402_0566_04 却装着别句内容，故 PC r1006 整行插回（PS3 r764「掴まれた手が、布団の中に引きずり込まれる。」之后）"
+        },
+        {
+          "pc_row_idx": 1010,
+          "ps3_row_idx": 765,
+          "relation": "split_half_line",
+          "note": "PS3 r765「や、やぁ～、もう、あはは…春希っ、春希ぃ…／ご、ごめ…ふあぁっ…え…い、いきなり…？」是 PC r1010 削掉首行喘息前缀「は、あ…ああああんっ、」并把句尾「いきなり、するのぉ…？」截成「いきなり…？」的半句残留（完整 PC r1010 归 #31 整行插回），须删除 PS3 r765 以免同一句读两遍并清掉半句截断"
+        }
+      ],
+      "anti_dup_note": "PC r1006 为 PS3 缺位句，整行插回；PS3 r765 只是 PC r1010 的截断半句（首行喘息前缀被削、句尾「するのぉ…？」被截），必须删除，完整 PC r1010 由 #31 按 PC 原位插回，两处互补闭合，既不会同句读两遍也不留半句。",
+      "audit_group": "G3"
+    },
+    {
+      "script_id": "2402",
+      "block_index": 31,
+      "chapter": "2xxx CC",
+      "kind": "voice_match_diff",
+      "censor_category": "relocated_dialogue",
+      "confidence": "medium",
+      "paired_blocks": [
+        4,
+        5,
+        11,
+        29,
+        31
+      ],
+      "relocation_type": "moved_earlier",
+      "pc_row_range": [
+        1010
+      ],
+      "ps3_row_range": [
+        771
+      ],
+      "pc_row_count": 1,
+      "ps3_row_count": 1,
+      "pc_rows_to_insert": [
+        1010
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [
+        771
+      ],
+      "line_mappings": [
+        {
+          "pc_row_idx": 1010,
+          "ps3_row_idx": 765,
+          "relation": "relocated_earlier",
+          "note": "PC r1010 完整句「は、あ…ああああんっ、／や、やぁ～、もう、あはは…春希っ、春希ぃ…／ご、ごめ…ふあぁっ…え…い、いきなり、するのぉ…？」在 PS3 已不存在，只以削掉首行喘息前缀、句尾截成「いきなり…？」的半句形式前移到 PS3 r765（该残句已在 #29 判定删除），故 PC r1010 按 PC 原位整行插回（PS3 r766「今になって必死になるなら…馬鹿野郎。」之前）"
+        },
+        {
+          "pc_row_idx": 1016,
+          "ps3_row_idx": 771,
+          "relation": "lossless_carrier",
+          "note": "PS3 r771「ううん…／昨日よりも、もっと凄かったよ？」与 PC r1016 日文逐字相同、中文一致，只因 PS3 把该场景语音号整体前移两位（PC r1016 的 2402_0570_04 在 PS3 被 2402_0568_04 顶替）才与本块 PC r1010 撞号配对，实为 PC r1016 的无损承载位，保留不删也不再插回 PC r1016"
+        }
+      ],
+      "anti_dup_note": "PC r1010 在 PS3 仅剩的截断半句副本（PS3 r765）已在 #29 删除，故本块按 PC 原位插回完整 r1010 不会读两遍也不会留半句；PS3 r771 实为 PC r1016 的无损承载位（语音号前移造成的误配对），保留不动，配对判定与 #29 一致闭合。",
+      "audit_group": "G3"
+    },
+    {
+      "script_id": "2511",
+      "block_index": 12,
+      "chapter": "2xxx CC",
+      "kind": "diff_gap",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        12
+      ],
+      "relocation_type": "mixed_delete_and_retain",
+      "pc_row_range": [
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398
+      ],
+      "ps3_row_range": [
+        113,
+        114
+      ],
+      "pc_row_count": 282,
+      "ps3_row_count": 2,
+      "pc_rows_to_insert": [
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396
+      ],
+      "pc_rows_already_carried": [
+        397,
+        398
+      ],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [
+        113,
+        114
+      ],
+      "line_mappings": [
+        {
+          "pc_row_idx": 117,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r117 春希「………」（voice 2511_0050_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 118,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r118 麻理「はぁ、はぁぁ…／こ、これが、北原の…」（voice 2511_0051_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 119,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r119 旁白「明らかにいつもより激しく興奮している麻理さんに、床の上に押し倒され、そのまま押さえつけられた」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 120,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r120 旁白「やっぱり慣れない手つきだったけど、必死でズボンを脱がせ、俺のものを剥き出しにさせ…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 121,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r121 旁白「そして今、激しく吐息を吹きかけ、俺の興奮をも煽っていく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 122,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r122 旁白「目の前に拡がる、ストッキングに覆われた麻理さんの下半身も、そこから漂う温もりや匂いも…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 123,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r123 麻理「い、行く、ぞ…」（voice 2511_0052_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 124,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r124 春希「っ…」（voice 2511_0053_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 125,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r125 旁白「熱い息がどんどん勢いを増し、先端にぬめりが触れたとき、俺のものは…天を向いていき…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 126,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r126 麻理「ん…っ」（voice 2511_0054_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 127,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r127 春希「～～～っ！」（voice 2511_0055_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 128,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r128 旁白「麻理さんの口の中に、刺さっていく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 129,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r129 麻理「んんんんんっ！／あ、あむっ、む～っ…」（voice 2511_0056_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 130,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r130 春希「あ、い、くぅっ！」（voice 2511_0057_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 131,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r131 麻理「ぷぁっ！？／あ、あ………すまん」（voice 2511_0058_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 132,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r132 旁白「収まったかと思った瞬間、いきなり鋭い痛みが茎を直撃し、思わず体ごと跳ね上がった」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 133,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r133 旁白「…麻理さんが、全然歯を隠していなかったから」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 134,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r134 麻理「え、えと…大丈夫、か？」（voice 2511_0059_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 135,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r135 春希「は、はい…／一度だけなら」（voice 2511_0060_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 136,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r136 麻理「き、気を付けるよ。／それじゃ、その…また」（voice 2511_0061_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 137,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r137 春希「っ…」（voice 2511_0062_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 138,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r138 麻理「ん…んむ…」（voice 2511_0063_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 139,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r139 春希「ふぁ…ぁ…」（voice 2511_0064_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 140,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r140 旁白「今度はゆっくりと柔らかく含むと、最初は亀頭だけを口の中で転がす」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 141,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r141 麻理「ふ、んぅ…ちゅぷ…ん、くぷ…／ちゅぅぅ…は、あむ、ん、んく…」（voice 2511_0065_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 142,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r142 春希「あ、あ、あ…」（voice 2511_0066_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 143,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r143 旁白「まだ前歯が筋の裏に当たるけれど、その感覚もいい意味での刺激に繋がっている」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 144,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r144 麻理「れろ…ん、ちゅ…あむ、く、くぅぅ…／は、あ、んむ…ん、く…ぁぁむ…」（voice 2511_0067_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 145,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r145 旁白「麻理さんの、ワインで温められた舌が、カチカチに固まった俺の先端をゆっくりと舐め回し、唾液をまぶしていく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 146,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r146 旁白「先端の割れ目を舌で押さえつけたり、舌の裏側と裏筋を合わせて左右にこすったり…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 147,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r147 旁白「そんなふうに好意的に解釈してしまうのは、彼女にとって失礼なのか、それとも…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 148,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r148 麻理「ん、んふぅ…ふ、あ、あぁぁ…／ちゅ、ん、んく…じゅるる…は、ぁんっ」（voice 2511_0068_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 149,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r149 春希「あ、う、ぅぁ…っ」（voice 2511_0069_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 150,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r150 麻理「ん、くふ…ぁ…／い、いい、か？　北原」（voice 2511_0070_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 151,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r151 春希「は、はぃ…」（voice 2511_0071_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 152,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r152 麻理「そ、そか…／い、今までしてもらった中で比べると、どのくらい…？」（voice 2511_0072_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 153,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r153 春希「…してもらったことなんかないです。／こんな、こと」（voice 2511_0073_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 154,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r154 麻理「そ、そ、そか…／私が、初めてか…」（voice 2511_0074_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 155,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r155 旁白「麻理さんの声が、また可愛く弾む」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 156,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r156 麻理「そうか、う、うん…／北原の、初めてか…はは」（voice 2511_0075_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 157,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r157 旁白「相変わらず、見た目や普段の態度からは想像できない、睦みあうときの、麻理さんの純情さに、頭がくらくらする」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 158,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r158 麻理「じゃ、じゃあ…もっとしてやる…／あっ、ん、んむぅっ…ん、ん～っ」（voice 2511_0076_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 159,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r159 春希「っ…ぁ、ぁぁ…っ」（voice 2511_0077_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 160,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r160 旁白「そうして、深く飲み込まれた感覚もさることながら、そんな彼女の必死な行為という事実の方が、俺を高めていく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 161,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r161 旁白「麻理さんがこの瞬間だけ見せる弱さが。あまりにも的外れのコンプレックスが」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 162,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r162 麻理「はぁ、あむ、ん、ちゅぷ…ん、んんっ…／き、北原ぁ…は、あ、んむ…むぅぅ…んっ」（voice 2511_0078_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 163,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r163 旁白「俺を、ますます追い詰めていく。彼女を…離せなくさせていく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 164,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r164 春希「ま、麻理さ…あぅっ…」（voice 2511_0079_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 165,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r165 麻理「ん、んぅ…ふふ…／初めて聞いた…／お前の、そんな可愛い声」（voice 2511_0080_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 166,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r166 春希「あ、あぁ…ぁぅぁ…っ」（voice 2511_0081_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 167,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r167 麻理「もっと聞かせてくれ…北原。／ん、んぅ…あ、あむ、ん、ぷぅ…ん、ん…」（voice 2511_0082_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 168,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r168 春希「ぁぁ…ぁ…ま、麻理、さん…んっ」（voice 2511_0083_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 169,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r169 旁白「なんて頼もしくて、なんて凛々しくて、そして、なんて弱く、可愛いんだ…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 170,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r170 麻理「ん、ぷ、ぷぁ…あ、あむ…／んぷっ、じゅぷ…ん、んぅぅ…ん～っ」（voice 2511_0084_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 171,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r171 旁白「調子に乗ったのか、気をよくしたのか、麻理さんの動きが、より激しくなる」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 172,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r172 旁白「必死に俺の根本までむしゃぶりつき、音を立ててすすり上げ、喉奥まで押し込み、熱い息を吹きかけ、舌をぐにぐにと動かす」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 173,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r173 春希「ぁ、ぁ、ぁぁ…っ」（voice 2511_0085_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 174,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r174 旁白「そして、下半身に伝わるそんな触覚とともに、俺の顔に集中している感覚たちが目覚めていく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 175,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r175 旁白「だって、俺の顔の真上で、黒いナイロンの布に覆われた麻理さんのお尻が妖しく蠢いている」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 176,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r176 旁白「俺を飲み込むたびに、きゅっと跳ね上がり、大事な部分がショーツごとぷっくり膨れ上がり…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 177,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r177 麻理「ん、んぷ…あ、あむ…ちゅぷ…ん、んぷ…んんっ！？」（voice 2511_0086_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 178,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r178 旁白「その、ぷくりと膨れた部分に人差し指を押しつけ、筋に沿って縦になぞっていく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 179,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r179 旁白「すると麻理さんのその部分は、下着ごと、指の第一関節まで飲み込み、じわりと湿り気まで与えてくる」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 180,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r180 麻理「ん、んぅ…あ、あぁ…や、そ、そこ…」（voice 2511_0087_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 181,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r181 旁白「俺が上下にこするたびに、麻理さんの口の動きがぴたりと止まり、早速違和感に苛まれていることを伺わせる」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 182,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r182 春希「ん…ちゅ」（voice 2511_0088_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 183,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r183 麻理「はうぅぅっ、あ、あ～っ、／こ、こら、北原ぁ…あ、あんっ…ん、む…」（voice 2511_0089_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 184,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r184 旁白「そうやって動かしていた人差し指の代わりに、今度は舌を差し出し、その部分を柔らかく突く」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 185,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r185 旁白「両手で麻理さんの豊満なお尻を掴み、ぐいっと左右に割り開き、更に舌でいじめやすくする」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 186,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r186 春希「ん、んぅ…あ、あむ…」（voice 2511_0090_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 187,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r187 麻理「う、あ、あ…あああんっ、／う、く…んぷ、あ、あむ…むぁぁっ」（voice 2511_0091_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 188,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r188 旁白「そうして、麻理さんの下着越しの下半身に、ぴったりと顔をくっつけて、その温かさとぬめりと肉感と匂いを堪能する」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 189,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r189 旁白「黒いナイロンが俺の顔全体をこすり、麻理さんの媚肉の温かさに、摩擦熱を加えていく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 190,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r190 旁白「そのストッキング編目を俺の唾液が埋め、てらてらと輝かせていく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 191,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r191 麻理「あっ、あっ、あっ…やぁぁ…あ、んむ…んぅ…／ちゅぷ、は、ぁぁぁ…あんっ、ん、く…ぅぅ」（voice 2511_0092_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 192,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r192 旁白「けれど、俺の舌先が触れている麻理さんの下着は、唾液だけじゃ説明のつかないぬめりに覆われてる」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 193,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r193 旁白「麻理さんの、ちょっと鼻声っぽい喘ぎとともに、そこの熱さと湿り気がどんどん増えていく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 194,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r194 春希「ま、麻理さん…／これ、破いて…いい？」（voice 2511_0093_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 195,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r195 麻理「う、あ、あぁぁ…き、北原ぁ…／そ、そんな…そこ、そんなにされたら…あぁぁん」（voice 2511_0094_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 196,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r196 旁白「結局、答えも聞かず、ちょうど麻理さんの中心を覆っていたところに指を引っかけ、少しだけ引き裂く」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 197,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r197 旁白「黒のナイロンの中から現れた白いシルクは、既に…体液で、ぐしょぐしょに濡れそぼっていた」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 198,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r198 春希「ん、んぅ…れろ…んぅぅっ」（voice 2511_0095_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 199,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r199 旁白「その白い布すらも横にずらすと、その中に隠れていた赤い肉ひだにむしゃぶりつく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 200,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r200 麻理「あっ、あっ、あっ…あ～っ！／や、やだ…そん…うあああっ、あぁぁんっ！」（voice 2511_0096_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 201,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r201 旁白「必死で口に含み続けていた俺のものから思わず口を離し、麻理さんが大きな声を上げて天を仰ぐ」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 202,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r202 旁白「瞬間、舌先に痺れるような味が広がり、ぽたぽたと透明な液が顔にまでこぼれ落ちる」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 203,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r203 春希「じゅぷ…ん、んむ…ん、んぅ…ぷぅ…」（voice 2511_0097_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 204,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r204 旁白「その、次から次へとこぼれ出る麻理さんの液を、さらに大きな音を立てて啜る」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 205,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r205 旁白「膝を立てて必死に逃れようとする麻理さんを、お尻にがっちり取りつくように抱え込み、決して離さず、苛め続ける」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 206,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r206 麻理「こ、こ、こら…今日は私が…わたしがぁ…っ、／あ、ああ～っ、あっ、あっ…んぅぅっ」（voice 2511_0098_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 207,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r207 春希「麻理さん…あぁ…」（voice 2511_0099_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 208,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r208 旁白「唇と、舌と、鼻と、歯と頬まで使って、麻理さんの下半身を集中的に責める」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 209,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r209 麻理「ん、ん～っ、あ、あむ…ちゅぷ…は、ぁんっ、／んっ、んっ、んくっ…あ、あぷ…ぅぅ…」（voice 2511_0100_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 210,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r210 旁白「その俺の動きを真似てるのか、それとも単なる対抗心からか、麻理さんも再び俺を口の奥深くまで導く」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 211,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r211 旁白「唇と、舌と、顎と、喉を使って、俺の下半身を集中的に責める」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 212,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r212 春希「うぁ、ぁぁ…あ、んむ…ん、んく…ぅ」（voice 2511_0101_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 213,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r213 麻理「んぅっ、ん、んぷ…は、ぁぁ、ぁぁぁ…／あ、あんっ、ん、んぅぅ…」（voice 2511_0102_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 214,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r214 旁白「部屋の中に、二人がお互いを舐め合う音だけが響き渡る」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 215,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r215 旁白「身体をぴったり重ね合わせ、性器と口を深く結合し、お互いの体液を飲み込みあい、一緒に喘ぎ、牡と牝の、獣の匂いを漂わせつつ」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 216,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r216 春希「う、く、あぁ、ぁぁぁ…」（voice 2511_0103_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 217,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r217 麻理「ん、ん…あぁんっ、んっ、ん、くぅ…っ、／う、う、あ…あぁぁんっ、ん、や、や～っ」（voice 2511_0104_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 218,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r218 旁白「一緒に、身体の奥をぶるりと震わせて、深いところで繋がって、溶けていく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 219,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r219 旁白「問題を先送りにしたままで…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 220,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r220 麻理「ん、ふ、あ、あぁ、ぁぁぁ…北原、ぁ…／こ、こんな、私…は…あ、あ、あ…あぁぁっ」（voice 2511_0105_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 221,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r221 旁白「麻理さんの、穴の奥が熱い…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 222,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r222 旁白「そこから何か、さらに熱いものが噴き出してくる予感に、入り口の柔肉がひくひくと蠢き出す」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 223,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r223 麻理「あ、ああ…すご…熱い…／北原の、こんな、あ、あ…っ」（voice 2511_0106_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 224,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r224 旁白「そしてそれは、きっと俺も…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 225,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r225 旁白「麻理さんの喉奥で、さらに奥に突き進もうと、限界を突破しようと、跳ね上がる」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 226,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r226 旁白「もう、お互い…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 227,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r227 麻理「んっ、んぅぅっ、あ、んむ、ちゅぷ…あ、はぁ、あ…／んっ、んっ、んっ、んっ、んっ…あ、あむ…むぅんっ」（voice 2511_0107_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 228,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r228 春希「は、あ、あ…んぷ…ま、麻理、さ…／ああああ…あぁぁぁぁ…ん、んく…」（voice 2511_0108_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 229,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r229 麻理「はぁぁぁぁっ、あっ、あっ、あ～っ！／や、や、や…北原、北原ぁ…あ、あ、あ…っ」（voice 2511_0109_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 230,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r230 旁白「超えて、いく…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 231,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r231 春希「い、あぁ…ぁぁ…ぁぁぁ…っ、／あああああああああっ！」（voice 2511_0110_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 232,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r232 麻理「ん、んぅ…んぷっ、ひぅっ、う、う…／んんんんん～っ！」（voice 2511_0111_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 233,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r233 旁白「その瞬間、腰が思い切り跳ね上がり、麻理さんの喉を、思い切り突いてしまった」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 234,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r234 麻理「んんっ、げほっ、ぇ、ぇほっ…あ、あ、あ…／んぁぁ、は、あぷっ、ん、ん、ん～っ！」（voice 2511_0112_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 235,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r235 旁白「そのまま奥に激しく精液をまき散らし、麻理さんの口、喉、食道にまで注ぎ込む」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 236,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r236 旁白「息のできなくなった麻理さんは、激しく咳き込み、むせて…けれど俺の舌を締めつけ、液をまき散らした」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 237,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r237 麻理「あああああ…ああ、あ～っ、／や、うぇ…ぇぇ…っ、は、はぁ、はぁぁ…っ」（voice 2511_0113_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 238,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r238 旁白「麻理さんの口の端から零れ出た俺の精液が、俺の下腹部にぽたぽたと垂れてくる」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 239,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r239 麻理「ん、んく…はぁ、あ、あ…はぁ、はぁ…／こ、こら、北原…お前…」（voice 2511_0114_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 240,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r240 旁白「必死に俺の上から起き上がろうとするけれど、未だに腰がぶるぶる震えているせいで、俺の顔に膣を押しつけたまま、麻理さんが呻く」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 241,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r241 麻理「きょ、今日は私が…／私がお前を導くって…」（voice 2511_0115_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 242,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r242 春希「ん…ちゅ…」（voice 2511_0116_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 243,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r243 麻理「ひゃぅぅ…っ、／だ、だから…私が、お前、を…あぁぁっ、あんっ、／ひ、人の話を…う、く、ぁぁ…ん～っ」（voice 2511_0117_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 244,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r244 旁白「麻理さんの、ひくひく蠢くその部分に、もう一度深くまで舌を差し入れる」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 245,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r245 春希「ん、は、ぁぁ…／ま、麻理さん…俺」（voice 2511_0118_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 246,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r246 麻理「人の話を、聞けと言うのにぃ…」（voice 2511_0119_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 247,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r247 旁白「十分に準備ができていることを確かめて、そして、今度は正しく身体を重ねるために」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 248,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r248 旁白「麻理さんのなかへ、入っていくために…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 249,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r249 旁白「………」（插入分隔行）（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 250,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r250 麻理「やぁぁぁっ、／ちょ、ちょっと…／本当に、そんなことするのか？」（voice 2511_0120_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 251,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r251 春希「行きますよ…麻理さん」（voice 2511_0121_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 252,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r252 麻理「だ、だから、人の言うことを…っ！？／あ、うぁ、うあぁぁぁぁぁぁ～っ！」（voice 2511_0122_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 253,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r253 春希「あ、あ…ん、ちゅ…」（voice 2511_0123_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 254,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r254 麻理「や、やだっ…／ありえない…そんなのありえないっ！／あ、あ、あ…やああああ～っ」（voice 2511_0124_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 255,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r255 春希「い、いつっ…／ちょっと麻理さん、そんなに抵抗しないで…」（voice 2511_0125_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 256,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r256 旁白「麻理さんの両脚を高く持ち上げ、浮かせた腰の中心に割り入っていく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 257,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r257 旁白「だけでなく…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 258,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r258 麻理「こ、これが…これがっ…／これが抵抗せずにいられるかぁぁ…あぁぁぁっ」（voice 2511_0126_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 259,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r259 旁白「目の前に掲げられたストッキング越しの爪先に軽くキスをしただけで、麻理さんは膝から下をばたつかせて抵抗する」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 260,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r260 麻理「や、ちょっと、駄目、北原…／そこ、汚い…それにくすぐった…ふぁぁぁっ」（voice 2511_0127_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 261,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r261 旁白「身体のなかはとっくに火照りまくっているのに、爪先も足の裏も、未だ冷え切ったままだった」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 262,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r262 旁白「麻理さんのここは、色んな意味で弱いから、ゆっくりと温めつつ、刺激を与えていく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 263,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r263 麻理「あっ、やっ、やめぇっ…ひぅぅぅぅっ…／は、恥ずかしいじゃないか…もう…／なんでこんな…あぁ、ぁぁぁ…っ」（voice 2511_0128_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 264,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r264 旁白「麻理さんにとっては、入れられていることよりも、動かれていることよりも、俺の顔に足の裏を密着させていることの方が重要らしい」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 265,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r265 旁白「その気持ちもわからないでもないけど、でも、間違いなく麻理さんの弱点は…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 266,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r266 麻理「き、北原…お前、酷い、酷いよ…／なんで私が嫌だって言ってるのにやめてくれないの…」（voice 2511_0129_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 267,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r267 春希「だって…麻理さん、ここ…」（voice 2511_0130_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 268,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r268 麻理「っ！？／う、あ、あ…そ、そういう誤魔化し方は…いああっ、／あ、あんっ、ん、んぅぅ…くぅっ」（voice 2511_0131_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 269,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r269 旁白「麻理さんにのしかかるように、腰を深く沈めていく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 270,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r270 旁白「麻理さんはもう、俺を受け入れることに快感の方を強く感じてくれるから、こうするだけでいつもの可愛い声を上げてくれる」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 271,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r271 麻理「や、ちょっと…ああああっ、／ん、んぅ、は、はぁ、はぁ、はぁぁ…」（voice 2511_0132_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 272,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r272 春希「ん、ちゅ…んぷ…」（voice 2511_0133_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 273,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r273 麻理「あ…ああああっ、だ、駄目…／ど、どうして、そんなとこ…」（voice 2511_0134_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 274,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r274 旁白「麻理さんの爪先を口に含むと、舌先を使い丁寧に舐める」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 275,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r275 旁白「まだ冷たいその部分は、俺の唾液と粘膜に包まれ、ゆっくりとその体温を上げていくことになる」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 276,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r276 麻理「ふぁ、あ、あ…／あっ、あっ、ああっ…／き、北原…深…あぁぁ…」（voice 2511_0135_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 277,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r277 春希「ん…んぷ…あ、はぁ、はぁぁ…」（voice 2511_0136_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 278,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r278 旁白「足の裏にも舌と唇が容赦なく這い回り、そのたびに、麻理さんの全身がびく、びくと跳ね回る」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 279,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r279 麻理「お前、本当に、どうして…／どうして私が嫌がることばかり…／恥ずかしくて、死んでしまいそうだ…」（voice 2511_0137_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 280,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r280 春希「ん、んむ…ちゅぷ…は、ぁ…／すいません」（voice 2511_0138_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 281,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r281 麻理「ちっとも済まないなんて思ってないくせに…っ、／もう、なんでこんな…私の方が年上なんだぞぅ？」（voice 2511_0139_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 282,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r282 旁白「そうやって少しずつ温まっていくうちに、痺れが脚にまとわりつき、かじかんでいた部分が本来の感覚を取り戻す」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 283,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r283 麻理「は、はぁ、はぁぁ…も、もう…早く出せ。／そういうことするなら、／せめて身体を洗った後にしてくれよ…」（voice 2511_0140_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 284,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r284 春希「待てなかったのは、麻理さんの方ですよ…」（voice 2511_0141_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 285,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r285 麻理「だって、だって、私…わたしぃ…っ、／あっ、あっ…あ～っ！」（voice 2511_0142_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 286,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r286 旁白「その時こそ、麻理さんが、そして俺が本当に求めている反応がやってくる」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 287,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r287 春希「ん、んむ…ちゅ、あ、あむ…／は、あ、あぁ…」（voice 2511_0143_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 288,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r288 麻理「や、あ…変な音、立てるな…／あっ、こら…指、拡げ…うぁぅっ、う、やだぁ…／あ、あ、あ、あ、あ～っ」（voice 2511_0144_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 289,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r289 旁白「麻理さんは気づいていないみたいだけど、この間、彼女の脚をマッサージしたときの、あの乱れようは間違いなく…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 290,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r290 麻理「はぁ、はぁ、はぁ…な、なんてことだ…／せっかく男ができたと思ったら、／年下なだけじゃなく、こんな変態だとは」（voice 2511_0145_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 291,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r291 春希「ちゅ…ん、んぅ…んぷ…／ごめん、なさい」（voice 2511_0146_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 292,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r292 麻理「だからぁ…／謝るだけで、ちっともやめてくれないじゃないかぁ…／ふぇっ、うぇ…ぅぇぇぇぇ…」（voice 2511_0147_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 293,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r293 旁白「麻理さんのすすり泣く声を聞きながら、でも俺は、その可愛らしい反応に、ますます興奮が止まらなくなっていく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 294,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r294 旁白「そしてまた、何度も何度も奥を突き、両脚を抱え込み、撫でさすり、舌を這わせていく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 295,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r295 麻理「はぁぁっ、や、やめ…あああんっ、ん、ん～っ、／う、ううううう～、酷い、酷…ぃぁぁぁぁっ」（voice 2511_0148_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 296,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r296 旁白「麻理さんの脚が、じわじわと温かさを取り戻していくのを感じながら」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 297,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r297 旁白「………」（插入分隔行）（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 298,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r298 麻理「はぁっ、はぁっ、はぁっ…／こ、こんな、こんな…ふあぁぁぁぁっ」（voice 2511_0149_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 299,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r299 春希「ん…んむ…は、はぁ、ぁ…麻理、さ…っ」（voice 2511_0150_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 300,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r300 麻理「ああっ、ああっ、あああっ、／や、やだ、やだ、私…なに、なにこれぇ…っ」（voice 2511_0151_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 301,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r301 旁白「結合部の水音も、俺の舌や唇からこぼれる音も、全て麻理さんの喘ぎ声に掻き消されていた」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 302,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r302 麻理「い、いやぁ…なんで、こんな…／やぁぁぁっ、う、うぅ…き、気持ち…いい…っ、／な、な…あああああっ、あ、はぁ、あぁぁ…っ」（voice 2511_0152_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 303,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r303 旁白「今まで聞かせてくれたこともないような、大きくて、下品で、獣のような…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 304,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r304 旁白「俺をも果てしなく獣へと導いていく声」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 305,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r305 春希「ん、んむ…ちゅ、は、はぁ、ぁぁ…」（voice 2511_0153_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 306,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r306 麻理「ああっ、ああっ、あんっ、ん、んぅ…／お、お前、お前…／私に、なにをしたぁ…っ」（voice 2511_0154_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 307,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r307 旁白「脚にキスをするたびに、口に含むたびに、その冷たさを吸い取り、体温を与えるたびに」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 308,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r308 旁白「麻理さんは、全身を激しく震わせ、俺のなすがままに大声で感じまくっていた」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 309,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r309 旁白「特に、突き入れた瞬間の喘ぎは強烈で、あの、仕事中の容赦ない怒鳴り声にも負けないくらい…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 310,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r310 旁白「というか、ああやって鍛えた声の張りを、ここでも余すことなく発揮しているということかも」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 311,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r311 麻理「な、なんで…こんな…／恥ずかしい…こんなの…／北原、ごめん…ごめんな…」（voice 2511_0155_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 312,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r312 春希「麻理さん…？」（voice 2511_0156_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 313,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r313 麻理「人に散々はしたないとか言っておいて、／自分がこれじゃ…あ、あぁ…やぁぁ…／だ、駄目…忘れてくれ」（voice 2511_0157_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 314,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r314 春希「嫌ですよ、そんな…」（voice 2511_0158_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 315,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r315 麻理「幻滅、しないで…／嫌いに、ならないで…っ」（voice 2511_0159_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 316,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r316 春希「っ…」（voice 2511_0160_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 317,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r317 麻理「う、や、あ、あ…駄目っ、／ま、またそんな…ああ…あ、あ～っ」（voice 2511_0161_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 318,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r318 旁白「麻理さんの泣き声と泣き顔がたまらなくて、更に激しくなかに潜り込むようにえぐる」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 319,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r319 春希「ん、んぅ…はむ…ちゅ、んぷ…」（voice 2511_0162_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 320,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r320 麻理「ぃぅっ、ぅ、あ、はぁぁんっ、ん、やぁぁ…／やめて、これ以上…わ、私…ひぅぅん」（voice 2511_0163_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 321,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r321 旁白「可愛らしさ、色っぽさ、そして弱点…このひとは、肌を重ねるたびに、新しい発見がある」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 322,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r322 旁白「俺をこき使っているときと、俺に抱かれているときのギャップがたまらない」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 323,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r323 麻理「あああんっ、ああ、んぅっ…はぁ、はぁ、ぁぁぁ…」（voice 2511_0164_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 324,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r324 旁白「俺を振り回す豪腕と、俺に翻弄される弱腰が、俺を、愛玩動物と獣に二極化させていく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 325,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r325 麻理「き、北原、北原ぁ…／本当に、本当に…酷い男だなぁ」（voice 2511_0165_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 326,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r326 春希「は、ぁぁ………ごめんなさい」（voice 2511_0166_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 327,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r327 旁白「本当に、酷い男だ」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 328,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r328 旁白「中途半端に結論を先送りにしたまま、麻理さんを求め、甘え、すがっておきながら、そのくせ破壊するかのように乱暴に扱う…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 329,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r329 麻理「酷い男だ…／私を…この私を、こんなにおかしくしてしまって…／はぁんっ、ん、んんっ、い、あ、くぅっ…う、ぅぅ」（voice 2511_0167_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 330,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r330 春希「麻理、さん…」（voice 2511_0168_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 331,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r331 旁白「けれど彼女の言う『酷い』は、俺が捉えているイメージよりも、相当俺にとって甘い解釈だった」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 332,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r332 麻理「こんなことじゃ…困る。／私、私…迷ってしまうじゃないか…っ」（voice 2511_0169_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 333,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r333 旁白「その、麻理さんの俺への甘さが、またしても俺を、やり場のない衝動へと駆り立てる」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 334,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r334 旁白「麻理さんを、めちゃくちゃに愛してしまいたくなる。壊すほどに強く抱きしめてしまいたくなる」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 335,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r335 麻理「あぁ、北原…お前はなんて…なんて奴だ…／あっ、あぁ、あああんっ、や、やっ、や～っ！」（voice 2511_0170_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 336,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r336 旁白「そんな、酷い悪循環」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 337,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r337 春希「麻理さん、麻理さん、俺…っ」（voice 2511_0171_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 338,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r338 麻理「また出すのか？／私の中に、すごい勢いで射精するのか？」（voice 2511_0172_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 339,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r339 春希「は、ぁ、ぁぁ…っ、／俺、俺…」（voice 2511_0173_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 340,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r340 麻理「あっ、ああっ…い、いい、ぞ…／北原なら…お前なら、いつでも、何度でも…／うぁぁっ、あっ、あ～っ！」（voice 2511_0174_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 341,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r341 旁白「でも、そんな悪循環に伴うとてつもない快感は、俺を、この場所から逃れられなくする」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 342,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r342 旁白「麻理さんから、離れられなくする…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 343,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r343 麻理「はぁんっ、んっ、んあぁぁっ、／き、来て…北原…はぁんっ、ん、んく…あ、あ…」（voice 2511_0175_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 344,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r344 春希「ま、麻理さ…あ、あ…」（voice 2511_0176_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 345,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r345 麻理「私、私…／お前のことが…あ、あ…ああああああっ！」（voice 2511_0177_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 346,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r346 春希「あ、あ～っ！／あああああああ～っ！」（voice 2511_0178_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 347,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r347 麻理「いぅぅぅっ、あ、あ～っ！／はぁぁぁぁあああんっ、んっ、ああああああ～っ」（voice 2511_0179_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 348,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r348 旁白「二人の身体が激しく跳ね上がり、麻理さんの胎内に、俺の精液がポンプのように流し込まれる」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 349,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r349 旁白「何度も、何度も…たくさんの量を…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 350,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r350 麻理「ああっ、あっ、あ～…っ、／はっ、はぁっ、はぁっ…あぁぁぁぁぁぁ～っ」（voice 2511_0180_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 351,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r351 旁白「すすり泣くような麻理さんの喘ぎに刺激され、留まることなく、マグマのように熱く、どろどろの白濁を」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 352,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r352 春希「っ…ぅ、ぁ、ぁぁ…っ」（voice 2511_0181_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 353,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r353 旁白「全身の力が吸い取られるかのように、俺の生命力が、麻理さんのなかに宿っていくように」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 354,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r354 旁白「…事実としては、そういうことは起き得ないけれど」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 355,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r355 麻理「き、北原、北原…／な、なぁ、なぁ…」（voice 2511_0182_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 356,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r356 春希「ま、麻理さ…んっ！？」（voice 2511_0183_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 357,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r357 麻理「ん…んむ…むちゅ…は、ぁぁ…」（voice 2511_0184_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 358,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r358 旁白「俺のものを抜くよりも早く、麻理さんは俺を抱き寄せると、その熱くしめった唇を、俺に押しつけた」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 359,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r359 春希「ん、んぅ…ちゅぷ…は、あ、あぁ…」（voice 2511_0185_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 360,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r360 麻理「あぁ、ぁぁぁ…あむっ…ちゅぷ…ちゅぅぅ…／は、ぁ、ぁ…はぁぁ…あんっ、ん、むぅぅ…」（voice 2511_0186_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 361,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r361 旁白「力いっぱい、強く抱きしめて」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 362,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r362 旁白「俺をはねのけようと込めていたはずの力を、今はただ、俺を抱きしめることのみに使っていた」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 363,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r363 旁白「………」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 364,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r364 旁白「……」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 365,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r365 旁白「…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 366,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r366 旁白「でも…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 367,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r367 麻理「あっ、あ、あんっ…ふあぁぁぁっ！／い、いい…凄…は、あ、あぁぁ…っ」（voice 2511_0187_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 368,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r368 旁白「今日の麻理さんは、凄かった…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 369,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r369 麻理「あああんっ、あっ、んっ…き、北原…／もっと、いい、あああああっ」（voice 2511_0188_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 370,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r370 春希「っ…／ま…麻理さん…っ」（voice 2511_0189_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 371,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r371 麻理「うん、うん…いい、気持ち、いい…／私、私…何度も、イってる…ぅ、ぁぁ…」（voice 2511_0190_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 372,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r372 旁白「どれだけ俺に激しくされても、音を上げることなく俺にしがみつき…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 373,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r373 旁白「そして、『もっと、ねぇ、もっと』と、頬を染めながらも、積極的にねだってきた」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 374,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r374 麻理「んっ、ん…やぁぁ…あっ、あっ…／お、奥、まで…ふぁぁんっ、ん、く…あぁぁあ…んっ」（voice 2511_0191_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 375,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r375 旁白「もう、何度麻理さんのなかに射精しただろう。どれだけの体位で、麻理さんを貫いただろう」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 376,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r376 旁白「…どれだけの時間、抱きあってるんだろう」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 377,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r377 春希「う、く…あぁぁ…はぁ、あ、んっ」（voice 2511_0192_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 378,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r378 麻理「はぁ、はぁ…北原ぁ…／お前だけだ…お前だけだよ」（voice 2511_0193_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 379,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r379 春希「え…」（voice 2511_0194_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 380,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r380 麻理「ここまで私のことをめちゃくちゃにする奴は。／ここまで私のことを私物化する奴はぁ…っ」（voice 2511_0195_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 381,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r381 春希「…麻理、さん」（voice 2511_0196_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 382,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r382 旁白「意味深なような、そうでないような…」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 383,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r383 旁白「やっぱり、今日の麻理さんは、いつもと少しだけ違うような気がした」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 384,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r384 麻理「だから、もっとめちゃくちゃにしろ…／私を、完全にお前の玩具にしてしまえ」（voice 2511_0197_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 385,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r385 春希「っ…あ、ぁぁ…」（voice 2511_0198_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 386,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r386 麻理「んっ…うん、そこ…はぁぁぁっ、／もっと、強く、激しく…はぁぁっ、あ、ああ…っ」（voice 2511_0199_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 387,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r387 旁白「麻理さんこそが、いつもよりもっと強く、激しく俺を求め、そして俺は、いつも以上に巻き込まれていく」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 388,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r388 旁白「抱えていたはずの迷いを取り上げられ、麻理さんに粉砕されてしまったように、その身体と反応に溺れまくっている」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 389,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r389 春希「は、はぁ、はぁぁ…／麻理さん…俺、あ、ぁぁ…」（voice 2511_0200_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 390,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r390 麻理「い、いい…北原、ぁ…／して、もっと…奥まで、刻んで…／ああっ、あ、あんっ、ん、く、くぅぁ、ああ…っ」（voice 2511_0201_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 391,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r391 旁白「まるで麻理さんを犯すかのように、背中からのしかかり、バックで激しく突く」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 392,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r392 旁白「逃げられないように強く抱きかかえ、シャツからはみ出た胸を押し潰すように揉みしだき」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 393,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r393 旁白「俺の腰と、麻理さんのお尻が、部屋の外にまでも響きそうな淫猥な音を立てている」（无语音旁白）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 394,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r394 麻理「はぁ、はぁ、はぁ…／い、嫌だ…／いいのに…こんなに、気持ちいいのに…」（voice 2511_0202_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 395,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r395 春希「は、あ、あぁぁ…ん…ちゅぷ…は、ぁ、ぁ…」（voice 2511_0203_00）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 396,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_scene_row",
+          "note": "PC r396 麻理「んんんんっ、ん、ん～っ、／は、ぁぁ、ひぅっ、う、く…やん、ん…っ、／北原、ぁぁ…」（voice 2511_0204_05）：PS3 自 r112 直接跳到 r113「麻理さんは、決して俺のことを名前で呼ばない」，整场 H 描写全删，本行在 PS3 无任何对应行或挪位副本，须整行插回"
+        },
+        {
+          "pc_row_idx": 397,
+          "ps3_row_idx": 113,
+          "relation": "carried_verbatim_retained",
+          "note": "PC r397 旁白「麻理さんは、決して俺のことを名前で呼ばない」与 PS3 r113 日文逐字相同（中文仅「绝不会呼唤我的名字」对「绝对不会叫我的名字」，官方重译、语义一致），属无损承载：判 already_carried 不插回，PS3 r113 保留不删；其前一行 PS3 r112（2511_0049_05）对应块#11 的 PC r116，与插回的 PC r117 起 H 段首尾衔接不重"
+        },
+        {
+          "pc_row_idx": 398,
+          "ps3_row_idx": 114,
+          "relation": "carried_verbatim_retained",
+          "note": "PC r398 旁白「前に一度、その話をしたことがあったけれど、『職場でうっかり名前で呼んでしまったらどうする？』と、少しだけ頬を膨らませ、拗ねたことがあった」与 PS3 r114 日文逐字相同（中文为等义重译，语序不同但信息齐全），属无损承载：判 already_carried 不插回，PS3 r114 保留不删；其后 PS3 r115 对应块#13 的 PC r399"
+        }
+      ],
+      "anti_dup_note": "删与留并存：PC r117-396 共 280 行整场 H 段（voice 2511_0051_05…2511_0204_05）在 PS3 完全缺位，须整段插回；段尾旁白 PC r397-398 已由 PS3 r113-114 逐字承载（仅官方中文重译措辞不同），判 already_carried 不再插回、PS3 r113-114 保留不删。故这四行旁白只读一次，插回的 PC r396 麻理台词与 PS3 r113 之间无半句截断。",
+      "audit_group": "G2"
+    },
+    {
+      "script_id": "2513",
+      "block_index": 0,
+      "chapter": "2xxx CC",
+      "kind": "pc_only",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        0,
+        21
+      ],
+      "relocation_type": "mixed_delete_and_retain",
+      "pc_row_range": [
+        657,
+        672
+      ],
+      "ps3_row_range": [],
+      "pc_row_count": 16,
+      "ps3_row_count": 0,
+      "pc_rows_to_insert": [
+        657,
+        669,
+        670,
+        671,
+        672
+      ],
+      "pc_rows_already_carried": [
+        658,
+        659,
+        660,
+        661,
+        662,
+        663,
+        664,
+        665,
+        666,
+        667,
+        668
+      ],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 657,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "春希喘息「ぁ、ぅぁ…ぅ、ぅぅ…ぃ、ぅぅ…」（语音 0374_00）在 PS3 全表无对应语音、亦无同文回述，属真删，须在 PC 657 锚位插回。"
+        },
+        {
+          "pc_row_idx": 658,
+          "ps3_row_idx": 724,
+          "relation": "relocated_rewritten",
+          "note": "PS3 724「そして多分…／俺はこれから、もっと、酷いことをする。」与 PC 658「そして多分…／これからもっと酷いことをするってことも。」同义，仅人称/句式极微差，属无损承载，不再插回。"
+        },
+        {
+          "pc_row_idx": 659,
+          "ps3_row_idx": 726,
+          "relation": "relocated_rewritten",
+          "note": "PS3 726 同语音 0375_05，与 PC 659 逐句相同，仅略去「犯して…」一词；整句已承载，不新增行（可在 PS3 726 文字原位补回该词），不再插回。"
+        },
+        {
+          "pc_row_idx": 660,
+          "ps3_row_idx": 727,
+          "relation": "relocated_equivalent",
+          "note": "PS3 727 与 PC 660 逐字相同（语音 0376_00），原句已承载，不再插回。"
+        },
+        {
+          "pc_row_idx": 661,
+          "ps3_row_idx": 728,
+          "relation": "relocated_rewritten",
+          "note": "PC 661「けれど、止まらない。」原句完整嵌入 PS3 728「涙が溢れる。／情けないけれど、止まらない。」（前加「涙が溢れる。情けない」明示泪）；据逐行比对将范围表『r661 真删』印象修正为已被 728 扩写承载，不再插回。"
+        },
+        {
+          "pc_row_idx": 662,
+          "ps3_row_idx": 729,
+          "relation": "relocated_equivalent",
+          "note": "PS3 729 与 PC 662 逐字相同（语音 0377_05），不再插回。"
+        },
+        {
+          "pc_row_idx": 663,
+          "ps3_row_idx": 730,
+          "relation": "relocated_equivalent",
+          "note": "PS3 730 与 PC 663 逐字相同（语音 0378_00），不再插回。"
+        },
+        {
+          "pc_row_idx": 664,
+          "ps3_row_idx": 731,
+          "relation": "relocated_equivalent",
+          "note": "PS3 731 日文原文与 PC 664 逐字相同（仅中译措辞略异），不再插回。"
+        },
+        {
+          "pc_row_idx": 665,
+          "ps3_row_idx": 732,
+          "relation": "relocated_equivalent",
+          "note": "PS3 732 与 PC 665 逐字相同（语音 0379_05），不再插回。"
+        },
+        {
+          "pc_row_idx": 666,
+          "ps3_row_idx": 733,
+          "relation": "relocated_equivalent",
+          "note": "PS3 733「麻理さんは…」与 PC 666 逐字相同，不再插回。"
+        },
+        {
+          "pc_row_idx": 667,
+          "ps3_row_idx": 734,
+          "relation": "relocated_equivalent",
+          "note": "PS3 734 与 PC 667 日文原文逐字相同，不再插回。"
+        },
+        {
+          "pc_row_idx": 668,
+          "ps3_row_idx": 725,
+          "relation": "relocated_equivalent",
+          "note": "PC 668 仅为省略号占位行「………」，PS3 725 已在挪位段内保留同形占位（位置前移一行），视为已承载，不再插回以免重复省略号。"
+        },
+        {
+          "pc_row_idx": 669,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "麻理高潮喘息（语音 0380_05）PS3 无对应，属真删，须插回。"
+        },
+        {
+          "pc_row_idx": 670,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "麻理高潮喘息（语音 0381_05）PS3 无对应，属真删，须插回。"
+        },
+        {
+          "pc_row_idx": 671,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "省略号占位行「…」，PC 原序位于 670 与 672 之间，随该段一并插回，PS3 无同形重复行。"
+        },
+        {
+          "pc_row_idx": 672,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "麻理高潮喘息（语音 0382_05）PS3 无对应，属真删，须插回。"
+        }
+      ],
+      "anti_dup_note": "PC 657/669/670/671/672 五行为 PS3 真删内容，须在 657 锚位插回；PC 658-668 共 11 行已由 PS3 724-734 整段承载（661 被 728 扩写包含、668 对应 725 省略号），标为已承载不再插回，杜绝在 PS3 657 前后同句读两遍，且无半句截断。",
+      "audit_group": "G4"
+    },
+    {
+      "script_id": "2513",
+      "block_index": 21,
+      "chapter": "2xxx CC",
+      "kind": "diff_gap",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        0,
+        21
+      ],
+      "relocation_type": "moved_later",
+      "pc_row_range": [
+        750,
+        765
+      ],
+      "ps3_row_range": [
+        723,
+        734
+      ],
+      "pc_row_count": 16,
+      "ps3_row_count": 12,
+      "pc_rows_to_insert": [
+        750,
+        751,
+        752,
+        753,
+        754,
+        755,
+        756,
+        757,
+        758,
+        759,
+        760,
+        761,
+        762,
+        763,
+        764,
+        765
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [
+        723,
+        724,
+        725,
+        726,
+        727,
+        728,
+        729,
+        730,
+        731,
+        732,
+        733,
+        734
+      ],
+      "line_mappings": [
+        {
+          "pc_row_idx": 750,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「その冷徹さとその情熱が…」PS3 无对应，H 高潮段整段插回。"
+        },
+        {
+          "pc_row_idx": 751,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "春希「ん、んぷ…あ、はぁ…お、俺…もう…っ」（语音 0429_00）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 752,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "麻理高潮喘息（语音 0430_05）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 753,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「限界を感じてる俺を…」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 754,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「その質量と、柔らかさと…」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 755,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "春希「は、あ、あ…あああああああっ！」（语音 0431_00）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 756,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "麻理「あ、あ～っ！…」（语音 0432_05）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 757,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「俺は、激しく果てた。」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 758,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "麻理高潮后喘息（语音 0433_05）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 759,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "春希「は、はぁ…あ、あああっ…く、あ…」（语音 0434_00）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 760,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "麻理「…北原の、こんなに膨れて」（语音 0435_05）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 761,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「麻理さんに指摘されるまでもなく…」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 762,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「悔しさと哀しさと愛しさが…全てを送り込む。」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 763,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "麻理「こ…こんなに、たくさん…」（语音 0436_05）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 764,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「…こんなに出したのに、まだ離せない。」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 765,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "麻理「好きでもない女のなかで、射精なんかするなよぉ…」（语音 0437_05）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": null,
+          "ps3_row_idx": 723,
+          "relation": "ps3_stitching_new",
+          "note": "PS3 新写缝合句「麻理さんが、大きく肩で息を吐く。」，无 PC 原版行对应，非重复内容，保留不动。"
+        },
+        {
+          "pc_row_idx": null,
+          "ps3_row_idx": 724,
+          "relation": "ps3_relocated_carrier",
+          "note": "承载 PC 658（改写）；PC 658 在 block #0 已标 already_carried 不插回，故本行保留，全篇仅读一次。"
+        },
+        {
+          "pc_row_idx": null,
+          "ps3_row_idx": 725,
+          "relation": "ps3_relocated_carrier",
+          "note": "省略号占位行，对应 PC 668（block #0 已标已承载），保留。"
+        },
+        {
+          "pc_row_idx": null,
+          "ps3_row_idx": 726,
+          "relation": "ps3_relocated_carrier",
+          "note": "承载 PC 659（同语音 0375_05，仅略「犯して…」一词）；PC 659 已标已承载，本行保留不删。"
+        },
+        {
+          "pc_row_idx": null,
+          "ps3_row_idx": 727,
+          "relation": "ps3_relocated_carrier",
+          "note": "承载 PC 660（语音 0376_00 逐字相同）；PC 660 已标已承载，保留。"
+        },
+        {
+          "pc_row_idx": null,
+          "ps3_row_idx": 728,
+          "relation": "ps3_relocated_carrier",
+          "note": "扩写承载 PC 661（原句「けれど、止まらない」完整嵌入）；PC 661 已标已承载，本行保留不删。"
+        },
+        {
+          "pc_row_idx": null,
+          "ps3_row_idx": 729,
+          "relation": "ps3_relocated_carrier",
+          "note": "承载 PC 662（语音 0377_05 逐字相同）；PC 662 已标已承载，保留。"
+        },
+        {
+          "pc_row_idx": null,
+          "ps3_row_idx": 730,
+          "relation": "ps3_relocated_carrier",
+          "note": "承载 PC 663（语音 0378_00 逐字相同）；PC 663 已标已承载，保留。"
+        },
+        {
+          "pc_row_idx": null,
+          "ps3_row_idx": 731,
+          "relation": "ps3_relocated_carrier",
+          "note": "承载 PC 664（日文原文逐字相同）；PC 664 已标已承载，保留。"
+        },
+        {
+          "pc_row_idx": null,
+          "ps3_row_idx": 732,
+          "relation": "ps3_relocated_carrier",
+          "note": "承载 PC 665（语音 0379_05 逐字相同）；PC 665 已标已承载，保留。"
+        },
+        {
+          "pc_row_idx": null,
+          "ps3_row_idx": 733,
+          "relation": "ps3_relocated_carrier",
+          "note": "承载 PC 666（「麻理さんは…」逐字相同）；PC 666 已标已承载，保留。"
+        },
+        {
+          "pc_row_idx": null,
+          "ps3_row_idx": 734,
+          "relation": "ps3_relocated_carrier",
+          "note": "承载 PC 667（日文原文逐字相同）；PC 667 已标已承载，保留。"
+        }
+      ],
+      "anti_dup_note": "PC 750-765 十六行高潮射精 H 段 PS3 全无对应故整段插回；PS3 723-734 十二行实为 block #0 的跨区挪位承载（724/726/727/729-734）与两句缝合（723/728），其对应 PC 行在 block #0 已标已承载不插回，故本区全部保留不动，既无同句读两遍也无半句截断。",
+      "audit_group": "G4"
+    },
+    {
+      "script_id": "3015",
+      "block_index": 22,
+      "chapter": "3xxx Coda",
+      "kind": "diff_gap",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        22,
+        24
+      ],
+      "relocation_type": "moved_earlier",
+      "pc_row_range": [
+        423,
+        462
+      ],
+      "ps3_row_range": [
+        72,
+        73
+      ],
+      "pc_row_count": 40,
+      "ps3_row_count": 2,
+      "pc_rows_to_insert": [
+        423,
+        424,
+        425,
+        426,
+        427,
+        428,
+        429,
+        430,
+        431,
+        432,
+        433,
+        434,
+        435,
+        436,
+        437,
+        438,
+        439,
+        440,
+        441,
+        442,
+        443,
+        444,
+        445,
+        446,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459,
+        460,
+        461,
+        462
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [
+        72,
+        73
+      ],
+      "line_mappings": [
+        {
+          "pc_row_idx": 423,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "春希「雪菜…俺、俺…ああああっ」（语音 0192_00）PS3 全表无对应，H 段真删，原位插回。"
+        },
+        {
+          "pc_row_idx": 424,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "雪菜高潮（语音 0193_02）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 425,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "体外射精叙述「ギリギリのギリギリまで…引き抜いた。」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 426,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "春希「あ…あ…っ」（语音 0194_00）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 427,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "雪菜喘息（语音 0195_02）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 428,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "拔出后入口描写叙述 PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 429,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "体液散落描写叙述 PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 430,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「今度は、顔だけじゃなく、身体も、服も…」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 431,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "雪菜「あっ、あっ、あぁぁ…はるき、くぅん…」（语音 0196_02）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 432,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "春希「っ…」（语音 0197_00）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 433,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "跪地描写叙述「雪菜だけでなく…地面に膝をつく。」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 434,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "雪菜「はぁっ、はぁっ…すご…かった…ね…」（语音 0198_02）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 435,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "雪菜坐地喘息叙述 PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 436,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "体液滴落叙述 PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 437,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "春希「雪菜…っ」（语音 0199_00）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 438,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「俺は、たまらなくなって…雪菜を抱きしめる。」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 439,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "雪菜「う、ん…」（语音 0200_02）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 440,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「本当なら、服を汚してしまったことや…謝るべきだったんだと思う。」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 441,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「なのに俺は…その時の、あまりにもけだもの過ぎる俺は…」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 442,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "春希「もっと、もっと………欲しい」（语音 0201_00）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 443,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "雪菜「春希、くん…？」（语音 0202_02）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 444,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「まだこの夜を終わらせる気は、まるでなかった。」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 445,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "省略号占位行「………」，随 H 段一并插回。"
+        },
+        {
+          "pc_row_idx": 446,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "雪菜「ああっ、ああんっ…わたし、もう…っ」（语音 0203_02）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 447,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "春希「はぁっ、はぁっ…あ、あぁ…ぁ…っ」（语音 0204_00）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 448,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「あの後…」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 449,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「雪菜を抱いて、ベッドに寝かせてからも…」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 450,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "再插入描写叙述 PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 451,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "雪菜「あぁぁんっ…おかしくなっちゃう…よぉ」（语音 0205_02）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 452,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「雪菜が絶頂を迎えたり…俺は絶対に許さなかった。」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 453,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "春希「おかしくなって…もっと、もっと…」（语音 0206_00）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 454,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "雪菜「ああ、ああ、あぁぁ…もう、もう…ぃぅぅぅぅっ」（语音 0207_02）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 455,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「今も雪菜は俺に押さえ込まれ…喘いでる。」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 456,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「もう、手も、脚も、身体も…快感だけが襲ってきて…」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 457,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "春希「雪菜…俺の、雪菜…」（语音 0208_00）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 458,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "雪菜「…わたしだけの、春希くん。………で、いいんだよ、ね？」（语音 0209_02）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 459,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "春希「………ああ、雪菜。あっ、あっ、あぁぁっ…」（语音 0210_00）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 460,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "雪菜「…わたし、わたし…嬉し…やぁぁぁんっ…」（语音 0211_02）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 461,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「それでも俺は、持てる力を、考える心を…雪菜のなかに潜り込む。」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 462,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「何もかも、隠したまま。俺のしたことも、今の俺の気持ちも全部…」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": null,
+          "ps3_row_idx": 72,
+          "relation": "ps3_relocated_carrier",
+          "note": "与 PC 464（block #24）逐字相同，为 PS3 从后文前挪的过渡句；PC 464 在 block #24 已标 already_carried 不插回，本行保留不删。"
+        },
+        {
+          "pc_row_idx": null,
+          "ps3_row_idx": 73,
+          "relation": "ps3_relocated_carrier",
+          "note": "与 PC 465（block #24）逐字相同；PC 465 在 block #24 已标 already_carried 不插回，本行保留不删。"
+        }
+      ],
+      "anti_dup_note": "PC 423-462 整段四十行 H 场景在 PS3 全删须全部原位插回；PS3 72-73 实为 PC 464-465（block #24）的逐字前挪承载，故本块保留 72-73、block #24 不再插回，既不重读也无半句残留。",
+      "audit_group": "G4"
+    },
+    {
+      "script_id": "3015",
+      "block_index": 24,
+      "chapter": "3xxx Coda",
+      "kind": "pc_only",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        22,
+        24
+      ],
+      "relocation_type": "moved_earlier",
+      "pc_row_range": [
+        464,
+        465
+      ],
+      "ps3_row_range": [],
+      "pc_row_count": 2,
+      "ps3_row_count": 0,
+      "pc_rows_to_insert": [],
+      "pc_rows_already_carried": [
+        464,
+        465
+      ],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 464,
+          "ps3_row_idx": 72,
+          "relation": "relocated_equivalent",
+          "note": "PC 464「本当は、正直に話しておくべきだった。」与 PS3 72 逐字相同（无语音），整句无损承载于 PS3 72，不再插回。"
+        },
+        {
+          "pc_row_idx": 465,
+          "ps3_row_idx": 73,
+          "relation": "relocated_equivalent",
+          "note": "PC 465「正直に話した上で、雪菜と仲直りして…気持ちを確かめて…」与 PS3 73 逐字相同，整句无损承载于 PS3 73，不再插回。"
+        }
+      ],
+      "anti_dup_note": "PC 464-465 两句与 PS3 72-73 逐字相同，属整句无损承载前后挪位，标为已承载不再原位插回、PS3 72-73 保留不动，杜绝同句读两遍且无半句截断。",
+      "audit_group": "G4"
+    },
+    {
+      "script_id": "3015",
+      "block_index": 30,
+      "chapter": "3xxx Coda",
+      "kind": "pc_only",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        30,
+        32
+      ],
+      "relocation_type": "mixed_delete_and_retain",
+      "pc_row_range": [
+        480,
+        489
+      ],
+      "ps3_row_range": [],
+      "pc_row_count": 10,
+      "ps3_row_count": 0,
+      "pc_rows_to_insert": [
+        480,
+        482,
+        483,
+        485,
+        486,
+        487,
+        488,
+        489
+      ],
+      "pc_rows_already_carried": [
+        481,
+        484
+      ],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 480,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "春希「ああ…もう…また…あ、あ、あ、あ、あ…う、く、あぁぁぁっ」（语音 0218_00）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 481,
+          "ps3_row_idx": 85,
+          "relation": "relocated_equivalent",
+          "note": "PC 481「だってもう…／これくらい深くあいつを傷つけなければ…／あいつに愛想を尽かされる俺にならなければ…」与 PS3 85 逐字相同，整句无损承载于 PS3 85，不再插回。"
+        },
+        {
+          "pc_row_idx": 482,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "春希「～～～っ！？」（语音 0219_00）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 483,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "雪菜「あっ、あっ、あ…っ！？ああああああああああ～っ！」（语音 0220_02）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 484,
+          "ps3_row_idx": 86,
+          "relation": "relocated_equivalent",
+          "note": "PC 484「俺は、あいつを振り切る自信がない。」与 PS3 86 逐字相同，整句无损承载于 PS3 86，不再插回。"
+        },
+        {
+          "pc_row_idx": 485,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "春希「あ、あ…っ」（语音 0221_00）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 486,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "雪菜「い、いあぁぁぁ…ああ…あああああっ…」（语音 0222_02）PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 487,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「雪菜の顔も、肌も、服も…」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 488,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「もう、俺が染みついていない部分はどこにもなかった。」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 489,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "春希「ああ、あぁぁ…っ、雪菜、あ、ぁぁ…」（语音 0223_00）PS3 无对应，插回。"
+        }
+      ],
+      "anti_dup_note": "PC 480/482/483/485-489 八行射精与体液 H 描写及语音 PS3 均无对应，拆组插回；夹在其中的 PC 481/484 两句内心戏与 PS3 85-86 逐字相同，标为已承载不重复插回，杜绝在 PS3 85-86 读第二遍，也不留半句截断。",
+      "audit_group": "G4"
+    },
+    {
+      "script_id": "3015",
+      "block_index": 32,
+      "chapter": "3xxx Coda",
+      "kind": "diff_gap",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        30,
+        32
+      ],
+      "relocation_type": "moved_later",
+      "pc_row_range": [
+        491,
+        494
+      ],
+      "ps3_row_range": [
+        85,
+        86
+      ],
+      "pc_row_count": 4,
+      "ps3_row_count": 2,
+      "pc_rows_to_insert": [
+        491,
+        492,
+        493,
+        494
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [
+        85,
+        86
+      ],
+      "line_mappings": [
+        {
+          "pc_row_idx": 491,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「あの、清らかな雪菜が、朗らかな雪菜が…」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 492,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「俺の激しい獣の本能に引き裂かれ…今、俺の下でべとべとに汚されている。」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 493,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「…ただ、俺の迷いを断ち切るためだけに。」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": 494,
+          "ps3_row_idx": null,
+          "relation": "deleted_pc_insert",
+          "note": "叙述「俺の間違った劣情を昇華するためだけに、雪菜に、こんな歪んだ征服欲をぶつけたんだ。」PS3 无对应，插回。"
+        },
+        {
+          "pc_row_idx": null,
+          "ps3_row_idx": 85,
+          "relation": "ps3_relocated_carrier",
+          "note": "实为 block #30 的 PC 481 逐字后挪承载；PC 481 在 block #30 已标 already_carried，本行保留不删。"
+        },
+        {
+          "pc_row_idx": null,
+          "ps3_row_idx": 86,
+          "relation": "ps3_relocated_carrier",
+          "note": "实为 block #30 的 PC 484 逐字后挪承载；PC 484 在 block #30 已标 already_carried，本行保留不删。"
+        }
+      ],
+      "anti_dup_note": "PC 491-494 四行事後 H 描写 PS3 全删须原位插回；PS3 85-86 实为 block #30 的 PC 481/484 逐字后挪承载，与 block #30 的已承载判定互补（不插回 481/484、保留 85-86），不重读不截断。",
+      "audit_group": "G4"
+    },
+    {
+      "script_id": "3901",
+      "block_index": 14,
+      "chapter": "3xxx Coda",
+      "kind": "pc_only",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "relocation_type": "mixed_delete_and_retain",
+      "pc_row_range": [
+        74,
+        77
+      ],
+      "ps3_row_range": [],
+      "pc_row_count": 4,
+      "ps3_row_count": 0,
+      "pc_rows_to_insert": [
+        74,
+        75
+      ],
+      "pc_rows_already_carried": [
+        76,
+        77
+      ],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 74,
+          "ps3_row_idx": null,
+          "relation": "dropped_in_ps3",
+          "note": "PC r74 春希吻声（voice 3901_0036_00）在 PS3 全文无任何对应行，语音 3901_0036_00 在 PS3 侧亦完全缺位，须整行插回"
+        },
+        {
+          "pc_row_idx": 75,
+          "ps3_row_idx": 72,
+          "relation": "truncated_fragment_removed",
+          "note": "PC r75 三行吻声在 PS3 仅剩首行片段「んんんんっ！？」即 PS3 r72（归 #15 删除），语音 3901_0037_01 缺失，须整行插回 PC r75"
+        },
+        {
+          "pc_row_idx": 76,
+          "ps3_row_idx": 73,
+          "relation": "relocated_equivalent",
+          "note": "PC r76 旁白与 PS3 r73 日文与中文逐字相同，属无损承载，不插回；PS3 r73 在 #16 保留"
+        },
+        {
+          "pc_row_idx": 77,
+          "ps3_row_idx": 74,
+          "relation": "relocated_equivalent",
+          "note": "PC r77 旁白与 PS3 r74 日文与中文逐字相同，属无损承载，不插回；PS3 r74 在 #16 保留"
+        }
+      ],
+      "anti_dup_note": "本块只插回 PS3 完全缺位的 PC r74 与仅剩首行片段的 PC r75，PC r76、r77 已由 PS3 r73、r74 逐字承载故不插回，PS3 r72 的「んんんんっ！？」片段在 #15 删除，读序为 PC r74、PC r75 后接 PS3 r73、r74，无同句读两遍也无半句截断。",
+      "audit_group": "G5"
+    },
+    {
+      "script_id": "3901",
+      "block_index": 15,
+      "chapter": "3xxx Coda",
+      "kind": "voice_match_diff",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "relocation_type": "split_half_line",
+      "pc_row_range": [
+        78,
+        78
+      ],
+      "ps3_row_range": [
+        72,
+        72
+      ],
+      "pc_row_count": 1,
+      "ps3_row_count": 1,
+      "pc_rows_to_insert": [
+        78
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [
+        72
+      ],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 78,
+          "ps3_row_idx": 75,
+          "relation": "split_half_line",
+          "note": "PC r78 首行「ふむぅっ？　ん、んぅ…」被截到 PS3 r75（归 #17 删除），次行「ん、んぅぅぅぅっ、ん～っ！」PS3 无存，故 PC r78 须整行插回"
+        },
+        {
+          "pc_row_idx": 75,
+          "ps3_row_idx": 72,
+          "relation": "fragment_of_other_pc_line",
+          "note": "PS3 r72「んんんんっ！？」实为 PC r75 首行片段（语音号 3901_0038_01 与 PC r78 撞号但文本属 PC r75），与 PC r78 不同句，须删除以免与 #14 插回的 PC r75 重复"
+        }
+      ],
+      "anti_dup_note": "PS3 r72 不是 PC r78 的任何片段而是 PC r75 首行截断，必须删除；PC r78 的第二行在 PS3 侧彻底缺失，故 PC r78 整行插回且 PS3 r75 于 #17 删除，不会留下半句也不会读两遍。",
+      "audit_group": "G5"
+    },
+    {
+      "script_id": "3901",
+      "block_index": 16,
+      "chapter": "3xxx Coda",
+      "kind": "diff_gap",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "relocation_type": "moved_later",
+      "pc_row_range": [
+        79,
+        81
+      ],
+      "ps3_row_range": [
+        73,
+        74
+      ],
+      "pc_row_count": 3,
+      "ps3_row_count": 2,
+      "pc_rows_to_insert": [],
+      "pc_rows_already_carried": [
+        79,
+        80,
+        81
+      ],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [
+        73,
+        74
+      ],
+      "line_mappings": [
+        {
+          "pc_row_idx": 79,
+          "ps3_row_idx": 76,
+          "relation": "relocated_equivalent",
+          "note": "PC r79「灼けつくような体温を持つかずさの口中…」被挪到 PS3 r76（归 #18），日文与中文逐字相同，属无损承载，不插回"
+        },
+        {
+          "pc_row_idx": 80,
+          "ps3_row_idx": 77,
+          "relation": "relocated_equivalent",
+          "note": "PC r80「その熱さと…」被挪到 PS3 r77（归 #18），逐字相同，属无损承载，不插回"
+        },
+        {
+          "pc_row_idx": 81,
+          "ps3_row_idx": 78,
+          "relation": "relocated_equivalent",
+          "note": "PC r81「そして…」被挪到 PS3 r78（归 #18），逐字相同，属无损承载，不插回"
+        },
+        {
+          "pc_row_idx": 76,
+          "ps3_row_idx": 73,
+          "relation": "block_locals_row_carries_earlier_pc",
+          "note": "本块 PS3 r73 实际承载的是 #14 的 PC r76 旁白，逐字相同，保留"
+        },
+        {
+          "pc_row_idx": 77,
+          "ps3_row_idx": 74,
+          "relation": "block_locals_row_carries_earlier_pc",
+          "note": "本块 PS3 r74 实际承载的是 #14 的 PC r77 旁白，逐字相同，保留"
+        }
+      ],
+      "anti_dup_note": "本块区间 PS3 r73、r74 承载的是 PC r76、r77 故保留不删，而 PC r79-81 已由 PS3 r76-78 逐字承载故不插回，双边错位不存在重复阅读也不存在删半句残留。",
+      "audit_group": "G5"
+    },
+    {
+      "script_id": "3901",
+      "block_index": 17,
+      "chapter": "3xxx Coda",
+      "kind": "voice_match_diff",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "relocation_type": "split_half_line",
+      "pc_row_range": [
+        82,
+        82
+      ],
+      "ps3_row_range": [
+        75,
+        75
+      ],
+      "pc_row_count": 1,
+      "ps3_row_count": 1,
+      "pc_rows_to_insert": [
+        82
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [
+        75
+      ],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 82,
+          "ps3_row_idx": 79,
+          "relation": "split_half_line",
+          "note": "PC r82 首行「ん………んぅ、ぇろ…」被截为 PS3 r79 的「ん………んぅ」（归 #19 删除），次行吻声 PS3 无存，故 PC r82 须整行插回"
+        },
+        {
+          "pc_row_idx": 78,
+          "ps3_row_idx": 75,
+          "relation": "fragment_of_other_pc_line",
+          "note": "PS3 r75「ふむぅっ？　ん、んぅ…」是 PC r78 首行的截断片段，与 PC r82 不同句，须删除以免与 #15 插回的 PC r78 重复"
+        }
+      ],
+      "anti_dup_note": "PS3 r75 是 PC r78 的半句残留而非 PC r82 的对应句，必须删除；PC r82 在 PS3 仅剩首行残片（PS3 r79 于 #19 删除），故 PC r82 整行插回，读序不重句不截断。",
+      "audit_group": "G5"
+    },
+    {
+      "script_id": "3901",
+      "block_index": 18,
+      "chapter": "3xxx Coda",
+      "kind": "diff_gap",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "relocation_type": "moved_later",
+      "pc_row_range": [
+        83,
+        83
+      ],
+      "ps3_row_range": [
+        76,
+        78
+      ],
+      "pc_row_count": 1,
+      "ps3_row_count": 3,
+      "pc_rows_to_insert": [],
+      "pc_rows_already_carried": [
+        83
+      ],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [
+        76,
+        77,
+        78
+      ],
+      "line_mappings": [
+        {
+          "pc_row_idx": 83,
+          "ps3_row_idx": 80,
+          "relation": "relocated_equivalent",
+          "note": "PC r83 旁白「口の中と同じ快感を与えてくれるかずさの舌が…」被挪到 PS3 r80（归 #20），日文与中文逐字相同，属无损承载，不插回"
+        },
+        {
+          "pc_row_idx": 79,
+          "ps3_row_idx": 76,
+          "relation": "block_locals_row_carries_earlier_pc",
+          "note": "本块 PS3 r76 承载的是 #16 的 PC r79 旁白，逐字相同，保留"
+        },
+        {
+          "pc_row_idx": 80,
+          "ps3_row_idx": 77,
+          "relation": "block_locals_row_carries_earlier_pc",
+          "note": "本块 PS3 r77 承载的是 #16 的 PC r80 旁白，逐字相同，保留"
+        },
+        {
+          "pc_row_idx": 81,
+          "ps3_row_idx": 78,
+          "relation": "block_locals_row_carries_earlier_pc",
+          "note": "本块 PS3 r78 承载的是 #16 的 PC r81「そして…」，逐字相同，保留"
+        }
+      ],
+      "anti_dup_note": "本块 PS3 r76-78 实为 PC r79-81 的完整承载故全部保留，PC r83 由 PS3 r80 逐字承载故不插回，跨区挪位已在两处配对块内闭合，无重复也无半句残留。",
+      "audit_group": "G5"
+    },
+    {
+      "script_id": "3901",
+      "block_index": 19,
+      "chapter": "3xxx Coda",
+      "kind": "voice_match_diff",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "relocation_type": "split_half_line",
+      "pc_row_range": [
+        84,
+        84
+      ],
+      "ps3_row_range": [
+        79,
+        79
+      ],
+      "pc_row_count": 1,
+      "ps3_row_count": 1,
+      "pc_rows_to_insert": [
+        84
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [
+        79
+      ],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 84,
+          "ps3_row_idx": 81,
+          "relation": "split_half_line",
+          "note": "PC r84 首行「んむ…むぅぅ…春希…は、あぁ…んく…」被截为 PS3 r81 的「んむ…むぅぅ…春希…っ」（归 #20 删除），次行吻声 PS3 无存，故 PC r84 须整行插回"
+        },
+        {
+          "pc_row_idx": 82,
+          "ps3_row_idx": 79,
+          "relation": "fragment_of_other_pc_line",
+          "note": "PS3 r79「ん………んぅ」是 PC r82 首行的截断片段，与 PC r84 不同句，须删除以免与 #17 插回的 PC r82 重复"
+        }
+      ],
+      "anti_dup_note": "PS3 r79 是 PC r82 的半句残留而非 PC r84 对应句，必须删除；PC r84 仅剩 PS3 r81 残片（于 #20 删除），故 PC r84 整行插回，避免重句与半句截断。",
+      "audit_group": "G5"
+    },
+    {
+      "script_id": "3901",
+      "block_index": 20,
+      "chapter": "3xxx Coda",
+      "kind": "ps3_only",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "relocation_type": "mixed_delete_and_retain",
+      "pc_row_range": [],
+      "ps3_row_range": [
+        80,
+        81
+      ],
+      "pc_row_count": 0,
+      "ps3_row_count": 2,
+      "pc_rows_to_insert": [],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [
+        81
+      ],
+      "ps3_rows_to_keep": [
+        80
+      ],
+      "line_mappings": [
+        {
+          "pc_row_idx": 83,
+          "ps3_row_idx": 80,
+          "relation": "retained_carrier",
+          "note": "PS3 r80 与 PC r83 旁白日文与中文逐字相同，作为 PC r83 的保留承载位不删除，亦不再插回 PC r83（#18 已判 already_carried）"
+        },
+        {
+          "pc_row_idx": 84,
+          "ps3_row_idx": 81,
+          "relation": "split_fragment_to_remove",
+          "note": "PS3 r81「んむ…むぅぅ…春希…っ」是 PC r84 首行的截断片段，须删除以免与 #19 插回的整行 PC r84 读两遍或留半句"
+        }
+      ],
+      "anti_dup_note": "本块并非原版无对应的新增内容：PS3 r80 作为 PC r83 的无损承载位保留不删，PS3 r81 为 PC r84 半句截断必须删除，与 #18、#19 的判定互补闭合，不出现同句读两遍或半句残留。",
+      "audit_group": "G5"
+    },
+    {
+      "script_id": "3902",
+      "block_index": 5,
+      "chapter": "3xxx Coda",
+      "kind": "ps3_only",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        5
+      ],
+      "relocation_type": "moved_earlier",
+      "pc_row_range": [],
+      "ps3_row_range": [
+        141,
+        141
+      ],
+      "pc_row_count": 0,
+      "ps3_row_count": 1,
+      "pc_rows_to_insert": [],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [
+        141
+      ],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 150,
+          "ps3_row_idx": 141,
+          "relation": "moved_earlier_duplicate",
+          "note": "PS3 r141 与被整段删除的 H 区行 PC r150 逐字相同（日文与中译均一致），系把 PC r150 的心理句提前摘入过渡段；同剧本 block=7（pc[144,154]，overwrite_with_pc）会把 PC r144-154 连同 r150 原位回填，因此保留 PS3 r141 必然同句读两遍，须整行删除，本块不插回任何 PC 行。"
+        },
+        {
+          "pc_row_idx": 149,
+          "ps3_row_idx": null,
+          "relation": "deleted_and_absorbed",
+          "note": "PC r149「けれど、今の俺は…」在 PS3 无对应行（被 PS3 r141 直接承接 PS3 r140「せつ、な…」吞掉），该句随 block=7 的 PC r144-154 回填一并复原，无需在本块单独处理。"
+        }
+      ],
+      "anti_dup_note": "PS3 r141 是 PC r150 的提前转位副本（同剧本 block=7 已在原位回填 PC r144-154），保留即读两遍，故整行删除 PS3 r141；本块无 PC 行，不存在半句截断残留。",
+      "audit_group": "G6"
+    },
+    {
+      "script_id": "3904",
+      "block_index": 7,
+      "chapter": "3xxx Coda",
+      "kind": "pc_only",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        7,
+        8,
+        9
+      ],
+      "relocation_type": "mixed_delete_and_retain",
+      "pc_row_range": [
+        276,
+        284
+      ],
+      "ps3_row_range": [],
+      "pc_row_count": 9,
+      "ps3_row_count": 0,
+      "pc_rows_to_insert": [
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 276,
+          "ps3_row_idx": null,
+          "relation": "deleted_in_ps3",
+          "note": "和纱喘息语音 3904_0158_01 整句删除（该语音在 PS3 全剧本 0 次出现），须原位插回。"
+        },
+        {
+          "pc_row_idx": 277,
+          "ps3_row_idx": null,
+          "relation": "deleted_in_ps3",
+          "note": "「そのまま俺たちは…部屋に戻らなかった」转入公园前的叙述在 PS3 无对应行（PS3 r275「…」直接跳到 r276 车站旁公园），须原位插回。"
+        },
+        {
+          "pc_row_idx": 278,
+          "ps3_row_idx": null,
+          "relation": "deleted_in_ps3",
+          "note": "「近くの公園へと向かい…コート越しに身体を密着させる」删句，须原位插回。"
+        },
+        {
+          "pc_row_idx": 279,
+          "ps3_row_idx": null,
+          "relation": "deleted_in_ps3",
+          "note": "春希语音 3904_0159_00 整句删去（PS3 无该语音），须原位插回。"
+        },
+        {
+          "pc_row_idx": 280,
+          "ps3_row_idx": null,
+          "relation": "deleted_in_ps3",
+          "note": "和纱语音 3904_0160_01 整句删去（PS3 无该语音），须原位插回。"
+        },
+        {
+          "pc_row_idx": 281,
+          "ps3_row_idx": null,
+          "relation": "deleted_in_ps3",
+          "note": "「我慢できなかったのは、時間だけじゃない。」删句；它与 r282/r283 构成完整心理独白，必须随 r282/r283 一起在原位复原，否则该句失去下文。"
+        },
+        {
+          "pc_row_idx": 282,
+          "ps3_row_idx": 279,
+          "relation": "relocated_later_duplicate",
+          "note": "PS3 r279「でも、今だけは、世界から隠れて繋がりたくなかった。」是本句被挪到公园描写（PS3 r276-278）之后并加「でも」的副本，其中译更被误译为反义「我想隐藏起来，躲开整个世界」；为恢复 PC 原序 r281→r282→r283 的连续独白与正确文本，须插回 PC r282，并由 block=8 删除 PS3 r279。"
+        },
+        {
+          "pc_row_idx": 283,
+          "ps3_row_idx": 280,
+          "relation": "relocated_later_duplicate",
+          "note": "PS3 r280 日文与 PC r283 逐字相同但同样被挪到公园描写之后（中译为改写句「背弃了一切用抱在一起的我们…」）；须插回 PC r283，并由 block=8 删除 PS3 r280 以防读两遍。"
+        },
+        {
+          "pc_row_idx": 284,
+          "ps3_row_idx": null,
+          "relation": "deleted_in_ps3",
+          "note": "和纱语音 3904_0161_01 整句删去（PS3 无该语音），须原位插回。"
+        }
+      ],
+      "anti_dup_note": "PC r276-284 连同被 PS3 挪位的 r282/r283 一起按 PC 原序整段插回，配对块 3904#8 同步整行删除 PS3 r279/r280，故既不读两遍，也不会把 r281→r282→r283 的心理独白拆成半句残留。",
+      "audit_group": "G6"
+    },
+    {
+      "script_id": "3904",
+      "block_index": 8,
+      "chapter": "3xxx Coda",
+      "kind": "diff_gap",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        7,
+        8,
+        9
+      ],
+      "relocation_type": "moved_later",
+      "pc_row_range": [
+        287,
+        290
+      ],
+      "ps3_row_range": [
+        278,
+        281
+      ],
+      "pc_row_count": 4,
+      "ps3_row_count": 4,
+      "pc_rows_to_insert": [
+        287,
+        288,
+        289,
+        290
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [
+        278,
+        279,
+        280,
+        281
+      ],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 287,
+          "ps3_row_idx": 278,
+          "relation": "sanitized_duplicate",
+          "note": "PS3 r278 与 PC r287 同句，仅把「かずさの喘ぎ声」清洗为「かずさの声」；须插回 PC 原句复原「喘息声」，同时整行删除 PS3 r278 防同句读两遍。"
+        },
+        {
+          "pc_row_idx": 288,
+          "ps3_row_idx": null,
+          "relation": "deleted_in_ps3",
+          "note": "和纱语音 3904_0162_01 整句删去（PS3 无该语音），须原位插回。"
+        },
+        {
+          "pc_row_idx": 289,
+          "ps3_row_idx": null,
+          "relation": "deleted_in_ps3",
+          "note": "「そんな大胆で、無謀で…そして強く深い、俺たちの睦みあい。」整句删去（PS3 全剧本无对应），须原位插回。"
+        },
+        {
+          "pc_row_idx": 290,
+          "ps3_row_idx": 281,
+          "relation": "truncated_duplicate",
+          "note": "PS3 r281 是 PC r290 删去首行「世界でたった一人、」的截短副本（中译亦改写）；须插回完整 PC r290 复原「世界上仅有一人、」的限定语义，并整行删除 PS3 r281。"
+        },
+        {
+          "pc_row_idx": 282,
+          "ps3_row_idx": 279,
+          "relation": "relocated_carrier_removed",
+          "note": "PS3 r279 承载的是配对块 3904#7 的 PC r282（句首加「でも」、中译反义）；PC r282 已在 #7 判定原位插回，故此处整行删除 PS3 r279，避免同一句读两遍。"
+        },
+        {
+          "pc_row_idx": 283,
+          "ps3_row_idx": 280,
+          "relation": "relocated_carrier_removed",
+          "note": "PS3 r280 承载的是配对块 3904#7 的 PC r283（日文逐字相同、中译为改写句）；PC r283 已在 #7 判定原位插回，故此处整行删除 PS3 r280。"
+        }
+      ],
+      "anti_dup_note": "PC r287-290 全部原位插回（r287 复原「喘息声」、r290 补回首行「世界でたった一人、」），PS3 r278-r281 四行全数删除，既无清洗/截断半句残留，也不会与 block=7 插回的 PC r282/r283 读两遍。",
+      "audit_group": "G6"
+    },
+    {
+      "script_id": "3904",
+      "block_index": 9,
+      "chapter": "3xxx Coda",
+      "kind": "pc_only",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        7,
+        8,
+        9
+      ],
+      "relocation_type": "moved_later",
+      "pc_row_range": [
+        292,
+        292
+      ],
+      "ps3_row_range": [],
+      "pc_row_count": 1,
+      "ps3_row_count": 0,
+      "pc_rows_to_insert": [
+        292
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 292,
+          "ps3_row_idx": 284,
+          "relation": "relocated_to_summary_line",
+          "note": "PS3 r284 日文与 PC r292 逐字相同（中译为改写句「就像是要把这与全世界为敌的行为…我们激动了起来」），系本句被挪后一格（与 PS3 r283=PC r293 次序对调）并充当整场 H 段的概述行；同剧本 block=10（pc[294,388]，ps3[284,284]，overwrite_with_pc）会用 PC r294-388 覆盖 PS3 r284，故 PC r292 必须原位插回（落在 PS3 r282=PC r291 与 PS3 r283=PC r293 之间），否则整句丢失。"
+        }
+      ],
+      "anti_dup_note": "PC r292 原位插回；其 PS3 侧副本 r284 由 block=10 的 overwrite_with_pc 整体覆盖为 PC r294-388，因此既不会读两遍，也不会留下半句概述残留。",
+      "audit_group": "G6"
+    },
+    {
+      "script_id": "3905",
+      "block_index": 3,
+      "chapter": "3xxx Coda",
+      "kind": "pc_only",
+      "censor_category": "relocated_dialogue",
+      "confidence": "medium",
+      "paired_blocks": [
+        3
+      ],
+      "relocation_type": "mixed_delete_and_retain",
+      "pc_row_range": [
+        113,
+        114
+      ],
+      "ps3_row_range": [],
+      "pc_row_count": 2,
+      "ps3_row_count": 0,
+      "pc_rows_to_insert": [
+        113,
+        114
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 113,
+          "ps3_row_idx": null,
+          "relation": "deleted_in_ps3",
+          "note": "「俺…興奮、してしまってる。」性兴奋自述在 PS3 无对应行，整句删除，须原位插回。"
+        },
+        {
+          "pc_row_idx": 114,
+          "ps3_row_idx": 118,
+          "relation": "relocated_later_paraphrase",
+          "note": "PC r114「自制なんて全然効かないまま、かずさを強く抱きしめてしまっている。」被改写为 PS3 r118「そして俺は、結局自制なんて全然効かないまま、かずさを強く抱きしめてしまっている。」挪入后文过渡段；PS3 r118 属同剧本 block=7（pc[121,123]，ps3[118,118]，overwrite_with_pc）的覆盖对象，会被 PC r121-123 整行替换，因此 PC r114 须原位插回，且不会与 PS3 保留位重复。"
+        }
+      ],
+      "anti_dup_note": "PC r113/r114 均原位插回：r114 的 PS3 侧改写副本 r118 已由 block=7 的 overwrite_with_pc 整行覆盖，故不会读两遍，也不会留下「到头来，我还是完全没能自制」这句半改写残留。",
+      "audit_group": "G6"
+    },
+    {
+      "script_id": "3905",
+      "block_index": 19,
+      "chapter": "3xxx Coda",
+      "kind": "voice_match_diff",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        19,
+        20
+      ],
+      "relocation_type": "split_half_line",
+      "pc_row_range": [
+        173,
+        173
+      ],
+      "ps3_row_range": [
+        152,
+        152
+      ],
+      "pc_row_count": 1,
+      "ps3_row_count": 1,
+      "pc_rows_to_insert": [
+        173
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [
+        152
+      ],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 173,
+          "ps3_row_idx": 152,
+          "relation": "split_half_merged",
+          "note": "PS3 r152 前半「お前、なぁ…。」（语音 3905_0093_00，即 PC r173 全句）与后半「…ずっと黙ってられても困るんだが」（摘自 PC r175 末句）被拼成一行；若插回 PC r173 而保留 PS3 r152，会先重复读一遍「你、啊…」，故须插回 PC r173 并整行删除 PS3 r152。"
+        },
+        {
+          "pc_row_idx": 175,
+          "ps3_row_idx": 152,
+          "relation": "half_line_merged_elsewhere",
+          "note": "PC r175 的末句被摘入 PS3 r152 后半（另有语音 3905_0095_00，PS3 无该语音）；PS3 r152 删除后，PC r175 将在配对块 block=20 完整原位插回，不留半句残留。"
+        }
+      ],
+      "anti_dup_note": "PS3 r152 是「PC r173 全句 + PC r175 末句半句」的拼接行，整行删除并在位插回 PC r173（配合 block=20 插回 PC r174/r175），既不重复「你、啊…」，也不会出现半句对不上下半句的残留。",
+      "audit_group": "G6"
+    },
+    {
+      "script_id": "3905",
+      "block_index": 20,
+      "chapter": "3xxx Coda",
+      "kind": "pc_only",
+      "censor_category": "relocated_dialogue",
+      "confidence": "medium",
+      "paired_blocks": [
+        19,
+        20
+      ],
+      "relocation_type": "merged_into_neighbor",
+      "pc_row_range": [
+        174,
+        175
+      ],
+      "ps3_row_range": [],
+      "pc_row_count": 2,
+      "ps3_row_count": 0,
+      "pc_rows_to_insert": [
+        174,
+        175
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 174,
+          "ps3_row_idx": null,
+          "relation": "deleted_in_ps3",
+          "note": "和纱露骨性兴奋告白（语音 3905_0094_01，PS3 全剧本 0 次出现）整句删除，须原位插回。"
+        },
+        {
+          "pc_row_idx": 175,
+          "ps3_row_idx": 152,
+          "relation": "half_line_merged_into_previous",
+          "note": "PC r175「そ、そういう意味じゃなくて…そりゃ俺も気持ちいいけどさ。…ずっと黙ってられても困るってことが言いたいだけで」只有末句被摘出并入前一行 PS3 r152（前两句含语音 3905_0095_00 整删）；该 PS3 r152 已在配对块 block=19 判定整行删除，故 PC r175 可完整原位插回而不会读两遍。"
+        }
+      ],
+      "anti_dup_note": "PC r174/r175 整两行原位插回；承载其末句的 PS3 r152 已由 block=19 整行删除，既不会「…ずっと黙ってられても困る」读两遍，也不会只留半句。",
+      "audit_group": "G6"
+    },
+    {
+      "script_id": "3906",
+      "block_index": 34,
+      "chapter": "3xxx Coda",
+      "kind": "diff_gap",
+      "censor_category": "relocated_dialogue",
+      "confidence": "medium",
+      "paired_blocks": [
+        34,
+        38
+      ],
+      "relocation_type": "mixed_delete_and_retain",
+      "pc_row_range": [
+        487,
+        489
+      ],
+      "ps3_row_range": [
+        461,
+        462
+      ],
+      "pc_row_count": 3,
+      "ps3_row_count": 2,
+      "pc_rows_to_insert": [
+        487,
+        488,
+        489
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [
+        461,
+        462
+      ],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 487,
+          "ps3_row_idx": null,
+          "relation": "deleted_no_counterpart",
+          "note": "PC 487 春希语音 3906_0295_00「んむっ、ん、ん、ぅぅ…」在 PS3 无对应行，须原样插回。"
+        },
+        {
+          "pc_row_idx": 488,
+          "ps3_row_idx": 461,
+          "relation": "truncated_partial_carry",
+          "note": "PS3 461 仅保留 PC 488 的后段『なのに俺たちは…唇を塞ぎあい、長く、深く、そして情熱的な口づけを続ける』，删去『舌を絡めあい、』；须插回 PC 488 全句并删 PS3 461，避免删半句留半句。"
+        },
+        {
+          "pc_row_idx": 489,
+          "ps3_row_idx": null,
+          "relation": "deleted_no_counterpart",
+          "note": "PC 489『最初の目的を忘れ、想いを相手に与え、唾液を相手から奪い取る』整句被删，须插回。"
+        },
+        {
+          "pc_row_idx": 508,
+          "ps3_row_idx": 462,
+          "relation": "relocated_duplicate",
+          "note": "PS3 462 与 block 38 的 PC 508 逐字相同，系后方 H 段跨区前移的挪位复述；block 38 按 overwrite_with_pc 还原 PC 508 后此句会读两遍，故删 PS3 462。"
+        }
+      ],
+      "anti_dup_note": "插回 PC 487/488/489 恢复被删语音、被删节原句与整句独白，并删去残缺替代行 PS3 461 及来自 PC 508 的挪位复制行 PS3 462，既补回『舌を絡めあい、』又不与 block 38 重复读 PC 508。",
+      "audit_group": "G7"
+    },
+    {
+      "script_id": "3907",
+      "block_index": 15,
+      "chapter": "3xxx Coda",
+      "kind": "pc_only",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        15,
+        17
+      ],
+      "relocation_type": "mixed_delete_and_retain",
+      "pc_row_range": [
+        571,
+        572,
+        573,
+        574,
+        575,
+        576,
+        577,
+        578
+      ],
+      "ps3_row_range": [],
+      "pc_row_count": 8,
+      "ps3_row_count": 0,
+      "pc_rows_to_insert": [
+        571,
+        572,
+        573,
+        574,
+        575,
+        576
+      ],
+      "pc_rows_already_carried": [
+        577,
+        578
+      ],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 571,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_dialogue",
+          "note": "PC 571 和纱「うぁぁ…なんかすごい異物感。次、トイレ行くのが怖い」为露骨事后对话，PS3 整句删除，须插回原位。"
+        },
+        {
+          "pc_row_idx": 572,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_dialogue",
+          "note": "PC 572 春希「えっと…洗おうか？　中まで」被 PS3 删除，须插回原位。"
+        },
+        {
+          "pc_row_idx": 573,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_dialogue",
+          "note": "PC 573 和纱「ほんっと、変態め。今度は指入れるつもりか」被 PS3 删除，须插回原位。"
+        },
+        {
+          "pc_row_idx": 574,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_dialogue",
+          "note": "PC 574 春希「…今まで入れたものに比べたら一番ノーマルな気も」被 PS3 删除，须插回原位。"
+        },
+        {
+          "pc_row_idx": 575,
+          "ps3_row_idx": null,
+          "relation": "deleted_h_dialogue",
+          "note": "PC 575 和纱「あ～、もう思い出させないでくれっ。あまりにも恥ずかしくてのぼせそうになる」被 PS3 删除，须插回原位。"
+        },
+        {
+          "pc_row_idx": 576,
+          "ps3_row_idx": null,
+          "relation": "deleted_narration",
+          "note": "PC 576「そして、そんなふうに俺を責めながらも、俺の側にぴったりと寄り添うことをやめる気配はない」被 PS3 删除，须插回原位。"
+        },
+        {
+          "pc_row_idx": 577,
+          "ps3_row_idx": 316,
+          "relation": "relocated_equivalent",
+          "note": "PC 577 与 PS3 316 逐字一致，已由 PS3 316 承载；列为 already_carried 不重复插回，避免与 block 17 重复。"
+        },
+        {
+          "pc_row_idx": 578,
+          "ps3_row_idx": 317,
+          "relation": "relocated_equivalent",
+          "note": "PC 578 与 PS3 317 逐字一致，已由 PS3 317 承载；列为 already_carried 不重复插回，避免与 block 17 重复。"
+        }
+      ],
+      "anti_dup_note": "插回 PC 571–576 被删的露骨事后对话与旁白；PC 577–578 已逐字保留在 PS3 316–317（block 17），不重复插回，避免同句读两遍。",
+      "audit_group": "G7"
+    },
+    {
+      "script_id": "3907",
+      "block_index": 17,
+      "chapter": "3xxx Coda",
+      "kind": "ps3_only",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        15,
+        17
+      ],
+      "relocation_type": "moved_earlier",
+      "pc_row_range": [],
+      "ps3_row_range": [
+        316,
+        317
+      ],
+      "pc_row_count": 0,
+      "ps3_row_count": 2,
+      "pc_rows_to_insert": [],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [],
+      "ps3_rows_to_keep": [
+        316,
+        317
+      ],
+      "line_mappings": [
+        {
+          "pc_row_idx": 577,
+          "ps3_row_idx": 316,
+          "relation": "relocated_equivalent",
+          "note": "PS3 316 与 PC 577 逐字一致，是 PC 577 被前移的挪位承载；保留 PS3 316 作为 already_carried 落点，block 15 不再插回 PC 577。"
+        },
+        {
+          "pc_row_idx": 578,
+          "ps3_row_idx": 317,
+          "relation": "relocated_equivalent",
+          "note": "PS3 317 与 PC 578 逐字一致，是 PC 578 被前移的挪位承载；保留 PS3 317 作为 already_carried 落点，block 15 不再插回 PC 578。"
+        }
+      ],
+      "anti_dup_note": "保留 PS3 316–317 原句作为 PC 577–578 的既存承载，并让 block 15 将 577–578 标为 already_carried 不再插回，确保这对余韵旁白只读一次。",
+      "audit_group": "G7"
+    },
+    {
+      "script_id": "3907",
+      "block_index": 18,
+      "chapter": "3xxx Coda",
+      "kind": "diff_gap",
+      "censor_category": "relocated_dialogue",
+      "confidence": "medium",
+      "paired_blocks": [
+        18
+      ],
+      "relocation_type": "mixed_delete_and_retain",
+      "pc_row_range": [
+        641,
+        642,
+        643,
+        644,
+        645,
+        646,
+        647,
+        648,
+        649,
+        650,
+        651,
+        652,
+        653,
+        654,
+        655,
+        656,
+        657,
+        658,
+        659,
+        660,
+        661,
+        662,
+        663
+      ],
+      "ps3_row_range": [
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387
+      ],
+      "pc_row_count": 23,
+      "ps3_row_count": 10,
+      "pc_rows_to_insert": [
+        641,
+        642,
+        643,
+        644,
+        645,
+        646,
+        647,
+        648,
+        649,
+        650,
+        651,
+        652,
+        653,
+        654,
+        655,
+        663
+      ],
+      "pc_rows_already_carried": [
+        656,
+        657,
+        658,
+        659,
+        660,
+        661,
+        662
+      ],
+      "ps3_rows_to_remove": [
+        378,
+        379,
+        380
+      ],
+      "ps3_rows_to_keep": [
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387
+      ],
+      "line_mappings": [
+        {
+          "pc_row_idx": 641,
+          "ps3_row_idx": 378,
+          "relation": "compressed_into_summary",
+          "note": "PC 641 和纱高潮后喘息（语音 3907_0383_01）被 PS3 压缩成 378「ん…」；须插回 PC 641 原句并删 PS3 378。"
+        },
+        {
+          "pc_row_idx": 642,
+          "ps3_row_idx": 378,
+          "relation": "compressed_into_summary",
+          "note": "PC 642 春希喘息（语音 3907_0384_00）被压缩替代，须插回 PC 642 原句。"
+        },
+        {
+          "pc_row_idx": 643,
+          "ps3_row_idx": 379,
+          "relation": "compressed_into_summary",
+          "note": "PC 643 和纱『…ちょっと………休ませてくれ』被删并改写进 PS3 379 概述，须插回 PC 643 原句。"
+        },
+        {
+          "pc_row_idx": 644,
+          "ps3_row_idx": 379,
+          "relation": "compressed_into_summary",
+          "note": "PC 644 春希「あ…」被删并压入 378/379 的概述缝合，须插回 PC 644 原句。"
+        },
+        {
+          "pc_row_idx": 645,
+          "ps3_row_idx": 379,
+          "relation": "compressed_into_summary",
+          "note": "PC 645 和纱胸部起伏与粗喘描写被 379 新写概述替换，须插回 PC 645 原句。"
+        },
+        {
+          "pc_row_idx": 646,
+          "ps3_row_idx": 379,
+          "relation": "compressed_into_summary",
+          "note": "PC 646『けれど、未だにその胸にむしゃぶりつく俺を、優しく抱きとめた』被 379 概述替换，须插回 PC 646 原句。"
+        },
+        {
+          "pc_row_idx": 647,
+          "ps3_row_idx": 379,
+          "relation": "compressed_into_summary",
+          "note": "PC 647 和纱『お前…底なしだな…』被删并替换为 379 概述，须插回 PC 647 原句。"
+        },
+        {
+          "pc_row_idx": 648,
+          "ps3_row_idx": 379,
+          "relation": "compressed_into_summary",
+          "note": "PC 648 春希『かずさ、だから…だから俺、全然止まらなくて』被删并替换为 379 概述，须插回 PC 648 原句。"
+        },
+        {
+          "pc_row_idx": 649,
+          "ps3_row_idx": 379,
+          "relation": "compressed_into_summary",
+          "note": "PC 649 和纱『…感じさせること軽々しく言うな…』被删并替换为 379 概述，须插回 PC 649 原句。"
+        },
+        {
+          "pc_row_idx": 650,
+          "ps3_row_idx": 379,
+          "relation": "compressed_into_summary",
+          "note": "PC 650 春希『かずさ…』被删并替换为 379 概述，须插回 PC 650 原句。"
+        },
+        {
+          "pc_row_idx": 651,
+          "ps3_row_idx": 379,
+          "relation": "compressed_into_summary",
+          "note": "PC 651 含着乳头、舌爱抚、唇吸吮的 H 描写被删并替换为 379 概述，须插回 PC 651 原句。"
+        },
+        {
+          "pc_row_idx": 652,
+          "ps3_row_idx": 379,
+          "relation": "compressed_into_summary",
+          "note": "PC 652 用和纱体温、气味、心跳镇静下来的余韵描写被删并替换为 379 概述，须插回 PC 652 原句。"
+        },
+        {
+          "pc_row_idx": 653,
+          "ps3_row_idx": 379,
+          "relation": "compressed_into_summary",
+          "note": "PC 653 和纱『あ～あ、お前ので全身ドロドロだ…』事后台词被删并替换为 379 概述，须插回 PC 653 原句。"
+        },
+        {
+          "pc_row_idx": 654,
+          "ps3_row_idx": 379,
+          "relation": "compressed_into_summary",
+          "note": "PC 654 春希『だってお前、どこでも感じてくれるようになったから…』被删并替换为 379 概述，须插回 PC 654 原句。"
+        },
+        {
+          "pc_row_idx": 655,
+          "ps3_row_idx": 380,
+          "relation": "replaced_truncated_prefix",
+          "note": "PS3 380 虽换新语音 3907_9101_01，但删去 PC 655 开头『あ、あ～…』喘息前缀，非无损承载；须插回 PC 655 原句并删 PS3 380。"
+        },
+        {
+          "pc_row_idx": 656,
+          "ps3_row_idx": 381,
+          "relation": "carried_verbatim_revoiced",
+          "note": "PS3 381 与 PC 656 文本逐字一致（换新语音 3907_9102_00），列为 already_carried 并保留 PS3 381。"
+        },
+        {
+          "pc_row_idx": 657,
+          "ps3_row_idx": 382,
+          "relation": "carried_verbatim_revoiced",
+          "note": "PS3 382 与 PC 657 文本逐字一致（换新语音 3907_9103_01），列为 already_carried 并保留 PS3 382。"
+        },
+        {
+          "pc_row_idx": 658,
+          "ps3_row_idx": 383,
+          "relation": "carried_verbatim_revoiced",
+          "note": "PS3 383 与 PC 658 文本逐字一致（换新语音 3907_9104_00），列为 already_carried 并保留 PS3 383。"
+        },
+        {
+          "pc_row_idx": 659,
+          "ps3_row_idx": 384,
+          "relation": "carried_verbatim_revoiced",
+          "note": "PS3 384 与 PC 659 文本逐字一致（换新语音 3907_9105_01），列为 already_carried 并保留 PS3 384。"
+        },
+        {
+          "pc_row_idx": 660,
+          "ps3_row_idx": 385,
+          "relation": "carried_verbatim_revoiced",
+          "note": "PS3 385 与 PC 660 文本逐字一致（换新语音 3907_9106_00），列为 already_carried 并保留 PS3 385。"
+        },
+        {
+          "pc_row_idx": 661,
+          "ps3_row_idx": 386,
+          "relation": "carried_verbatim_revoiced",
+          "note": "PS3 386 与 PC 661 文本逐字一致（换新语音 3907_9107_01），列为 already_carried 并保留 PS3 386。"
+        },
+        {
+          "pc_row_idx": 662,
+          "ps3_row_idx": 387,
+          "relation": "carried_verbatim",
+          "note": "PS3 387 与 PC 662 日文逐字一致（中文占位符属字形表问题），列为 already_carried 并保留 PS3 387。"
+        },
+        {
+          "pc_row_idx": 663,
+          "ps3_row_idx": null,
+          "relation": "deleted_monologue",
+          "note": "PC 663『俺たちのどちらが旺盛なのかと問われたら…』独白被删无对应，须插回 PC 663 原句。"
+        }
+      ],
+      "anti_dup_note": "插回被压缩删除的 PC 641–654 及 PC 663 独白，并插回被削去喘息前缀的 PC 655，同时删去 378–380 的压缩替代行；PC 656–662 已逐字保留在 PS3 381–387，标为 already_carried 不再插回，避免同句读两遍与半句残留。",
+      "audit_group": "G7"
+    },
+    {
+      "script_id": "3907",
+      "block_index": 52,
+      "chapter": "3xxx Coda",
+      "kind": "diff_gap",
+      "censor_category": "relocated_dialogue",
+      "confidence": "high",
+      "paired_blocks": [
+        41,
+        52
+      ],
+      "relocation_type": "moved_later",
+      "pc_row_range": [
+        968
+      ],
+      "ps3_row_range": [
+        626,
+        627
+      ],
+      "pc_row_count": 1,
+      "ps3_row_count": 2,
+      "pc_rows_to_insert": [
+        968
+      ],
+      "pc_rows_already_carried": [],
+      "ps3_rows_to_remove": [
+        626,
+        627
+      ],
+      "ps3_rows_to_keep": [],
+      "line_mappings": [
+        {
+          "pc_row_idx": 968,
+          "ps3_row_idx": 626,
+          "relation": "deleted_replaced_by_relocated_copy",
+          "note": "PC 968『ドレスだって、指輪だって、届け出の書類も、印鑑も…』被删；PS3 626 是 block 41 内 PC 923 的挪位复述且丢掉『届け出の書類も、印鑑も』，须插回 PC 968 并删 PS3 626。"
+        },
+        {
+          "pc_row_idx": 968,
+          "ps3_row_idx": 627,
+          "relation": "deleted_replaced_by_relocated_copy",
+          "note": "PS3 627 是 block 41 内 PC 924 的挪位复述，与 PC 968 不对应；须删 PS3 627 防重复与内容错位。"
+        },
+        {
+          "pc_row_idx": 923,
+          "ps3_row_idx": 626,
+          "relation": "relocated_copy_duplicate",
+          "note": "PC 923 与 PS3 626 逐字相同；block 41 按 overwrite_with_pc 还原 PC 923 后会在 PS3 626 再读一遍，故删 PS3 626。"
+        },
+        {
+          "pc_row_idx": 924,
+          "ps3_row_idx": 627,
+          "relation": "relocated_copy_duplicate",
+          "note": "PC 924 与 PS3 627 逐字相同；block 41 按 overwrite_with_pc 还原 PC 924 后会与 PS3 627 重复读，故删 PS3 627。"
+        }
+      ],
+      "anti_dup_note": "插回被删的 PC 968（找回「提交的文件、印章」），并删去 PS3 626–627 这对挪自 block 41 PC 923–924 的复制行，使 block 41 还原后不会同句读两遍。",
+      "audit_group": "G7"
+    }
+  ]
+}

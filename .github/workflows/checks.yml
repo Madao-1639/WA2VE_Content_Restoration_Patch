@@ -33,3 +33,6 @@ jobs:
 
       - name: P2 wrap-up gate (corpus & asset manifest)
         run: python script/checks/check_p2_wrapup.py
+
+      - name: Relocation audit & variant spec gate
+        run: python script/checks/check_relocation_and_variants.py

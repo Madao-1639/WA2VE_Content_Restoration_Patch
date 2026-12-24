@@ -88,9 +88,9 @@
         "VOICE.PAK": 3262
       },
       "cg_bg_event_total": 155,
-      "cg_bg_resolved": 149,
+      "cg_bg_resolved": 154,
       "cg_bg_control_only": 1,
-      "cg_bg_unresolved": 5,
+      "cg_bg_unresolved": 0,
       "bgm_se_event_total": 61,
       "bgm_se_resolved": 48,
       "bgm_se_control_only": 13,
@@ -43202,9 +43202,14 @@
           720.0
         ]
       },
-      "status": "unresolved",
-      "matched_members": [],
-      "archives": [],
+      "status": "resolved",
+      "matched_members": [
+        "v210300.tga",
+        "v210301.tga"
+      ],
+      "archives": [
+        "grp.pak"
+      ],
       "occurrences": 1,
       "scripts": [
         "3904"
@@ -43215,7 +43220,7 @@
           "block_index": 3
         }
       ],
-      "resolution_note": "dynamic variant expression '(0+L0[0])'; base v21030* members exist but exact runtime variant requires manual audit",
+      "resolution_note": "static .bnr local-array constant analysis: 3904.bnr: L0[0] reachable values {0, 1} from `L0[0] = (SetSelect(0) + 1) [SetSelect -> 0..1 from 2 SetSelectMess registrations]` @0xcf04 -> {1, 2}; `L0[0] -= 1` @0xd940 -> {0, 1}; variant arg evaluates to {0, 1}; resolved exact grp members ['v210300.tga', 'v210301.tga']",
       "candidate_members": [
         "v210300.tga",
         "v210301.tga"
@@ -43242,9 +43247,14 @@
           720.0
         ]
       },
-      "status": "unresolved",
-      "matched_members": [],
-      "archives": [],
+      "status": "resolved",
+      "matched_members": [
+        "v210400.tga",
+        "v210401.tga"
+      ],
+      "archives": [
+        "grp.pak"
+      ],
       "occurrences": 1,
       "scripts": [
         "3904"
@@ -43255,7 +43265,7 @@
           "block_index": 7
         }
       ],
-      "resolution_note": "dynamic variant expression '(0+L0[0])'; base v21040* members exist but exact runtime variant requires manual audit",
+      "resolution_note": "static .bnr local-array constant analysis: 3904.bnr: L0[0] reachable values {0, 1} from `L0[0] = (SetSelect(0) + 1) [SetSelect -> 0..1 from 2 SetSelectMess registrations]` @0xcf04 -> {1, 2}; `L0[0] -= 1` @0xd940 -> {0, 1}; variant arg evaluates to {0, 1}; resolved exact grp members ['v210400.tga', 'v210401.tga']",
       "candidate_members": [
         "v210400.tga",
         "v210401.tga",
@@ -43288,9 +43298,14 @@
           720.0
         ]
       },
-      "status": "unresolved",
-      "matched_members": [],
-      "archives": [],
+      "status": "resolved",
+      "matched_members": [
+        "v210402.tga",
+        "v210403.tga"
+      ],
+      "archives": [
+        "grp.pak"
+      ],
       "occurrences": 1,
       "scripts": [
         "3904"
@@ -43301,7 +43316,7 @@
           "block_index": 10
         }
       ],
-      "resolution_note": "dynamic variant expression '(2+L0[0])'; base v21040* members exist but exact runtime variant requires manual audit",
+      "resolution_note": "static .bnr local-array constant analysis: 3904.bnr: L0[0] reachable values {2, 3} from `L0[0] = (SetSelect(0) + 1) [SetSelect -> 0..1 from 2 SetSelectMess registrations]` @0xcf04 -> {1, 2}; `L0[0] -= 1` @0xd940 -> {0, 1}; variant arg evaluates to {2, 3}; resolved exact grp members ['v210402.tga', 'v210403.tga']",
       "candidate_members": [
         "v210400.tga",
         "v210401.tga",
@@ -43334,9 +43349,14 @@
           720.0
         ]
       },
-      "status": "unresolved",
-      "matched_members": [],
-      "archives": [],
+      "status": "resolved",
+      "matched_members": [
+        "v210404.tga",
+        "v210405.tga"
+      ],
+      "archives": [
+        "grp.pak"
+      ],
       "occurrences": 1,
       "scripts": [
         "3904"
@@ -43347,7 +43367,7 @@
           "block_index": 10
         }
       ],
-      "resolution_note": "dynamic variant expression '(4+L0[0])'; base v21040* members exist but exact runtime variant requires manual audit",
+      "resolution_note": "static .bnr local-array constant analysis: 3904.bnr: L0[0] reachable values {4, 5} from `L0[0] = (SetSelect(0) + 1) [SetSelect -> 0..1 from 2 SetSelectMess registrations]` @0xcf04 -> {1, 2}; `L0[0] -= 1` @0xd940 -> {0, 1}; variant arg evaluates to {4, 5}; resolved exact grp members ['v210404.tga', 'v210405.tga']",
       "candidate_members": [
         "v210400.tga",
         "v210401.tga",
@@ -43380,9 +43400,14 @@
           720.0
         ]
       },
-      "status": "unresolved",
-      "matched_members": [],
-      "archives": [],
+      "status": "resolved",
+      "matched_members": [
+        "v210406.tga",
+        "v210407.tga"
+      ],
+      "archives": [
+        "grp.pak"
+      ],
       "occurrences": 1,
       "scripts": [
         "3904"
@@ -43393,7 +43418,7 @@
           "block_index": 16
         }
       ],
-      "resolution_note": "dynamic variant expression '(6+L0[0])'; base v21040* members exist but exact runtime variant requires manual audit",
+      "resolution_note": "static .bnr local-array constant analysis: 3904.bnr: L0[0] reachable values {6, 7} from `L0[0] = (SetSelect(0) + 1) [SetSelect -> 0..1 from 2 SetSelectMess registrations]` @0xcf04 -> {1, 2}; `L0[0] -= 1` @0xd940 -> {0, 1}; variant arg evaluates to {6, 7}; resolved exact grp members ['v210406.tga', 'v210407.tga']",
       "candidate_members": [
         "v210400.tga",
         "v210401.tga",
@@ -51197,9 +51222,9 @@
       ],
       "status_counts": {
         "cg_bg": {
-          "resolved": 1,
+          "resolved": 6,
           "control_only": 0,
-          "unresolved": 5
+          "unresolved": 0
         },
         "bgm_se": {
           "resolved": 4,

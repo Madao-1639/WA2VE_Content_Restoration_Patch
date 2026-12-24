@@ -1,0 +1,445 @@
+{
+  "schema": "wa2_pc_ps3_variant_spec/v1",
+  "meta": {
+    "generator": "script/scope/build_variant_spec.py",
+    "inputs": {
+      "scope": "resource/pc_ps3_restore_scope.json",
+      "pc_timeline": "tmp/pc_ee_timeline.json",
+      "cn_timeline": "tmp/pc_ee_cn_timeline.json",
+      "ps3_timeline": "tmp/ps3_jp_timeline.json",
+      "asset_manifest": "resource/pc_restore_asset_manifest.json"
+    },
+    "summary": {
+      "coexist_candidates_total": 2,
+      "variant_ids": [
+        "variant_1012_030_b52",
+        "variant_2511_b14"
+      ],
+      "scripts": [
+        "1012_030",
+        "2511"
+      ]
+    },
+    "trigger_basis_definitions": {
+      "story_independent_rewrite": "全年龄改写段在语义上构成独立新写情节（非单纯压缩/净化），以现场原生选项让 PC 原版与全年龄改写两支共存"
+    },
+    "status_definitions": {
+      "draft_pending_maintainer_approval": "声明式规格草案，选项文案与升格槽位待维护者终审拍板"
+    },
+    "field_notes": {
+      "anchor_before": "分叉前最后共同行（PC/PS3 双锚点，附双语文本）",
+      "anchor_after": "汇合后第一共同行（PC/PS3 双锚点，附双语文本）",
+      "option_semantics": "option_a 对应 PC 原版还原分支；option_b 对应 PS3 全年龄改写分支"
+    }
+  },
+  "ve_exclusive_cg_promotions": [],
+  "ve_exclusive_cg_promotion_policy": {
+    "status": "reserved_until_release",
+    "reserved_slots": [
+      "S1",
+      "S2"
+    ],
+    "slot_definitions": {
+      "S1": "发售后 VE 差分核验确认的 VE 专属新绘 CG",
+      "S2": "发售后图像比对确认无和谐改画、PS3/PC 均无的 VE 专属高清重绘 CG"
+    },
+    "promotion_entry_fields": [
+      "slot",
+      "script_id",
+      "block_index",
+      "anchor_before_row_idx",
+      "anchor_after_row_idx",
+      "ve_member",
+      "promotion_basis"
+    ],
+    "description": "发售后若确认 WA2VE 含有 PS3/PC 基线均无的专属新绘 CG（S1/S2 两类），在此数组追加声明式升格条目，复用本表 anchor/choice_ui 机制进入原生选项共存，不修改既有 PC/PS3 两支条目；当前保留空数组。"
+  },
+  "variants": [
+    {
+      "variant_id": "variant_1012_030_b52",
+      "script_id": "1012_030",
+      "block_index": 52,
+      "chapter": "1xxx IC",
+      "trigger_basis": "story_independent_rewrite",
+      "censor_category": "independent_rewrite",
+      "confidence": "low",
+      "rationale": "PC r597-614 共 18 行整段 H 高潮（无法停止快感、和纱「あたしの中に…お前を、残して」、体内释放与胎内流入、相拥相连、和纱「ありがと、春希。…すごく、痛かったよ」等，10 段语音），PS3 整段删除并在此处写出完整独立的雪菜信件段落 r483-503（『致和纱』长信 + 雪菜专属语音 1012_9020-9023 的四句自白「什么真心话啊。我这个骗子」「那种事，根本做不到…」），PC 本 script 无该信正文；属独立新写的情感心理增量，建议人工复核是否现场原生选项保留（存疑，低置信度）。",
+      "anchor_before": {
+        "pc_row_idx": 596,
+        "ps3_row_idx": 481,
+        "text_jp": "なのに俺は…",
+        "text_cn": "但是，我…",
+        "ps3_text_jp": "なのに俺は…",
+        "alignment_basis": "identical_text"
+      },
+      "anchor_after": {
+        "pc_row_idx": 615,
+        "ps3_row_idx": 504,
+        "text_jp": "「っ…ぅ、ぃ、ぅぅ…っ」",
+        "text_cn": "「…呜、呜、呜呜…」",
+        "ps3_text_jp": "「っ…ぅ、ぃ、ぅぅ…っ」",
+        "alignment_basis": "identical_text"
+      },
+      "needs_global_flag": false,
+      "needs_global_flag_basis": "两支在单剧本 `1012_030` 内由 anchor_after（PC r615 ↔ PS3 r504）闭环汇合，后续行文无分支差异，且无跨剧本回指该分支的读取；故不需要全局标记变量。",
+      "choice_ui": {
+        "prompt_zh": "夜还很长——",
+        "prompt_jp": "夜は、まだ――",
+        "option_a_zh": "与和纱一同沉入夜色",
+        "option_a_jp": "かずさとともに夜に沈む",
+        "option_b_zh": "想起雪菜写下的字句",
+        "option_b_jp": "雪菜の綴った言葉を思い返す"
+      },
+      "option_semantics": {
+        "option_a": "PC 原版路线（branch_a_original）",
+        "option_b": "全年龄改写路线（branch_b_all_ages）"
+      },
+      "branch_a_original": {
+        "pc_row_range": [
+          597,
+          614
+        ],
+        "pc_row_indices": [
+          597,
+          598,
+          599,
+          600,
+          601,
+          602,
+          603,
+          604,
+          605,
+          606,
+          607,
+          608,
+          609,
+          610,
+          611,
+          612,
+          613,
+          614
+        ],
+        "line_count": 18,
+        "voices": [
+          "1012_0631_00.OGG",
+          "1012_0632_01.OGG",
+          "1012_0633_00.OGG",
+          "1012_0634_01.OGG",
+          "1012_0635_00.OGG",
+          "1012_0636_01.OGG",
+          "1012_0637_01.OGG",
+          "1012_0638_01.OGG",
+          "1012_0639_00.OGG",
+          "1012_0640_01.OGG"
+        ],
+        "cg_bg_events": [
+          {
+            "event_id": "cgbg_0013",
+            "kind": "cg",
+            "fn": "V",
+            "args": [
+              1,
+              10190,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1280.0,
+              720.0
+            ],
+            "status": "resolved",
+            "matched_members": [
+              "v101901.tga"
+            ],
+            "archives": [
+              "IC/grp.pak"
+            ]
+          }
+        ],
+        "bgm_se_events": [],
+        "media_summary": "CG/BG 事件 1 个（成员 v101901.tga）；BGM/SE 事件 0 个（无）；PC 语音 10 条"
+      },
+      "branch_b_all_ages": {
+        "ps3_row_range": [
+          482,
+          503
+        ],
+        "ps3_row_indices": [
+          482,
+          483,
+          484,
+          485,
+          486,
+          487,
+          488,
+          489,
+          490,
+          491,
+          492,
+          493,
+          494,
+          495,
+          496,
+          497,
+          498,
+          499,
+          500,
+          501,
+          502,
+          503
+        ],
+        "line_count": 22,
+        "console_voices": [
+          "1012_9020_02.OGG",
+          "1012_9021_02.OGG",
+          "1012_9022_02.OGG",
+          "1012_9023_02.OGG"
+        ],
+        "console_voice_range": "1012_9020_02–1012_9023_02",
+        "shared_voices": []
+      },
+      "status": "draft_pending_maintainer_approval"
+    },
+    {
+      "variant_id": "variant_2511_b14",
+      "script_id": "2511",
+      "block_index": 14,
+      "chapter": "2xxx CC",
+      "trigger_basis": "story_independent_rewrite",
+      "censor_category": "independent_rewrite",
+      "confidence": "medium",
+      "rationale": "PC 共34行为高潮与余韵的露骨性描写（第405行「膣から…精液がこぼれ出し」、第418行高潮拟声与CG 20500等）；PS3 侧删去性描写后在同节拍新写了15行独立场景：保留 PC 400–401/433 的心理描写开头（116–118），随后以新语音 2511_9101–9107 写成一段完整的「过分的男人」对话与心理戏（119–130：麻理「你真的…很过分的男人啊」、春希「…对不起」、旁白「她所说的『过分』…是相当温和的解释」「想要将麻理姐弄得欲仙欲死」），具备独立情感信息增量，非单纯压缩清洗；因仍重述了 PC 400–401/433 且含新语音，标 medium 供人类复核共存与否。",
+      "anchor_before": {
+        "pc_row_idx": 399,
+        "ps3_row_idx": 115,
+        "text_jp": "「北原、北原…あ、もっと…\\n私の、私、の…ああ…んっ、う、く…っ」",
+        "text_cn": "「北原、北原…啊、多多的…\\n我的、我、的…啊啊…嗯嗯、唔、咕…唔」",
+        "ps3_text_jp": "「北原、北原…あ、もっと…\\n私の、私、の…んっ」",
+        "alignment_basis": "same_voice"
+      },
+      "anchor_after": {
+        "pc_row_idx": 434,
+        "ps3_row_idx": 131,
+        "text_jp": "………",
+        "text_cn": "………",
+        "ps3_text_jp": "………",
+        "alignment_basis": "identical_text"
+      },
+      "needs_global_flag": false,
+      "needs_global_flag_basis": "两支在单剧本 `2511` 内由 anchor_after（PC r434 ↔ PS3 r131）闭环汇合，后续行文无分支差异，且无跨剧本回指该分支的读取；故不需要全局标记变量。",
+      "choice_ui": {
+        "prompt_zh": "麻理姐就在眼前——",
+        "prompt_jp": "麻理さんが、すぐそばに――",
+        "option_a_zh": "握紧她的手，不再松开",
+        "option_a_jp": "その手を握り返し、離さない",
+        "option_b_zh": "静下心，听她把话说完",
+        "option_b_jp": "静かに、彼女の言葉へ耳を傾ける"
+      },
+      "option_semantics": {
+        "option_a": "PC 原版路线（branch_a_original）",
+        "option_b": "全年龄改写路线（branch_b_all_ages）"
+      },
+      "branch_a_original": {
+        "pc_row_range": [
+          400,
+          401,
+          402,
+          403,
+          404,
+          405,
+          406,
+          407,
+          408,
+          409,
+          410,
+          411,
+          412,
+          413,
+          414,
+          415,
+          416,
+          417,
+          418,
+          419,
+          420,
+          421,
+          422,
+          423,
+          424,
+          425,
+          426,
+          427,
+          428,
+          429,
+          430,
+          431,
+          432,
+          433
+        ],
+        "pc_row_indices": [
+          400,
+          401,
+          402,
+          403,
+          404,
+          405,
+          406,
+          407,
+          408,
+          409,
+          410,
+          411,
+          412,
+          413,
+          414,
+          415,
+          416,
+          417,
+          418,
+          419,
+          420,
+          421,
+          422,
+          423,
+          424,
+          425,
+          426,
+          427,
+          428,
+          429,
+          430,
+          431,
+          432,
+          433
+        ],
+        "line_count": 34,
+        "voices": [
+          "2511_0206_05.OGG",
+          "2511_0207_00.OGG",
+          "2511_0208_05.OGG",
+          "2511_0209_00.OGG",
+          "2511_0210_05.OGG",
+          "2511_0211_00.OGG",
+          "2511_0212_05.OGG",
+          "2511_0213_05.OGG",
+          "2511_0214_00.OGG",
+          "2511_0215_05.OGG",
+          "2511_0216_00.OGG",
+          "2511_0217_05.OGG",
+          "2511_0218_05.OGG",
+          "2511_0219_00.OGG",
+          "2511_0220_05.OGG",
+          "2511_0221_00.OGG",
+          "2511_0222_05.OGG",
+          "2511_0223_00.OGG",
+          "2511_0224_05.OGG",
+          "2511_0225_00.OGG",
+          "2511_0226_05.OGG"
+        ],
+        "cg_bg_events": [
+          {
+            "event_id": "cgbg_0079",
+            "kind": "cg",
+            "fn": "V",
+            "args": [
+              1,
+              20500,
+              3,
+              0,
+              0,
+              0,
+              0,
+              1280.0,
+              720.0
+            ],
+            "status": "resolved",
+            "matched_members": [
+              "v205003.tga"
+            ],
+            "archives": [
+              "grp.pak"
+            ]
+          },
+          {
+            "event_id": "cgbg_0003",
+            "kind": "bg",
+            "fn": "B",
+            "args": [
+              1,
+              0,
+              0,
+              120,
+              0,
+              0,
+              0,
+              1280.0,
+              720.0
+            ],
+            "status": "resolved",
+            "matched_members": [
+              "B000000.tga",
+              "B000002.tga",
+              "B000003.tga"
+            ],
+            "archives": [
+              "IC/bak.pak",
+              "bak.pak"
+            ]
+          }
+        ],
+        "bgm_se_events": [],
+        "media_summary": "CG/BG 事件 2 个（成员 v205003.tga, B000000.tga, B000002.tga, B000003.tga）；BGM/SE 事件 0 个（无）；PC 语音 21 条"
+      },
+      "branch_b_all_ages": {
+        "ps3_row_range": [
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130
+        ],
+        "ps3_row_indices": [
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130
+        ],
+        "line_count": 15,
+        "console_voices": [
+          "2511_9101_05.OGG",
+          "2511_9102_00.OGG",
+          "2511_9103_05.OGG",
+          "2511_9104_00.OGG",
+          "2511_9105_05.OGG",
+          "2511_9106_05.OGG",
+          "2511_9107_00.OGG"
+        ],
+        "console_voice_range": "2511_9101_05–2511_9107_00",
+        "shared_voices": []
+      },
+      "status": "draft_pending_maintainer_approval"
+    }
+  ]
+}

@@ -51,6 +51,7 @@ Little-Endian 布局：
   - 关键语义映射（实测 71,243 行槽）：`SLoad`/`SCall`（op `0`/`1`）为跨脚本跳转；`SetMessageE`（op `131`）为常规对白（70,793）；`SetMessage`/`SetMessage2`（op `130`/`133`）为段内暂停/系统文本（380）；`SetSelectMess`（op `208`）为选项条目（70 条 / 34 组）；`VI`（op `137`）设置语音场景号、`VV`/`VX`（op `138`/`139`）拼装 `SSSS_LLLL_CC.OGG`（全库 46,015 条语音指令命中归档 46,014 条，正篇 100% 命中，唯一未命中为测试脚本 `LF3` 合成参数）。
 - **`LFScriptFunc*.fnc` 函数签名表**：`u32 base_id`（`LFScriptFunc.fnc` 为 `0`、19 条；`LFScriptFuncEx.fnc` 为 `128`、111 条；合计 130 条）+ 若干定长 120 字节记录（`name[32], u32 flags, u32 return_type, u8 arg_types[16], i32 defaults[16]`）+ `argc` 字节 `,` 分隔符；`flags & 0xFF` 为参数数，`flags & 0x100` 为阻塞标记。
 - **`GFLAG.dat` 与 `Global.vrb`**：`GFLAG.dat` 为 `u32 count` + `count × (u32 index, char[256] cp932_name)`（62 条）；`Global.vrb` 为 CRLF 文本 CSV `type,name,init`（29 条全局变量）。
+- **动态 CG 变体表达式的静态求解**：`V`/`V2`/`H`/`H2` 的第 3 参数可为局部数组表达式（`3904.bnr` 中为 `(0+L0[0])`、`(2+L0[0])`、`(4+L0[0])`、`(6+L0[0])`）。`SetSelectMess`（op `208`）连续注册条目数即选项数，`SetSelect`（op `209`）返回当前选项下标（0 起）；`3904` 中 `L0[0] = SetSelect(0)+1` 经选项分支后 `L0[0] -= 1`，故全部 5 处调用点的 `L0[0]` 精确可达值集合为 `{0, 1}`（对应 `v210300/301`、`v210400..407`）。`script/scope/build_restore_asset_manifest.py` 对 `.bnr` 做语句级 CFG 前向抽象解释，自动求解该有限取值域并解析为精确 `grp` 成员，不写死映射。
 
 ---
 

@@ -2,7 +2,7 @@
 
 本目录存放还原流水线的**声明式输入表**（对齐承载图、范围定案、共存配置、画面/语音判定表与语料）。表是产出端脚本的产物、消费端脚本的输入；修改结构时必须同步更新产出端、消费端与本索引。
 
-> **状态**：当前处于发售前预研阶段，已落地 `pc_ps3_carrier_map.json`（正式非降级双锚点）、`pc_ps3_restore_scope.json`、`corpus/cn/` 与 `pc_restore_asset_manifest.json`。每张表落地时在此补充字段定义、生产者与消费方。
+> **状态**：当前处于发售前预研阶段，已落地 `pc_ps3_carrier_map.json`（正式非降级双锚点）、`pc_ps3_restore_scope.json`、`pc_ps3_relocation_audit.json`、`pc_ps3_variant_spec.json`、`corpus/cn/` 与 `pc_restore_asset_manifest.json`（CG/BG 零未解析）。每张表落地时在此补充字段定义、生产者与消费方。
 
 ---
 
@@ -12,12 +12,14 @@
 |---|---|---|---|---|---|
 | `pc_ps3_carrier_map.json` | 发售前 | PC 原版行 ↔ PS3 槽位的双锚点（语音/日文 LCS）对齐承载图 | `script/scan/align_pc_ps3.py` | `script/scope/`、`script/checks/check_pc_ps3_carrier.py` | ✅ 已落地（正式非降级双锚点，Gate C 无 `--allow-degraded` 通过） |
 | `pc_ps3_restore_scope.json` | 发售前 | 本体（IC/CC/Coda）全年龄改动图谱与逐段语义定案（纯删 / 覆盖 / 独立新写共存候选） | `script/scope/build_pc_ps3_scope.py` | `script/checks/check_pc_ps3_scope.py`、发售后 VE 差分核验与计划生成 | ✅ 已落地（1,057 / 1,057 候选区间闭合） |
+| `pc_ps3_relocation_audit.json` | 发售前 | 39 处 `relocated_or_partial` 逐行防重落点审计（PC 插回/已承载、PS3 删去/保留、配对块与逐行映射） | `script/scope/build_relocation_audit.py` | `script/checks/check_relocation_and_variants.py`、发售后写回计划与接缝治理 | ✅ 已落地（39 / 39 块闭合） |
+| `pc_ps3_variant_spec.json` | 发售前 | 2 处独立新写共存候选的声明式原生选项规格（双锚点、双语选项文案、双分支语音/素材摘要、VE 专属新绘 CG 升格槽位） | `script/scope/build_variant_spec.py` | `script/checks/check_relocation_and_variants.py`、发售后变体路由与写回计划 | ✅ 已落地（2 / 2 块闭合，状态 `draft_pending_maintainer_approval`） |
 | `ve_carrier_map.json` | 发售后 | PC 原版行 ↔ WA2VE 槽位最终承载图（基于 PS3 基线快速校验增量） | `script/build/` | 计划生成、演出同步 | ⬜ 待发售 |
 | `restore_plan.json` | 发售后 | 逐脚本精确写回计划（插入区间、删除槽、接缝归一化点） | `script/build/` | 写盘器、验收闸 | ⬜ 待发售 |
 | `censor_map.json` | 发售后 | 同名图形冲突判定台账（区分和谐改画 / 裁切 / 无和谐高清重绘 / 噪声） | 图像比对 + 人工定案 | 资源写盘器、验收闸 | ⬜ 待发售 |
 | `variant_routes.json` | 发售后 | 原生选项变体共存表（现场选项落点、一线一变量映射、双线隔离资源） | 人工定案 | 写盘器、变体验收闸 | ⬜ 待发售 |
 | `corpus/cn/` | 发售前/后 | 还原区间中文语料（面向 VE 缺失 H 段的中文覆盖，逐行附日文原文核对） | `script/scope/extract_restore_corpus.py` | `script/checks/check_p2_wrapup.py`、多语言文本构建、内容面闸 | ✅ 已落地（53 剧本 / 785 区间 / 6,216 行；CK 占位符 0） |
-| `pc_restore_asset_manifest.json` | 发售前 | PC 原版还原区间素材闭环清单（3,416 语音存在性 + CG/BG/BGM/SE 归档归属与状态） | `script/scope/build_restore_asset_manifest.py` | `script/checks/check_p2_wrapup.py`、素材写盘与发布前缺失审计 | ✅ 已落地（语音 3,416/3,416，CG/BG 155 事件，BGM/SE 61 事件） |
+| `pc_restore_asset_manifest.json` | 发售前 | PC 原版还原区间素材闭环清单（3,416 语音存在性 + CG/BG/BGM/SE 归档归属与状态） | `script/scope/build_restore_asset_manifest.py` | `script/checks/check_p2_wrapup.py`、素材写盘与发布前缺失审计 | ✅ 已落地（语音 3,416/3,416，CG/BG 155 事件全解析、BGM/SE 61 事件） |
 
 ---
 
@@ -58,7 +60,25 @@
 - **语音项字段**：`voice`（文件名）、`present`、`archives`（`VOICE.PAK` / `IC/VOICE.PAK` 命中归属）、`scripts`、`block_count`；要求 3,416 条去重语音与 scope 100% 一致且缺失数为 0。
 - **事件项字段**：`event_id`、`kind`、`fn`、`params`（含 `raw_args` 与解析出的 CG/BG/BGM/SE 编号、变体、淡入等参数）、`status`（`resolved` 直接命中归档成员 / `control_only` 纯清屏、停止、淡出、音量或等待控制 / `unresolved` 动态参数或间接表编号待人工复核）、`matched_members`、`archives`、`occurrences`、`scripts`、`block_refs`、`resolution_note`，动态变体另附 `candidate_members`，BG 另附 `time_modes`。
 - **单剧本索引字段**：`chapter`、`restore_blocks`、`voices`、`cg_bg_event_ids`、`bgm_se_event_ids`、`status_counts`。
-- **数据约束**：语音集合与 `pc_ps3_restore_scope.json` 的 3,416 条去重语音严格一致且零缺失；53 个还原剧本 100% 覆盖；事件状态为封闭枚举；表内零本机绝对路径（EE 目录不写入表）。
+- **动态 CG 变体解析**：`V`/`V2`/`H`/`H2` 第 3 参数为局部数组表达式时，构建脚本对 PC `.bnr` 做语句级 CFG 前向抽象解释（`SetSelect` 返回 `0..选项数-1`，`SetSelectMess` 连续条目数给选项数），求解有限可达取值域并解析为精确 `grp` 归档成员；`3904` 的 5 处动态变体（`(0+L0[0])`、`(2+L0[0])`、`(4+L0[0])`、`(6+L0[0])`）均解析为 `resolved`，`resolution_note` 记录赋值语句、偏移与可达值集合。
+- **数据约束**：语音集合与 `pc_ps3_restore_scope.json` 的 3,416 条去重语音严格一致且零缺失；53 个还原剧本 100% 覆盖；事件状态为封闭枚举且 `cg_bg_unresolved == 0`、`bgm_se_unresolved == 0`；表内零本机绝对路径（EE 目录不写入表）。
+
+### `pc_ps3_relocation_audit.json`
+
+- **生产者**：`script/scope/build_relocation_audit.py`（消费 `resource/pc_ps3_restore_scope.json` 与 `tmp/p2f_relocation_shards/G*.json` 逐行审读分片，幂等复跑；同时生成 `tmp/p2_relocation_audit_report.md` 供人工审阅 39 处逐行操作单）。
+- **消费方**：`script/checks/check_relocation_and_variants.py` 自动化验收闸；发售后写回计划与接缝治理。
+- **顶层字段**：`schema`（`wa2_pc_ps3_relocation_audit/v1`）、`meta`（`generator`、`inputs`、`blocks_total`、`scripts_total`、`scripts`、`relocation_types` 封闭枚举、`relocation_type_counts`、`totals`、`field_notes`）与 `blocks[]`（39 块按 `(script_id, block_index)` 排序）。
+- **块字段**：`script_id`、`block_index`、`chapter`、`kind`、`censor_category`、`confidence`、`paired_blocks`（同剧本配对块号，含自身）、`relocation_type`（`moved_earlier` / `moved_later` / `merged_into_neighbor` / `split_half_line` / `mixed_delete_and_retain`）、`pc_row_range`、`ps3_row_range`、`pc_row_count`、`ps3_row_count`、`pc_rows_to_insert`、`pc_rows_already_carried`、`ps3_rows_to_remove`、`ps3_rows_to_keep`、`line_mappings[]`（`pc_row_idx`、`ps3_row_idx`、`relation`、`note`）、`anti_dup_note`、`audit_group`。
+- **数据约束**：39 / 39 个 `relocated_or_partial` 块 100% 闭合；每块 `pc_rows_to_insert ∩ pc_rows_already_carried == ∅` 且并集精确等于 scope 该块的 PC 行集合；`ps3_rows_to_remove ∩ ps3_rows_to_keep == ∅` 且并集精确等于 scope 该块的 PS3 行集合；`relocation_type` 为封闭枚举；`paired_blocks` 含本块且均为同剧本块号；全表零本机绝对路径。
+
+### `pc_ps3_variant_spec.json`
+
+- **生产者**：`script/scope/build_variant_spec.py`（消费 `resource/pc_ps3_restore_scope.json`、`tmp/pc_ee_timeline.json`、`tmp/pc_ee_cn_timeline.json`、`tmp/ps3_jp_timeline.json` 与 `resource/pc_restore_asset_manifest.json`，幂等复跑）。
+- **消费方**：`script/checks/check_relocation_and_variants.py` 自动化验收闸；发售后变体路由与剧本写回计划。
+- **顶层字段**：`schema`（`wa2_pc_ps3_variant_spec/v1`）、`meta`（`generator`、`inputs`、`summary`、`trigger_basis_definitions`、`status_definitions`、`field_notes`）、`ve_exclusive_cg_promotions`（当前空数组）、`ve_exclusive_cg_promotion_policy`（预留槽位 `S1`/`S2` 定义、升格条目字段与说明）与 `variants[]`。
+- **变体字段**：`variant_id`、`script_id`、`block_index`、`chapter`、`trigger_basis`（固定 `story_independent_rewrite`）、`censor_category`、`confidence`、`rationale`、`anchor_before` / `anchor_after`（`pc_row_idx`、`ps3_row_idx`、`text_jp`、`text_cn`、`ps3_text_jp`、`alignment_basis`）、`needs_global_flag`（`false`）与 `needs_global_flag_basis`、`choice_ui`（`prompt_zh`/`prompt_jp`/`option_a_zh`/`option_a_jp`/`option_b_zh`/`option_b_jp`）、`option_semantics`（`option_a` 为 PC 原版还原分支、`option_b` 为全年龄改写分支）、`branch_a_original`（`pc_row_range`、`pc_row_indices`、`line_count`、`voices`、`cg_bg_events`、`bgm_se_events`、`media_summary`）、`branch_b_all_ages`（`ps3_row_range`、`ps3_row_indices`、`line_count`、`console_voices`、`console_voice_range`、`shared_voices`）、`status`。
+- **数据约束**：2 / 2 个 `coexist_candidate` 块 100% 闭合（`1012_030#52`、`2511#14`）；分支范围、行数、语音清单与 `pc_ps3_restore_scope.json` 严格一致且分支素材事件可在 `pc_restore_asset_manifest.json` 回查；选项双语文案非空；`status` 固定为 `draft_pending_maintainer_approval`；全表零本机绝对路径。
+- **VE 专属新绘 CG 升格槽位**：发售后确认 WA2VE 含 PS3/PC 基线均无的专属新绘 CG（`S1` 差分核验新增 / `S2` 图像比对无和谐重绘）时，在 `ve_exclusive_cg_promotions` 追加声明式条目，复用本表 anchor/choice_ui 机制进入原生选项共存，不修改既有 PC/PS3 两支。
 
 ---
 
