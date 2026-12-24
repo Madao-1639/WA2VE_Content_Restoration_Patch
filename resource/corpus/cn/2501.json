@@ -1,0 +1,35 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "2501",
+  "chapter": "2xxx CC",
+  "block_count": 2,
+  "row_count": 2,
+  "rows": [
+    {
+      "block_index": 0,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 184,
+      "kind": "dialogue",
+      "speaker_jp": "春希",
+      "text_jp": "「何もなかったですよ。\\n露天風呂入って、浴衣で酒飲んでどんちゃん騒ぎ…」",
+      "speaker_cn": "春希",
+      "text_cn": "「什么都没发生。泡了露天温泉，\\n穿着浴衣喝酒然后闹翻天…」",
+      "voice": "2501_0125_00.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 1,
+      "verdict": "pure_delete",
+      "action": "insert_pc_original",
+      "row_idx": 185,
+      "kind": "dialogue",
+      "speaker_jp": "麻理",
+      "text_jp": "「それも何て言うか…\\nクリスマスにあるまじきパーティだな」",
+      "speaker_cn": "麻理",
+      "text_cn": "「那该怎么说呢…\\n真是和圣诞节不相称的宴会啊」",
+      "voice": "2501_0126_05.OGG",
+      "has_unmapped_ck": false
+    }
+  ]
+}

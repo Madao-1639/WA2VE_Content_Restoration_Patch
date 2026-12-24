@@ -1,0 +1,35 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "2007",
+  "chapter": "2xxx CC",
+  "block_count": 2,
+  "row_count": 2,
+  "rows": [
+    {
+      "block_index": 0,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 43,
+      "kind": "dialogue",
+      "speaker_jp": "千晶",
+      "text_jp": "「ああ、一度だけのつもりでついフラフラと\\n若い肉体に溺れちゃったら、その後もしつこく\\n関係を迫られて困ってるって言ってたあのコ？」",
+      "speaker_cn": "千晶",
+      "text_cn": "「啊啊，你是说那个本来只打算和她来一发就了事，\\n结果却沉溺于那个年轻的肉体。\\n在那之后就被迫卷入了纠缠不清的关系的那个女孩子？」",
+      "voice": "2007_0027_04.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 1,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 99,
+      "kind": "dialogue",
+      "speaker_jp": "千晶",
+      "text_jp": "「そんなに気になるぅ？\\n女じゃないのにぃ？\\nもしかして春希ってバイ？」",
+      "speaker_cn": "千晶",
+      "text_cn": "「你就那么在意吗？明明没把我当成女性？\\n难道说，春希你是同性恋？」",
+      "voice": "2007_0061_04.OGG",
+      "has_unmapped_ck": false
+    }
+  ]
+}

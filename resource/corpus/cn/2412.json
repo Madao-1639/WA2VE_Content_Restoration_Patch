@@ -1,0 +1,22 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "2412",
+  "chapter": "2xxx CC",
+  "block_count": 1,
+  "row_count": 1,
+  "rows": [
+    {
+      "block_index": 0,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 57,
+      "kind": "dialogue",
+      "speaker_jp": "千晶",
+      "text_jp": "「あたし？　昨夜正直に言ったじゃん。\\n春希が背中越しに両手でおっぱい揉みまくってた時にさ」",
+      "speaker_cn": "千晶",
+      "text_cn": "「我？昨晚不是说得很明白了嘛。\\n在春希的两手从我背后伸过来拼命揉胸部的时候」",
+      "voice": "2412_0045_04.OGG",
+      "has_unmapped_ck": false
+    }
+  ]
+}

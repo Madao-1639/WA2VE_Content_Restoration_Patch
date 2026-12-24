@@ -35,6 +35,7 @@ Little-Endian 布局：
   - `+0x20` `u32 size`
   - `+0x24` `u32 offset`
 - **语音实测（WA2 EE）**：`VOICE.PAK` 含 38,736 条 `.ogg`、`IC/VOICE.PAK` 含 7,271 条 `.ogg`（均未压缩，直接为 `OggS`），命名形如 `<场景号>_<序号>_<角色ID>.OGG`（如 `1002_0000_10.OGG`）。
+- **安装盘 `.LAC` 区分**：EE 实体安装盘自带的打包 `.LAC` 为 120 字节/条的明文 CP932 无压缩格式，与已安装游戏目录内的运行期 `LAC0`（`VOICE.PAK`/`BGM.PAK`/`SE.PAK`）不同；`extract_pc_timeline.py` 面向已安装（或已合并 DISC1 + DISC2）的运行期目录（同目录含 `script.pak`、`VOICE.PAK`、`IC/VOICE.PAK`）。
 
 ### 3. 脚本组织与 `LSCR` 字节码（`script.pak` / `IC/script.pak` / `ck-gal.pak`）
 
@@ -59,7 +60,7 @@ Little-Endian 布局：
 
 ### 1. 目录构成与存储分工
 
-- `PS3_GAME/USRDIR/EBOOT.BIN`（7.10 MB）：PS3 SELF/NPDRM 加密可执行文件（魔数 `"SCE\x00"`，`key_revision 0x001c`、`self_type APP`）。解密后的 `EBOOT.ELF` 为 64 位大端 PowerPC ELF；**全部剧本脚本（`.bnr` / `.txt`，ELZMA 压缩）内嵌于其资源表**（参考上游 `kid23/WHITE_ALBUM2`：`WA2_EBOOT101_INDEX = 0x10765C`，基址差 `EBOOT_OFFSET = 0x10000`，每条 16 字节 Big-Endian：`name_off, data_off, uncomp_size, block_size`）。实测该表共 437 条（216 `.bnr` + 216 `.txt` + 2 `.fnc` + 2 `.dat` + 1 `.vrb`），`tool/ps3eboot.py` 支持默认偏移及锚点扫描回退；全部成员 ELZMA 解压长度与 `uncomp_size` 逐一相等。
+- `PS3_GAME/USRDIR/EBOOT.BIN`：PS3 SELF/NPDRM 加密可执行文件（魔数 `"SCE\x00"`，`key_revision 0x001c`、`self_type APP`）。解密后的 `EBOOT.ELF` 为 64 位大端 PowerPC ELF；**全部剧本脚本（`.bnr` / `.txt`，ELZMA 压缩）内嵌于其资源表**（基址差 `EBOOT_OFFSET = 0x10000`，每条 16 字节 Big-Endian：`name_off, data_off, uncomp_size, block_size`；实测日文原版 v1.00 起点为 `0x106EDC`，v1.01 起点为 `0x10765C`，两者恰好相差 `120 × 16 = 0x780` 字节）。实测该表共 437 条（216 `.bnr` + 216 `.txt` + 2 `.fnc` + 2 `.dat` + 1 `.vrb`），`tool/ps3eboot.py` 命中偏移或 `1001_bnr` 锚点后均会向前按 16 字节步长倒推回真正第 0 项，避免多版本偏移落入表中部而漏掉前部成员；全部成员 ELZMA 解压长度与 `uncomp_size` 逐一相等。
 - `PS3_GAME/USRDIR/data.dar`（1.91 GB，2,929 成员：1,663 压缩 + 1,266 未压缩）：图形、纹理、音效与特效资源（实测类型：`.at3` RIFF、`.gtf` 魔数 `0xFF010102`、`.eg` 魔数 `0x67452301`、`.inas` 魔数 `INAS`、`.pkgdds`）。不含剧本脚本。
 - `PS3_GAME/USRDIR/voice.dar`（2.41 GB，45,087 成员，全未压缩）：全部为 `RIFF` ATRAC3（`.at3`）语音数据。
 - `PS3_GAME/USRDIR/movie/mv*.pam`：视频文件（`mv00`–`mv25` + `thumb_a/b`）。
@@ -78,8 +79,8 @@ Little-Endian 布局：
 
 ### 3. PS3 剧本与文本（`.bnr` / `.txt`）实测
 
-- PS3 `.bnr` 与 PC 同为 **Little-Endian `LSCR`** 字节码格式，指令集沿用同一套 `LSCR` 标签与 `LFScriptFunc*.fnc` 函数编号；PS3 `LFScriptFunc.fnc` 19 条、`LFScriptFuncEx.fnc` 116 条（新增 `VXV`/`Wait2`/`IfSkip`/`GetSkip2`/`VWait`/`EyeCatch`/`InfoAdditionalContent`/`Trophy`/`GetTrialFlag` 等 235–243 号函数）。216 / 216 个 PS3 `.bnr` 可 100% 线性平铺解析，文本索引 0 越界。
-- **自定义 2 字节字库码文本（PC `ck-gal.pak` 与 PS3 汉化补丁）**：两者均沿用 `byte >= 0x81` 取 2 字节 `(b1 << 8) | b2`、`< 0x81` 取单字节 ASCII 的词法切分（`tool/glyphmap.py`）。实测 `ck-gal.pak` 与 `script.pak` 全部 187 个剧本的 `.txt` 字段数 100% 一致；PS3 汉化版 `EBOOT.ELF` 在 `0x120D00` 处存有 3,863 项递增合法码位表，全库 3,618 个 2 字节码全部落在该表内。详见 [lessons-learned.md](lessons-learned.md)。
+- PS3 `.bnr` 与 PC 同为 **Little-Endian `LSCR`** 字节码格式，指令集沿用同一套 `LSCR` 标签与 `LFScriptFunc*.fnc` 函数编号；PS3 `LFScriptFunc.fnc` 19 条、`LFScriptFuncEx.fnc` 116 条（新增 `VXV`/`Wait2`/`IfSkip`/`GetSkip2`/`VWait`/`EyeCatch`/`InfoAdditionalContent`/`Trophy`/`GetTrialFlag` 等 235–243 号函数）。216 / 216 个 PS3 `.bnr` 可 100% 线性平铺解析，文本索引 0 越界；日文原版 v1.00 `.txt` 为标准 CP932 日文原文（平假名占比 `0.563`，CP932 解码 0 错误）。
+- **自定义 2 字节字库码文本（PC `ck-gal.pak` 与 PS3 汉化补丁）**：两者均沿用 `byte >= 0x81` 取 2 字节 `(b1 << 8) | b2`、`< 0x81` 取单字节 ASCII 的词法切分（`tool/glyphmap.py`）。实测 `ck-gal.pak` 与 `script.pak` 全部 187 个剧本的 `.txt` 字段数 100% 一致；PS3 汉化版 `EBOOT.ELF` 在 `0x120D00` 处存有 3,863 项递增合法码位表，全库 3,618 个 2 字节码全部落在该表内。
 
 ---
 

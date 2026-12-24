@@ -1,0 +1,22 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "3908",
+  "chapter": "3xxx Coda",
+  "block_count": 1,
+  "row_count": 1,
+  "rows": [
+    {
+      "block_index": 0,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 126,
+      "kind": "dialogue",
+      "speaker_jp": "かずさ",
+      "text_jp": "「いいじゃないか。\\nあの後のセックス、いつもよりすごく気持ち良かったんだ。\\nあたし、あれだけで満足したんだよ」",
+      "speaker_cn": "和纱",
+      "text_cn": "「有什么不好的嘛。\\n在那之后的做爱，可是比以往的感觉都要更好哦。\\n我、只要有那些就能够满足了哦」",
+      "voice": "3908_0095_01.OGG",
+      "has_unmapped_ck": false
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "2406",
+  "chapter": "2xxx CC",
+  "block_count": 2,
+  "row_count": 2,
+  "rows": [
+    {
+      "block_index": 0,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 338,
+      "kind": "dialogue",
+      "speaker_jp": "千晶",
+      "text_jp": "「腹いせに、めちゃくちゃに犯す？\\n…今のあたし、少し汗くさいけど我慢してね？」",
+      "speaker_cn": "千晶",
+      "text_cn": "「为了泄愤，就狠狠地侵犯我吧？\\n…现在我身上稍微有点汗，你就将就吧？」",
+      "voice": "2406_0203_04.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 1,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 366,
+      "kind": "dialogue",
+      "speaker_jp": "千晶",
+      "text_jp": "「春希の涙、美味しい…っ、\\nん、んぅ…ちゅぷ…は、ぁぁん…っ」",
+      "speaker_cn": "千晶",
+      "text_cn": "「春希的泪，好甘甜…\\n嗯，唔…啾…哈，啊啊嗯…」",
+      "voice": "2406_0222_04.OGG",
+      "has_unmapped_ck": false
+    }
+  ]
+}

@@ -107,8 +107,8 @@
 | 里程碑 | 目标与核心任务 | 输入 | 交付产物 / 入库表 | 验收门禁 | 状态 |
 |---|---|---|---|---|---|
 | **P0 · 工程骨架与只读探针** | 建立 SDD 规格与规划；落地 PC `KCAP`/`LAC0`、PS3 `DAR`/`ELZMA`、STING `PCK`/`SDAT` 纯标准库只读解析库；完成 EE / PS3 / WA1 三端初探 | EE、PS3、WA1 Steam | `doc/spec.md`、`doc/file-formats.md`、`tool/{leafpak,ps3dar,stingpck}.py` | 三套样本实测 0 报错；隐私与无 Shebang 扫描通过 | ✅ 已完成 |
-| **P1 · PS3 剧本导出与双锚点对齐** | 解密 PS3 `EBOOT.BIN → EBOOT.ELF` 并导出全部 PS3 脚本；解析 PC EE `LSCR`（`.bnr`）与 `.txt` 对白/语音引用；建立 `PC ↔ PS3` 双锚点承载图 | PC EE `script.pak` + `VOICE.PAK`、PS3 `EBOOT.ELF` + `voice.dar` | `tool/lscr.py`、`tool/ps3eboot.py`、`script/scan/align_pc_ps3.py`、`resource/pc_ps3_carrier_map.json` | 187 剧本全量扫描非零计数；无倒序锚点；语音与日文双锚点覆盖率审计通过 | 🔄 工具链完成，待日文原版 PS3 补跑正式承载图 |
-| **P2 · 本体全年龄改动图谱与语料索引** | 逐段语义判读（纯删 / 覆盖 / 独立新写共存候选 / 挪位回述）；提取原版 H 区间素材引用清单；解码 `ck-gal.pak` 码表建立还原区间简体中文语料索引 | 差异包、EE `ck-gal.pak`、`pc_ps3_carrier_map.json` | `resource/pc_ps3_restore_scope.json`、`resource/corpus/cn/`、资源引用清单 | 全候选区间人工定案 100% 闭合；半行/挪位反例零遗漏；简中语料逐行非空、无乱码 | 🔄 语义范围表已落地（1,057/1,057 闭合），待语料与素材闭环收尾 |
+| **P1 · PS3 剧本导出与双锚点对齐** | 解密 PS3 `EBOOT.BIN → EBOOT.ELF` 并导出全部 PS3 脚本；解析 PC EE `LSCR`（`.bnr`）与 `.txt` 对白/语音引用；建立 `PC ↔ PS3` 双锚点承载图 | PC EE `script.pak` + `VOICE.PAK`、PS3 `EBOOT.ELF` + `voice.dar` | `tool/lscr.py`、`tool/ps3eboot.py`、`script/scan/align_pc_ps3.py`、`resource/pc_ps3_carrier_map.json` | 187 剧本全量扫描非零计数；无倒序锚点；语音与日文双锚点覆盖率审计通过 | ✅ 已完成 |
+| **P2 · 本体全年龄改动图谱与语料索引** | 逐段语义判读（纯删 / 覆盖 / 独立新写共存候选 / 挪位回述）；提取原版 H 区间素材引用清单；解码 `ck-gal.pak` 码表建立还原区间简体中文语料索引 | 差异包、EE `ck-gal.pak`、`pc_ps3_carrier_map.json` | `resource/pc_ps3_restore_scope.json`、`resource/corpus/cn/`、`resource/pc_restore_asset_manifest.json` | 全候选区间人工定案 100% 闭合；半行/挪位反例零遗漏；简中语料逐行非空、无乱码；语音 100% 闭环 | ✅ 已完成 |
 
 ### 阶段 B：发售后落地（2027-03-25 起）
 

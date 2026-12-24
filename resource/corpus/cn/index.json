@@ -1,0 +1,356 @@
+{
+  "schema": "wa2_restore_corpus_index/v1",
+  "meta": {
+    "generator": "script/scope/extract_restore_corpus.py",
+    "inputs": {
+      "scope": "resource/pc_ps3_restore_scope.json",
+      "pc_timeline": "tmp/pc_ee_timeline.json",
+      "pc_cn_timeline": "tmp/pc_ee_cn_timeline.json"
+    },
+    "script_count": 53,
+    "block_count": 785,
+    "row_count": 6216,
+    "non_empty_text_jp": 6216,
+    "non_empty_text_cn": 6216,
+    "non_empty_speaker_jp": 3418,
+    "non_empty_speaker_cn": 3418,
+    "row_kind_counts": {
+      "dialogue": 6215,
+      "system_text": 1
+    },
+    "verdict_counts": {
+      "coexist_candidate": 2,
+      "overwrite_censor": 567,
+      "pure_delete": 177,
+      "relocated_or_partial": 39
+    },
+    "unmapped_ck_row_count": 0,
+    "unmapped_ck_rows": [],
+    "field_notes": {
+      "rows_order": "sorted by (block_index, row_idx) ascending per script file",
+      "speaker_jp/text_jp": "PC original Japanese timeline text (CP932-decoded)",
+      "speaker_cn/text_cn": "PC CK-GAL Chinese timeline text",
+      "has_unmapped_ck": "true when any text/speaker field contains a [CK:...] placeholder"
+    }
+  },
+  "scripts": {
+    "1005": {
+      "file": "1005.json",
+      "chapter": "1xxx IC",
+      "block_count": 2,
+      "row_count": 1
+    },
+    "1008_050": {
+      "file": "1008_050.json",
+      "chapter": "1xxx IC",
+      "block_count": 3,
+      "row_count": 3
+    },
+    "1010": {
+      "file": "1010.json",
+      "chapter": "1xxx IC",
+      "block_count": 4,
+      "row_count": 4
+    },
+    "1010_030": {
+      "file": "1010_030.json",
+      "chapter": "1xxx IC",
+      "block_count": 20,
+      "row_count": 20
+    },
+    "1010_050": {
+      "file": "1010_050.json",
+      "chapter": "1xxx IC",
+      "block_count": 11,
+      "row_count": 20
+    },
+    "1010_070": {
+      "file": "1010_070.json",
+      "chapter": "1xxx IC",
+      "block_count": 1,
+      "row_count": 1
+    },
+    "1011_030": {
+      "file": "1011_030.json",
+      "chapter": "1xxx IC",
+      "block_count": 2,
+      "row_count": 2
+    },
+    "1012_030": {
+      "file": "1012_030.json",
+      "chapter": "1xxx IC",
+      "block_count": 52,
+      "row_count": 195
+    },
+    "2007": {
+      "file": "2007.json",
+      "chapter": "2xxx CC",
+      "block_count": 2,
+      "row_count": 2
+    },
+    "2012": {
+      "file": "2012.json",
+      "chapter": "2xxx CC",
+      "block_count": 1,
+      "row_count": 2
+    },
+    "2017": {
+      "file": "2017.json",
+      "chapter": "2xxx CC",
+      "block_count": 3,
+      "row_count": 3
+    },
+    "2019": {
+      "file": "2019.json",
+      "chapter": "2xxx CC",
+      "block_count": 10,
+      "row_count": 15
+    },
+    "2030": {
+      "file": "2030.json",
+      "chapter": "2xxx CC",
+      "block_count": 1,
+      "row_count": 1
+    },
+    "2031": {
+      "file": "2031.json",
+      "chapter": "2xxx CC",
+      "block_count": 65,
+      "row_count": 1247
+    },
+    "2032": {
+      "file": "2032.json",
+      "chapter": "2xxx CC",
+      "block_count": 9,
+      "row_count": 9
+    },
+    "2310": {
+      "file": "2310.json",
+      "chapter": "2xxx CC",
+      "block_count": 15,
+      "row_count": 17
+    },
+    "2311": {
+      "file": "2311.json",
+      "chapter": "2xxx CC",
+      "block_count": 1,
+      "row_count": 1
+    },
+    "2312": {
+      "file": "2312.json",
+      "chapter": "2xxx CC",
+      "block_count": 15,
+      "row_count": 209
+    },
+    "2313": {
+      "file": "2313.json",
+      "chapter": "2xxx CC",
+      "block_count": 68,
+      "row_count": 622
+    },
+    "2317": {
+      "file": "2317.json",
+      "chapter": "2xxx CC",
+      "block_count": 1,
+      "row_count": 1
+    },
+    "2401": {
+      "file": "2401.json",
+      "chapter": "2xxx CC",
+      "block_count": 55,
+      "row_count": 237
+    },
+    "2402": {
+      "file": "2402.json",
+      "chapter": "2xxx CC",
+      "block_count": 53,
+      "row_count": 523
+    },
+    "2403": {
+      "file": "2403.json",
+      "chapter": "2xxx CC",
+      "block_count": 1,
+      "row_count": 1
+    },
+    "2404": {
+      "file": "2404.json",
+      "chapter": "2xxx CC",
+      "block_count": 1,
+      "row_count": 1
+    },
+    "2406": {
+      "file": "2406.json",
+      "chapter": "2xxx CC",
+      "block_count": 2,
+      "row_count": 2
+    },
+    "2408": {
+      "file": "2408.json",
+      "chapter": "2xxx CC",
+      "block_count": 7,
+      "row_count": 7
+    },
+    "2409": {
+      "file": "2409.json",
+      "chapter": "2xxx CC",
+      "block_count": 1,
+      "row_count": 1
+    },
+    "2410": {
+      "file": "2410.json",
+      "chapter": "2xxx CC",
+      "block_count": 13,
+      "row_count": 15
+    },
+    "2411": {
+      "file": "2411.json",
+      "chapter": "2xxx CC",
+      "block_count": 1,
+      "row_count": 1
+    },
+    "2412": {
+      "file": "2412.json",
+      "chapter": "2xxx CC",
+      "block_count": 1,
+      "row_count": 1
+    },
+    "2413": {
+      "file": "2413.json",
+      "chapter": "2xxx CC",
+      "block_count": 1,
+      "row_count": 1
+    },
+    "2501": {
+      "file": "2501.json",
+      "chapter": "2xxx CC",
+      "block_count": 2,
+      "row_count": 2
+    },
+    "2504": {
+      "file": "2504.json",
+      "chapter": "2xxx CC",
+      "block_count": 21,
+      "row_count": 107
+    },
+    "2507": {
+      "file": "2507.json",
+      "chapter": "2xxx CC",
+      "block_count": 17,
+      "row_count": 337
+    },
+    "2508": {
+      "file": "2508.json",
+      "chapter": "2xxx CC",
+      "block_count": 6,
+      "row_count": 6
+    },
+    "2509": {
+      "file": "2509.json",
+      "chapter": "2xxx CC",
+      "block_count": 8,
+      "row_count": 32
+    },
+    "2511": {
+      "file": "2511.json",
+      "chapter": "2xxx CC",
+      "block_count": 16,
+      "row_count": 333
+    },
+    "2513": {
+      "file": "2513.json",
+      "chapter": "2xxx CC",
+      "block_count": 24,
+      "row_count": 65
+    },
+    "2516": {
+      "file": "2516.json",
+      "chapter": "2xxx CC",
+      "block_count": 2,
+      "row_count": 2
+    },
+    "3001": {
+      "file": "3001.json",
+      "chapter": "3xxx Coda",
+      "block_count": 10,
+      "row_count": 259
+    },
+    "3013": {
+      "file": "3013.json",
+      "chapter": "3xxx Coda",
+      "block_count": 2,
+      "row_count": 5
+    },
+    "3015": {
+      "file": "3015.json",
+      "chapter": "3xxx Coda",
+      "block_count": 37,
+      "row_count": 441
+    },
+    "3016": {
+      "file": "3016.json",
+      "chapter": "3xxx Coda",
+      "block_count": 1,
+      "row_count": 1
+    },
+    "3102": {
+      "file": "3102.json",
+      "chapter": "3xxx Coda",
+      "block_count": 1,
+      "row_count": 1
+    },
+    "3107": {
+      "file": "3107.json",
+      "chapter": "3xxx Coda",
+      "block_count": 5,
+      "row_count": 12
+    },
+    "3210": {
+      "file": "3210.json",
+      "chapter": "3xxx Coda",
+      "block_count": 6,
+      "row_count": 304
+    },
+    "3901": {
+      "file": "3901.json",
+      "chapter": "3xxx Coda",
+      "block_count": 31,
+      "row_count": 210
+    },
+    "3902": {
+      "file": "3902.json",
+      "chapter": "3xxx Coda",
+      "block_count": 37,
+      "row_count": 250
+    },
+    "3904": {
+      "file": "3904.json",
+      "chapter": "3xxx Coda",
+      "block_count": 16,
+      "row_count": 146
+    },
+    "3905": {
+      "file": "3905.json",
+      "chapter": "3xxx Coda",
+      "block_count": 32,
+      "row_count": 51
+    },
+    "3906": {
+      "file": "3906.json",
+      "chapter": "3xxx Coda",
+      "block_count": 39,
+      "row_count": 89
+    },
+    "3907": {
+      "file": "3907.json",
+      "chapter": "3xxx Coda",
+      "block_count": 49,
+      "row_count": 397
+    },
+    "3908": {
+      "file": "3908.json",
+      "chapter": "3xxx Coda",
+      "block_count": 1,
+      "row_count": 1
+    }
+  }
+}

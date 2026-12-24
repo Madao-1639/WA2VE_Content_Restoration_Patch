@@ -1,0 +1,87 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "2508",
+  "chapter": "2xxx CC",
+  "block_count": 6,
+  "row_count": 6,
+  "rows": [
+    {
+      "block_index": 0,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 132,
+      "kind": "dialogue",
+      "speaker_jp": "佐和子",
+      "text_jp": "「何よその愛欲だだ漏れな週末は。\\n…うらやましいにも程があるわよ」",
+      "speaker_cn": "佐和子",
+      "text_cn": "「什么啊那爱欲满满的周末。\\n…太让我羡慕了」",
+      "voice": "2508_0091_34.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 1,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 134,
+      "kind": "dialogue",
+      "speaker_jp": "佐和子",
+      "text_jp": "「一般論で誤魔化そうとするなこの変態」",
+      "speaker_cn": "佐和子",
+      "text_cn": "「别想用一般论来蒙混过去啊你这变态」",
+      "voice": "2508_0093_34.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 2,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 146,
+      "kind": "dialogue",
+      "speaker_jp": "佐和子",
+      "text_jp": "「だって普通、５回も中に出されたら、\\nピル飲んでても妊娠するよ？」",
+      "speaker_cn": "佐和子",
+      "text_cn": "「因为普通来讲啊，被内射5次的话，\\n就算喝了药都也是会怀上的哦？」",
+      "voice": "2508_0105_34.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 3,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 148,
+      "kind": "dialogue",
+      "speaker_jp": "佐和子",
+      "text_jp": "「知らなかったの？\\nあれってセックス３回分くらいまでしか\\n効果ないんだからね？」",
+      "speaker_cn": "佐和子",
+      "text_cn": "「你不知道？\\n那个药只能抵消最多3次内射\\n你那样完全没效用了呢？」",
+      "voice": "2508_0107_34.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 4,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 175,
+      "kind": "dialogue",
+      "speaker_jp": "佐和子",
+      "text_jp": "「だいたい、最初に押し倒された時に、\\nあんたがさっさとパンツ脱いでれば、\\nこの問題はあっという間に解決してたのよ」",
+      "speaker_cn": "佐和子",
+      "text_cn": "「再说了，最初被按倒的时候，\\n你干干脆脆地把内裤一脱，\\n这问题一瞬间不就解决了么」",
+      "voice": "2508_0126_34.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 5,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 178,
+      "kind": "dialogue",
+      "speaker_jp": "麻理",
+      "text_jp": "「なんで佐和子はそんなに明け透けなのよ。\\nあんたの頭の中にはセックスのことしかないの？」",
+      "speaker_cn": "麻理",
+      "text_cn": "「为什么佐和子你说得那么露骨啊。\\n你的脑袋里只剩下做爱了么？」",
+      "voice": "2508_0129_05.OGG",
+      "has_unmapped_ck": false
+    }
+  ]
+}

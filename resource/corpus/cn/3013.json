@@ -1,0 +1,74 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "3013",
+  "chapter": "3xxx Coda",
+  "block_count": 2,
+  "row_count": 5,
+  "rows": [
+    {
+      "block_index": 0,
+      "verdict": "pure_delete",
+      "action": "insert_pc_original",
+      "row_idx": 1259,
+      "kind": "dialogue",
+      "speaker_jp": "",
+      "text_jp": "自分に起きた、心と体の反応が恐ろしい。\\n揺れる心が本能に及ぼす作用が恨めしい。",
+      "speaker_cn": "",
+      "text_cn": "我恐惧着那发生在我身心中的反应\\n厌恶着因内心的动摇而引起的触及本能的作用。",
+      "voice": null,
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 0,
+      "verdict": "pure_delete",
+      "action": "insert_pc_original",
+      "row_idx": 1260,
+      "kind": "dialogue",
+      "speaker_jp": "",
+      "text_jp": "全身を覆う重い疲労感。\\nそれは激情と快感の伴った過ちの結果。",
+      "speaker_cn": "",
+      "text_cn": "覆盖全身的沉重的疲惫感。\\n那是经历了激情与快感后伴随的后遗症。",
+      "voice": null,
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 0,
+      "verdict": "pure_delete",
+      "action": "insert_pc_original",
+      "row_idx": 1261,
+      "kind": "dialogue",
+      "speaker_jp": "春希",
+      "text_jp": "「～～～っ！」",
+      "speaker_cn": "春希",
+      "text_cn": "「～～～呜！」",
+      "voice": "3013_0720_00.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 0,
+      "verdict": "pure_delete",
+      "action": "insert_pc_original",
+      "row_idx": 1262,
+      "kind": "dialogue",
+      "speaker_jp": "",
+      "text_jp": "俺の気持ちが激しく動いてしまった証が、\\n下着の中に溜まっていた。",
+      "speaker_cn": "",
+      "text_cn": "那些足以证明我内心激荡的证据，\\n全都积攒到了内衣上。",
+      "voice": null,
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 1,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 1264,
+      "kind": "dialogue",
+      "speaker_jp": "",
+      "text_jp": "たった数分、目を閉じてしまっただけで。",
+      "speaker_cn": "",
+      "text_cn": "就发生在仅仅数分钟前，在我闭上眼睛的片刻间。",
+      "voice": null,
+      "has_unmapped_ck": false
+    }
+  ]
+}

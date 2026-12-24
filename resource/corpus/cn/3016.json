@@ -1,0 +1,22 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "3016",
+  "chapter": "3xxx Coda",
+  "block_count": 1,
+  "row_count": 1,
+  "rows": [
+    {
+      "block_index": 1,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 560,
+      "kind": "dialogue",
+      "speaker_jp": "",
+      "text_jp": "『五年前と同じ』とかずさは言ってるけれど、\\n似ても似つかない、肉体だけの結びつき。",
+      "speaker_cn": "",
+      "text_cn": "虽然和纱说着『和五年前一样』，\\n但却是相似而又不同的，只有肉体的结合。",
+      "voice": null,
+      "has_unmapped_ck": false
+    }
+  ]
+}

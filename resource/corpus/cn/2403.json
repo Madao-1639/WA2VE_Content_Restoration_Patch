@@ -1,0 +1,22 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "2403",
+  "chapter": "2xxx CC",
+  "block_count": 1,
+  "row_count": 1,
+  "rows": [
+    {
+      "block_index": 0,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 104,
+      "kind": "dialogue",
+      "speaker_jp": "武也",
+      "text_jp": "「な、春希、無修正ＡＶとかあるか？\\n上映会やろうぜ上映会」",
+      "speaker_cn": "武也",
+      "text_cn": "「呐，春希，无修正AV有不？来开上映会吧」",
+      "voice": "2403_0085_10.OGG",
+      "has_unmapped_ck": false
+    }
+  ]
+}

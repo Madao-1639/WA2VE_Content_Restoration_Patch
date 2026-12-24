@@ -1,0 +1,61 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "1010",
+  "chapter": "1xxx IC",
+  "block_count": 4,
+  "row_count": 4,
+  "rows": [
+    {
+      "block_index": 1,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 181,
+      "kind": "dialogue",
+      "speaker_jp": "雪菜",
+      "text_jp": "「ん、ん、ん…は、あむ…ちゅ…」",
+      "speaker_cn": "雪菜",
+      "text_cn": "「唔、唔、唔…哈、啊唔…啾…」",
+      "voice": "1010_0132_02.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 2,
+      "verdict": "pure_delete",
+      "action": "insert_pc_original",
+      "row_idx": 183,
+      "kind": "dialogue",
+      "speaker_jp": "",
+      "text_jp": "強くすぼめて押しつけてきたり、\\n軽く開いて覆い被せてみたり、\\n閉じたり開いたりして俺の唇を挟んでみたり。",
+      "speaker_cn": "",
+      "text_cn": "有时候会缩成一团压过来，\\n有时候会微微张开覆盖过来，\\n有时候又会一张一和地夹住我的嘴唇。",
+      "voice": null,
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 3,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 184,
+      "kind": "dialogue",
+      "speaker_jp": "雪菜",
+      "text_jp": "「ふぅ…ん、んむ…あ、あ…は、はぁ、はぁぁ…っ」",
+      "speaker_cn": "雪菜",
+      "text_cn": "「呼…唔、唔…啊、啊…哈、哈啊、哈啊啊…」",
+      "voice": "1010_0133_02.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 4,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 219,
+      "kind": "dialogue",
+      "speaker_jp": "雪菜",
+      "text_jp": "「ん、んむぅ…は、ちゅぷ…あ、んっ」",
+      "speaker_cn": "雪菜",
+      "text_cn": "「唔、唔…哈、啾…啊、唔」",
+      "voice": "1010_0150_02.OGG",
+      "has_unmapped_ck": false
+    }
+  ]
+}

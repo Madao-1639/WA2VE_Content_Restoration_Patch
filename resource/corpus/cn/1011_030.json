@@ -1,0 +1,35 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "1011_030",
+  "chapter": "1xxx IC",
+  "block_count": 2,
+  "row_count": 2,
+  "rows": [
+    {
+      "block_index": 2,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 621,
+      "kind": "dialogue",
+      "speaker_jp": "かずさ",
+      "text_jp": "「んっ、んっ…？\\nは、あ、あむぅっ…ん、く…ぅ、\\n～っ！？」",
+      "speaker_cn": "和纱",
+      "text_cn": "「唔、唔…？\\n哈、啊、唔…唔、唔…呜\\n～唔！？」",
+      "voice": "1011_0613_01.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 3,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 625,
+      "kind": "dialogue",
+      "speaker_jp": "かずさ",
+      "text_jp": "「んっ、んぅぅっ…んむ～っ、あ、あんっ、\\nはぁ…あぁぁ…んんんんんっ」",
+      "speaker_cn": "和纱",
+      "text_cn": "「唔、唔～～…嗯～啊、啊、\\n哈啊…啊啊啊…嗯～～～～」",
+      "voice": "1011_0615_01.OGG",
+      "has_unmapped_ck": false
+    }
+  ]
+}

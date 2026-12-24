@@ -1,0 +1,35 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "2012",
+  "chapter": "2xxx CC",
+  "block_count": 1,
+  "row_count": 2,
+  "rows": [
+    {
+      "block_index": 2,
+      "verdict": "pure_delete",
+      "action": "insert_pc_original",
+      "row_idx": 364,
+      "kind": "dialogue",
+      "speaker_jp": "武也",
+      "text_jp": "「な、春希、無修正ＡＶとかあるか？\\n上映会やろうぜ上映会」",
+      "speaker_cn": "武也",
+      "text_cn": "「呐，春希，有没有无码AV之类的？\\n来场放映会吧放映会」",
+      "voice": "2012_0261_10.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 2,
+      "verdict": "pure_delete",
+      "action": "insert_pc_original",
+      "row_idx": 365,
+      "kind": "dialogue",
+      "speaker_jp": "依緒",
+      "text_jp": "「二度も言わせるな。\\n中学生かお前は」",
+      "speaker_cn": "依绪",
+      "text_cn": "「别让人家说两遍啊。\\n你是中学生吗喂」",
+      "voice": "2012_0262_11.OGG",
+      "has_unmapped_ck": false
+    }
+  ]
+}

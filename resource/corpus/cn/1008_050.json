@@ -1,0 +1,48 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "1008_050",
+  "chapter": "1xxx IC",
+  "block_count": 3,
+  "row_count": 3,
+  "rows": [
+    {
+      "block_index": 0,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 160,
+      "kind": "dialogue",
+      "speaker_jp": "雪菜",
+      "text_jp": "「は、ぁ…んふ、あ、ん…」",
+      "speaker_cn": "雪菜",
+      "text_cn": "「哈、啊…唔、啊、唔…」",
+      "voice": "1008_0551_02.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 1,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 165,
+      "kind": "dialogue",
+      "speaker_jp": "雪菜",
+      "text_jp": "「ん…ちゅぅ…あ、ふぁ…ぁぁ…」",
+      "speaker_cn": "雪菜",
+      "text_cn": "「嗯…嗯…啊、啊…呵呵…」",
+      "voice": "1008_0553_02.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 2,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 170,
+      "kind": "dialogue",
+      "speaker_jp": "雪菜",
+      "text_jp": "「はぁ、はぁ、はぁぁ…あ、あは…」",
+      "speaker_cn": "雪菜",
+      "text_cn": "「哈啊、哈啊、哈啊啊…啊、啊哈…」",
+      "voice": "1008_0555_02.OGG",
+      "has_unmapped_ck": false
+    }
+  ]
+}

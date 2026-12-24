@@ -1,0 +1,100 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "2408",
+  "chapter": "2xxx CC",
+  "block_count": 7,
+  "row_count": 7,
+  "rows": [
+    {
+      "block_index": 2,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 308,
+      "kind": "dialogue",
+      "speaker_jp": "千晶",
+      "text_jp": "「春希にそんな嬉しいこと言われたら…\\nなんだか欲情してきたにゃぁ」",
+      "speaker_cn": "千晶",
+      "text_cn": "「春希你说了这样让人开心的话…\\n总觉得我又产生了情欲了喵」",
+      "voice": "2408_0231_04.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 3,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 311,
+      "kind": "dialogue",
+      "speaker_jp": "千晶",
+      "text_jp": "「ね、春希…交尾しよっか？\\n獣みたいに、すっごいやらしく交わろっか？」",
+      "speaker_cn": "千晶",
+      "text_cn": "「呐，春希…来交配吧？\\n像野兽一样，非常下流地交合吧？」",
+      "voice": "2408_0233_04.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 4,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 313,
+      "kind": "dialogue",
+      "speaker_jp": "千晶",
+      "text_jp": "「じゃ先っぽだけ。\\nほんの少し入れるだけでいいから…」",
+      "speaker_cn": "千晶",
+      "text_cn": "「那就一下下。\\n稍微放进来一点就可以了…」",
+      "voice": "2408_0235_04.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 5,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 317,
+      "kind": "dialogue",
+      "speaker_jp": "千晶",
+      "text_jp": "「あたし最近さぁ、食欲がない代わりに性欲が凄くてさ、\\nホン書きに詰まると、ついついしちゃうんだよね。\\n…激しいオナニー」",
+      "speaker_cn": "千晶",
+      "text_cn": "「我最近啊，虽然没有食欲性欲却很高涨哦，\\n写剧本遇到瓶颈了。\\n…不由得变成激烈的自慰了呢」",
+      "voice": "2408_0238_04.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 6,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 319,
+      "kind": "dialogue",
+      "speaker_jp": "千晶",
+      "text_jp": "「じゃあ、今から知る？\\nあたしのオナニー、見てみる？」",
+      "speaker_cn": "千晶",
+      "text_cn": "「那现在要见识一下吗？\\n我的自慰，要看么？」",
+      "voice": "2408_0240_04.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 7,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 320,
+      "kind": "dialogue",
+      "speaker_jp": "春希",
+      "text_jp": "「無意味だ…\\n俺、もうお前相手になんか立たないから」",
+      "speaker_cn": "春希",
+      "text_cn": "「毫无意义啊…\\n因为我啊，已经对你兴奋不起来了」",
+      "voice": "2408_0241_00.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 8,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 327,
+      "kind": "dialogue",
+      "speaker_jp": "千晶",
+      "text_jp": "「………………………うみゅぅ…やっぱ欲情したぁ」",
+      "speaker_cn": "千晶",
+      "text_cn": "「………………………呜喵…果然有了情欲呢」",
+      "voice": "2408_0248_04.OGG",
+      "has_unmapped_ck": false
+    }
+  ]
+}

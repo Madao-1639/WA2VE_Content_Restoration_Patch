@@ -1,0 +1,22 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "1010_070",
+  "chapter": "1xxx IC",
+  "block_count": 1,
+  "row_count": 1,
+  "rows": [
+    {
+      "block_index": 0,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 2,
+      "kind": "dialogue",
+      "speaker_jp": "",
+      "text_jp": "俺は、自分のベッドの中で、５回も果てた。",
+      "speaker_cn": "",
+      "text_cn": "我在自己的床上，\\n来了5次。",
+      "voice": null,
+      "has_unmapped_ck": false
+    }
+  ]
+}

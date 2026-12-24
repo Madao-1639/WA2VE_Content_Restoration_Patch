@@ -1,0 +1,22 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "2404",
+  "chapter": "2xxx CC",
+  "block_count": 1,
+  "row_count": 1,
+  "rows": [
+    {
+      "block_index": 0,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 169,
+      "kind": "dialogue",
+      "speaker_jp": "依緒",
+      "text_jp": "「やよあたし。\\n愛の籠もってないセックスなんてさ」",
+      "speaker_cn": "依緒",
+      "text_cn": "「我才不要呢。\\n没有爱的肉体关系什么的」",
+      "voice": "2404_0141_11.OGG",
+      "has_unmapped_ck": false
+    }
+  ]
+}

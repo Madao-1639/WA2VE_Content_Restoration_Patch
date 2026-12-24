@@ -1,0 +1,22 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "2411",
+  "chapter": "2xxx CC",
+  "block_count": 1,
+  "row_count": 1,
+  "rows": [
+    {
+      "block_index": 4,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 1176,
+      "kind": "dialogue",
+      "speaker_jp": "千晶",
+      "text_jp": "「あたしじゃ、立たないんじゃなかったの？\\nどうしてこんなに固くて、熱いの？」",
+      "speaker_cn": "千晶",
+      "text_cn": "「不是对我，已经没感觉了吗？\\n为什么会这么又硬又热呢？」",
+      "voice": "2411_0845_04.OGG",
+      "has_unmapped_ck": false
+    }
+  ]
+}

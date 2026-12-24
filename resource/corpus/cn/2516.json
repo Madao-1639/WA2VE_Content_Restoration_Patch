@@ -1,0 +1,35 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "2516",
+  "chapter": "2xxx CC",
+  "block_count": 2,
+  "row_count": 2,
+  "rows": [
+    {
+      "block_index": 0,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 233,
+      "kind": "dialogue",
+      "speaker_jp": "麻理",
+      "text_jp": "「この部屋じゃ、セックスばっかりだったなぁ…」",
+      "speaker_cn": "麻理",
+      "text_cn": "「在这个屋子里，光做爱了呢…」",
+      "voice": "2516_0147_05.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 1,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 909,
+      "kind": "dialogue",
+      "speaker_jp": "",
+      "text_jp": "俺と抱き合ったとき、\\nあんなに悦んで喘いでいたくせに…",
+      "speaker_cn": "",
+      "text_cn": "和我交合的时候，\\n明明是那么兴奋激动地喘息着…",
+      "voice": null,
+      "has_unmapped_ck": false
+    }
+  ]
+}

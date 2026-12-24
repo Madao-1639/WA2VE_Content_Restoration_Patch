@@ -1,0 +1,48 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "2017",
+  "chapter": "2xxx CC",
+  "block_count": 3,
+  "row_count": 3,
+  "rows": [
+    {
+      "block_index": 0,
+      "verdict": "relocated_or_partial",
+      "action": "manual_line_audit",
+      "row_idx": 162,
+      "kind": "dialogue",
+      "speaker_jp": "浜田",
+      "text_jp": "「しかしこれ…\\n横綱あ○れにお○ぎりせん○いに、\\nチー○お○きってなぁ…」",
+      "speaker_cn": "浜田",
+      "text_cn": "「不过这些…\\n横纲○雪饭团○贝\\n还有奇○饭○也…」",
+      "voice": "2017_0102_30.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 1,
+      "verdict": "relocated_or_partial",
+      "action": "manual_line_audit",
+      "row_idx": 163,
+      "kind": "dialogue",
+      "speaker_jp": "松岡",
+      "text_jp": "「しかも全部お徳用…」",
+      "speaker_cn": "松冈",
+      "text_cn": "「而且还全都是经济装…」",
+      "voice": "2017_0103_31.OGG",
+      "has_unmapped_ck": false
+    },
+    {
+      "block_index": 2,
+      "verdict": "pure_delete",
+      "action": "insert_pc_original",
+      "row_idx": 166,
+      "kind": "dialogue",
+      "speaker_jp": "浜田",
+      "text_jp": "「ア○ファベッ○チョコレート…」",
+      "speaker_cn": "浜田",
+      "text_cn": "「字○巧○力…」",
+      "voice": "2017_0106_30.OGG",
+      "has_unmapped_ck": false
+    }
+  ]
+}

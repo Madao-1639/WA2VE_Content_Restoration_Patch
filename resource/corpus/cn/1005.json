@@ -1,0 +1,22 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "1005",
+  "chapter": "1xxx IC",
+  "block_count": 2,
+  "row_count": 1,
+  "rows": [
+    {
+      "block_index": 0,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 1351,
+      "kind": "dialogue",
+      "speaker_jp": "春希",
+      "text_jp": "「友達の家で隠れて梅酒飲んで帰ったら、\\n顔が赤いから一発でバレて向こうの家に電話されて、\\n友達と二人揃ってもの凄く叱られたりとか」",
+      "speaker_cn": "春希",
+      "text_cn": "「在朋友家里偷偷地喝了青梅酒回去之后，\\n因为满脸通红一下子就露馅接着就打电话到朋友家，\\n连朋友在内两个人一起被狠狠地训了一顿之类」",
+      "voice": "1005_1021_00.OGG",
+      "has_unmapped_ck": false
+    }
+  ]
+}

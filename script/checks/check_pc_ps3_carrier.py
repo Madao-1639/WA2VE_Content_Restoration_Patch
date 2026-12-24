@@ -257,7 +257,9 @@ def check_map(data: dict, allow_degraded: bool = False) -> dict[str, int]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--carrier-map", default="resource/pc_ps3_carrier_map.json")
+    ap.add_argument(
+        "--carrier-map", "--map", dest="carrier_map", default="resource/pc_ps3_carrier_map.json"
+    )
     ap.add_argument(
         "--allow-degraded",
         action="store_true",

@@ -1,0 +1,22 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "2311",
+  "chapter": "2xxx CC",
+  "block_count": 1,
+  "row_count": 1,
+  "rows": [
+    {
+      "block_index": 0,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 50,
+      "kind": "dialogue",
+      "speaker_jp": "男子生徒１",
+      "text_jp": "「さあ？　でも本当の方が面白いと言えば面白い。\\nあの杉浦が陰では性悪ヤリマン女だったなんて、\\nある意味、すげぇ意外な展開だよな」",
+      "speaker_cn": "男学生1",
+      "text_cn": "「谁知道呢？　但是要说有趣的话的确很有趣啊。\\n那个杉浦的本性居然是性格恶劣的淫乱女人什么的，\\n从某个角度来说还真是超意外的展开呢」",
+      "voice": "2311_0048_99.OGG",
+      "has_unmapped_ck": false
+    }
+  ]
+}

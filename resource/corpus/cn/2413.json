@@ -1,0 +1,22 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "2413",
+  "chapter": "2xxx CC",
+  "block_count": 1,
+  "row_count": 1,
+  "rows": [
+    {
+      "block_index": 0,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 116,
+      "kind": "dialogue",
+      "speaker_jp": "",
+      "text_jp": "あいつの肌の温かさ、匂い、手触り。\\nあいつの口から漏れる息遣い、喘ぎ声。\\nあいつの…胎内の感触。",
+      "speaker_cn": "",
+      "text_cn": "那家伙肌肤的温度，味道，触感。\\n那家伙口中的气息，喘息的声音。\\n那家伙的…体内的感触。",
+      "voice": null,
+      "has_unmapped_ck": false
+    }
+  ]
+}

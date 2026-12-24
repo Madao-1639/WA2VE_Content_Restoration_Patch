@@ -1,0 +1,22 @@
+{
+  "schema": "wa2_restore_corpus_script/v1",
+  "script_id": "3102",
+  "chapter": "3xxx Coda",
+  "block_count": 1,
+  "row_count": 1,
+  "rows": [
+    {
+      "block_index": 0,
+      "verdict": "overwrite_censor",
+      "action": "overwrite_with_pc",
+      "row_idx": 359,
+      "kind": "dialogue",
+      "speaker_jp": "かずさ",
+      "text_jp": "「ん…ちゅぷ…」",
+      "speaker_cn": "和纱",
+      "text_cn": "「唔…嗯啊…」",
+      "voice": "3102_0269_01.OGG",
+      "has_unmapped_ck": false
+    }
+  ]
+}
