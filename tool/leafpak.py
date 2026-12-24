@@ -39,6 +39,7 @@ def decompress_lzss(data: bytes, unpacked_size: int) -> bytes:
     ring_w = 0xFEE
     pos = 0
     end = len(data)
+    append = out.append
 
     while pos < end and len(out) < unpacked_size:
         flags = data[pos]
@@ -51,7 +52,7 @@ def decompress_lzss(data: bytes, unpacked_size: int) -> bytes:
                 pos += 1
                 ring[ring_w & 0xFFF] = b
                 ring_w += 1
-                out.append(b)
+                append(b)
             else:
                 if pos + 1 >= end:
                     break
@@ -60,14 +61,28 @@ def decompress_lzss(data: bytes, unpacked_size: int) -> bytes:
                 pos += 2
                 ring_r = b1 | ((b2 & 0xF0) << 4)
                 count = (b2 & 0x0F) + 3
-                for _ in range(count):
-                    if len(out) >= unpacked_size:
-                        break
-                    b = ring[ring_r & 0xFFF]
-                    ring_r += 1
-                    ring[ring_w & 0xFFF] = b
-                    ring_w += 1
-                    out.append(b)
+                wr = ring_w & 0xFFF
+                rr = ring_r & 0xFFF
+                dist = (wr - rr) & 0xFFF
+                if (
+                    dist >= count
+                    and rr + count <= 0x1000
+                    and wr + count <= 0x1000
+                    and len(out) + count <= unpacked_size
+                ):
+                    seq = ring[rr : rr + count]
+                    out.extend(seq)
+                    ring[wr : wr + count] = seq
+                    ring_w += count
+                else:
+                    for _ in range(count):
+                        if len(out) >= unpacked_size:
+                            break
+                        b = ring[ring_r & 0xFFF]
+                        ring_r += 1
+                        ring[ring_w & 0xFFF] = b
+                        ring_w += 1
+                        append(b)
             flags >>= 1
 
     return bytes(out)

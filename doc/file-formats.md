@@ -79,7 +79,7 @@ Little-Endian 布局：
 ### 3. PS3 剧本与文本（`.bnr` / `.txt`）实测
 
 - PS3 `.bnr` 与 PC 同为 **Little-Endian `LSCR`** 字节码格式，指令集沿用同一套 `LSCR` 标签与 `LFScriptFunc*.fnc` 函数编号；PS3 `LFScriptFunc.fnc` 19 条、`LFScriptFuncEx.fnc` 116 条（新增 `VXV`/`Wait2`/`IfSkip`/`GetSkip2`/`VWait`/`EyeCatch`/`InfoAdditionalContent`/`Trophy`/`GetTrialFlag` 等 235–243 号函数）。216 / 216 个 PS3 `.bnr` 可 100% 线性平铺解析，文本索引 0 越界。
-- 当前本地 PS3 样本的 `.txt` 为 2014 年中文汉化补丁写入的字库码文本（非 CP932 日文；216 个文件中 67 个字段无法按 CP932 解码、平假名占比约 `0.00016`），并非原始日文文本；`.bnr` 仍保留原始 PS3 脚本结构。详见 [lessons-learned.md](lessons-learned.md)。
+- **自定义 2 字节字库码文本（PC `ck-gal.pak` 与 PS3 汉化补丁）**：两者均沿用 `byte >= 0x81` 取 2 字节 `(b1 << 8) | b2`、`< 0x81` 取单字节 ASCII 的词法切分（`tool/glyphmap.py`）。实测 `ck-gal.pak` 与 `script.pak` 全部 187 个剧本的 `.txt` 字段数 100% 一致；PS3 汉化版 `EBOOT.ELF` 在 `0x120D00` 处存有 3,863 项递增合法码位表，全库 3,618 个 2 字节码全部落在该表内。详见 [lessons-learned.md](lessons-learned.md)。
 
 ---
 
