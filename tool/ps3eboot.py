@@ -123,18 +123,68 @@ def _parse_table(raw: bytes, index_offset: int) -> list[EbootMember]:
     return members
 
 
+def _parse_single_entry(raw: bytes, pos: int) -> tuple[str, int, int, int, int] | None:
+    if pos < 0 or pos + ENTRY_SIZE > len(raw):
+        return None
+    name_offset, data_offset, uncomp_size, block_size = struct.unpack_from(
+        ">4I", raw, pos
+    )
+    if name_offset < EBOOT_OFFSET or data_offset < EBOOT_OFFSET:
+        return None
+    if uncomp_size <= 0 or block_size <= 0:
+        return None
+    data_pos = data_offset - EBOOT_OFFSET
+    if data_pos + block_size > len(raw):
+        return None
+    try:
+        name = _read_cstring(raw, name_offset - EBOOT_OFFSET)
+    except ValueError:
+        return None
+    if "_" not in name:
+        return None
+    return name, name_offset, data_offset, uncomp_size, block_size
+
+
+def _rewind_table_start(raw: bytes, pos: int, seen_names: set[str]) -> int:
+    """Walk backwards by ENTRY_SIZE while preceding records are valid entries.
+
+    Prevents silently truncating the head of the resource table when a
+    preferred offset (e.g. v1.01's 0x10765c) lands inside another build's
+    table (such as v1.00, where the table starts earlier by a multiple of 16).
+    """
+    names = set(seen_names)
+    while pos >= ENTRY_SIZE:
+        prev = pos - ENTRY_SIZE
+        parsed = _parse_single_entry(raw, prev)
+        if parsed is None:
+            break
+        name = parsed[0]
+        if name in names:
+            break
+        names.add(name)
+        pos = prev
+    return pos
+
+
 def locate_resource_table(
     raw: bytes, preferred_offset: int = DEFAULT_INDEX_OFFSET
 ) -> tuple[int, list[EbootMember]]:
-    """Locate and validate the EBOOT resource table.
+    """Locate and validate the complete EBOOT resource table from entry 0.
 
-    Tries the measured reference offset first, then scans for the anchor Name
-    string and its Big-Endian pointer field if the table moved.
+    Tries ``preferred_offset`` first (rewinding to the true table head if it
+    lands mid-table), then scans for the ``1001_bnr`` name pointer and rewinds
+    to the true table head so all retail/patched EBOOT revisions return the
+    full entry list without dropping leading members.
     """
     try:
-        members = _parse_table(raw, preferred_offset)
-        if len(members) >= 10:
-            return preferred_offset, members
+        tail_members = _parse_table(raw, preferred_offset)
+        if len(tail_members) >= 10:
+            head = _rewind_table_start(
+                raw, preferred_offset, {m.name for m in tail_members}
+            )
+            members = _parse_table(raw, head)
+            if any(m.name == "1001_bnr" for m in members):
+                return head, members
     except ValueError:
         pass
 
@@ -148,9 +198,13 @@ def locate_resource_table(
         ptr_pos = raw.find(needle)
         while ptr_pos >= 0:
             try:
-                members = _parse_table(raw, ptr_pos)
-                if len(members) >= 10 and members[0].name == "1001_bnr":
-                    return ptr_pos, members
+                tail_members = _parse_table(raw, ptr_pos)
+                if len(tail_members) >= 10 and tail_members[0].name == "1001_bnr":
+                    head = _rewind_table_start(
+                        raw, ptr_pos, {m.name for m in tail_members}
+                    )
+                    members = _parse_table(raw, head)
+                    return head, members
             except ValueError:
                 pass
             ptr_pos = raw.find(needle, ptr_pos + 1)
