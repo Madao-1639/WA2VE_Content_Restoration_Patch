@@ -59,7 +59,7 @@ Little-Endian 布局：
 
 ### 1. 目录构成与存储分工
 
-- `PS3_GAME/USRDIR/EBOOT.BIN`（7.10 MB）：PS3 SELF/NPDRM 加密可执行文件（魔数 `"SCE\x00"`）。**全部剧本脚本（`.bnr` / `.txt`，ELZMA 压缩）内嵌于解密后的 `EBOOT.ELF`**（参考上游 `kid23/WHITE_ALBUM2`：`WA2_EBOOT101_INDEX = 0x10765C`，基址差 `EBOOT_OFFSET = 0x10000`，每条 16 字节 Big-Endian：`name_off, data_off, uncomp_size, block_size`）。⚠️ 解密 `EBOOT.BIN → EBOOT.ELF` 后可全量导出并实测验证。
+- `PS3_GAME/USRDIR/EBOOT.BIN`（7.10 MB）：PS3 SELF/NPDRM 加密可执行文件（魔数 `"SCE\x00"`，`key_revision 0x001c`、`self_type APP`）。解密后的 `EBOOT.ELF` 为 64 位大端 PowerPC ELF；**全部剧本脚本（`.bnr` / `.txt`，ELZMA 压缩）内嵌于其资源表**（参考上游 `kid23/WHITE_ALBUM2`：`WA2_EBOOT101_INDEX = 0x10765C`，基址差 `EBOOT_OFFSET = 0x10000`，每条 16 字节 Big-Endian：`name_off, data_off, uncomp_size, block_size`）。实测该表共 437 条（216 `.bnr` + 216 `.txt` + 2 `.fnc` + 2 `.dat` + 1 `.vrb`），`tool/ps3eboot.py` 支持默认偏移及锚点扫描回退；全部成员 ELZMA 解压长度与 `uncomp_size` 逐一相等。
 - `PS3_GAME/USRDIR/data.dar`（1.91 GB，2,929 成员：1,663 压缩 + 1,266 未压缩）：图形、纹理、音效与特效资源（实测类型：`.at3` RIFF、`.gtf` 魔数 `0xFF010102`、`.eg` 魔数 `0x67452301`、`.inas` 魔数 `INAS`、`.pkgdds`）。不含剧本脚本。
 - `PS3_GAME/USRDIR/voice.dar`（2.41 GB，45,087 成员，全未压缩）：全部为 `RIFF` ATRAC3（`.at3`）语音数据。
 - `PS3_GAME/USRDIR/movie/mv*.pam`：视频文件（`mv00`–`mv25` + `thumb_a/b`）。
@@ -74,6 +74,12 @@ Little-Endian 布局：
   - `+0x08` `byte[5] lzma_props`（`lc/lp/pb` + `u32 dict_size`）+ 3 字节填充
   - `+0x10` `byte[block_comp_size]` 原始 LZMA1 压缩流，步进 `((block_comp_size + 0x1F) // 0x10) * 0x10`。
   - 实测：`data.dar` 抽样 199 条全部无损解压，解压长度与索引 `size` **199 / 199 逐字节一致**。
+  - 解码字典窗口须至少取 `max(header_dict_size, block_uncomp_size, 4096)`：WA2 ELZMA 头内常声明 `0x4000`，但编码流可能引用至整个 64 KiB 块内距离；仅按声明窗口解码会报 `Corrupt input data`。
+
+### 3. PS3 剧本与文本（`.bnr` / `.txt`）实测
+
+- PS3 `.bnr` 与 PC 同为 **Little-Endian `LSCR`** 字节码格式，指令集沿用同一套 `LSCR` 标签与 `LFScriptFunc*.fnc` 函数编号；PS3 `LFScriptFunc.fnc` 19 条、`LFScriptFuncEx.fnc` 116 条（新增 `VXV`/`Wait2`/`IfSkip`/`GetSkip2`/`VWait`/`EyeCatch`/`InfoAdditionalContent`/`Trophy`/`GetTrialFlag` 等 235–243 号函数）。216 / 216 个 PS3 `.bnr` 可 100% 线性平铺解析，文本索引 0 越界。
+- 当前本地 PS3 样本的 `.txt` 为 2014 年中文汉化补丁写入的字库码文本（非 CP932 日文；216 个文件中 67 个字段无法按 CP932 解码、平假名占比约 `0.00016`），并非原始日文文本；`.bnr` 仍保留原始 PS3 脚本结构。详见 [lessons-learned.md](lessons-learned.md)。
 
 ---
 

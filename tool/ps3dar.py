@@ -41,6 +41,9 @@ def decompress_elzma(buf: bytes, expected_size: int = 0) -> bytes:
         pb = rem // 5
         dict_size, = struct.unpack_from("<I", props, 1)
         payload = buf[pos + 16 : pos + 16 + block_comp]
+        # WA2 ELZMA headers declare a fixed 16 KiB dictionary while the
+        # encoder may emit matches reaching the whole 64 KiB block; use at
+        # least block_uncomp so pure stdlib lzma accepts every valid block.
         decomp = lzma.LZMADecompressor(
             format=lzma.FORMAT_RAW,
             filters=[{
@@ -48,7 +51,7 @@ def decompress_elzma(buf: bytes, expected_size: int = 0) -> bytes:
                 "lc": lc,
                 "lp": lp,
                 "pb": pb,
-                "dict_size": max(dict_size, 4096),
+                "dict_size": max(dict_size, block_uncomp, 4096),
             }],
         )
         chunk = decomp.decompress(payload, max_length=block_uncomp)
