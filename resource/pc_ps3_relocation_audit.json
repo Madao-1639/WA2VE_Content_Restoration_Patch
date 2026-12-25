@@ -20,11 +20,10 @@
         "tmp/ps3_jp_timeline.json"
       ]
     },
-    "blocks_total": 39,
-    "scripts_total": 14,
+    "blocks_total": 36,
+    "scripts_total": 13,
     "scripts": [
       "1012_030",
-      "2017",
       "2031",
       "2313",
       "2402",
@@ -48,14 +47,14 @@
     "relocation_type_counts": {
       "moved_earlier": 11,
       "moved_later": 9,
-      "merged_into_neighbor": 3,
-      "split_half_line": 6,
+      "merged_into_neighbor": 1,
+      "split_half_line": 5,
       "mixed_delete_and_retain": 10
     },
     "totals": {
-      "pc_rows_to_insert": 460,
-      "pc_rows_already_carried": 33,
-      "ps3_rows_to_remove": 30,
+      "pc_rows_to_insert": 458,
+      "pc_rows_already_carried": 32,
+      "ps3_rows_to_remove": 28,
       "ps3_rows_to_keep": 35
     },
     "field_notes": {
@@ -68,7 +67,7 @@
       "line_mappings": "逐处挪位/合并/拆句的 PC 原行与 PS3 对应行关系",
       "anti_dup_note": "防重复阅读与防半句截断结论"
     },
-    "scope_meta_blocks_by_verdict_relocated_or_partial": 39
+    "scope_meta_blocks_by_verdict_relocated_or_partial": 36
   },
   "blocks": [
     {
@@ -226,100 +225,6 @@
         }
       ],
       "anti_dup_note": "PC r623-624 在原位被删、内容被挪到 PS3 r511-512（r512 还删去「肌の」）；PS3 r511-512 已在块 #53 判定删除，故本块须原位插回 PC r623、r624 原文，还原后读序为 PC r622→r623→r624，既不与 PS3 保留行读两遍，也补回被删的「肌の」半句。",
-      "audit_group": "G1"
-    },
-    {
-      "script_id": "2017",
-      "block_index": 0,
-      "chapter": "2xxx CC",
-      "kind": "voice_match_diff",
-      "censor_category": "relocated_dialogue",
-      "confidence": "medium",
-      "paired_blocks": [
-        0,
-        1
-      ],
-      "relocation_type": "merged_into_neighbor",
-      "pc_row_range": [
-        162,
-        162
-      ],
-      "ps3_row_range": [
-        162,
-        162
-      ],
-      "pc_row_count": 1,
-      "ps3_row_count": 1,
-      "pc_rows_to_insert": [
-        162
-      ],
-      "pc_rows_already_carried": [],
-      "ps3_rows_to_remove": [
-        162
-      ],
-      "ps3_rows_to_keep": [],
-      "line_mappings": [
-        {
-          "pc_row_idx": 162,
-          "ps3_row_idx": 162,
-          "relation": "truncated_voice_echo",
-          "note": "PC r162 浜田台词「しかしこれ…／横綱あ○れにお○ぎりせん○いに、チー○お○きってなぁ…」（voice 2017_0102_30）在 PS3 r162 仅剩起句「しかしこれ…」，列举部分被移出，PS3 r162 为被截断的半句，须删"
-        },
-        {
-          "pc_row_idx": 162,
-          "ps3_row_idx": 163,
-          "relation": "relocated_into_neighbor_line",
-          "note": "PC r162 的列举内容（横綱あられ／おにぎりせんべい／チーおかき）被挪进 PS3 r163 松冈台词句首「あられにせんべいに、おかきって…。」，说话人由浜田变成松冈且去掉了打码口癖，不构成无损承载；随块 #1 删除 PS3 r163 并插回 PC r162 原文"
-        }
-      ],
-      "anti_dup_note": "PC r162 浜田完整列举在 PS3 r162 被截成「しかしこれ…」、列举部分被并入 PS3 r163 松冈台词，两处都不构成无损承载；还原时整行插回 PC r162（含 voice 2017_0102_30）并删除 PS3 r162，同时块 #1 插回 PC r163 并删除 PS3 r163 的合并句，避免「不过这些…」与列举内容读两遍。",
-      "audit_group": "G1"
-    },
-    {
-      "script_id": "2017",
-      "block_index": 1,
-      "chapter": "2xxx CC",
-      "kind": "voice_match_diff",
-      "censor_category": "relocated_dialogue",
-      "confidence": "medium",
-      "paired_blocks": [
-        0,
-        1
-      ],
-      "relocation_type": "merged_into_neighbor",
-      "pc_row_range": [
-        163,
-        163
-      ],
-      "ps3_row_range": [
-        163,
-        163
-      ],
-      "pc_row_count": 1,
-      "ps3_row_count": 1,
-      "pc_rows_to_insert": [
-        163
-      ],
-      "pc_rows_already_carried": [],
-      "ps3_rows_to_remove": [
-        163
-      ],
-      "ps3_rows_to_keep": [],
-      "line_mappings": [
-        {
-          "pc_row_idx": 163,
-          "ps3_row_idx": 163,
-          "relation": "merged_with_relocated_prefix",
-          "note": "PC r163 松冈「しかも全部お徳用…」在 PS3 r163 句首多出「あられにせんべいに、おかきって…。」（即 PC r162 浜田的列举被挪来合并），整行不再等于 PC 原文，须删除 PS3 r163 并插回 PC r163 原文"
-        },
-        {
-          "pc_row_idx": 162,
-          "ps3_row_idx": 163,
-          "relation": "relocated_prefix_source",
-          "note": "PS3 r163 句首的前缀源于块 #0 的 PC r162；块 #0 已判定原位插回 PC r162，若保留 PS3 r163 前缀则列举内容读两遍，故前缀须随 PS3 r163 一同删除"
-        }
-      ],
-      "anti_dup_note": "PS3 r163 句首「あられにせんべいに、おかきって…。」是 PC r162 被挪来的列举，块 #0 插回 PC r162 后若保留 PS3 r163 就会连读两遍列举；故 PS3 r163 整行删除、原位插回 PC r163 原文「しかも全部お徳用…」，与 PC r162 组合后完全等于 PC 原序，无重复也无半句残留。",
       "audit_group": "G1"
     },
     {
@@ -682,47 +587,6 @@
         }
       ],
       "anti_dup_note": "本块区间 PC r607-644 共 38 行（21 条语音 2313_0409_03…2313_0429_03，PS3 侧全无该批语音）须整段插回；PS3 r343-344 只是 PC r292-293 被挪到 H 段结尾的副本（原位置由块#4 原位插回），必须删除，否则「三天的同居生活才刚开始／如同今生别离般互相追求」读两遍；删除后读序为 PS3 r342 → 插回的 PC r607-644 → PS3 r345「………」，无半句残留。",
-      "audit_group": "G2"
-    },
-    {
-      "script_id": "2313",
-      "block_index": 52,
-      "chapter": "2xxx CC",
-      "kind": "pc_only",
-      "censor_category": "relocated_dialogue",
-      "confidence": "high",
-      "paired_blocks": [
-        52
-      ],
-      "relocation_type": "split_half_line",
-      "pc_row_range": [
-        1239,
-        1239
-      ],
-      "ps3_row_range": [],
-      "pc_row_count": 1,
-      "ps3_row_count": 0,
-      "pc_rows_to_insert": [],
-      "pc_rows_already_carried": [
-        1239
-      ],
-      "ps3_rows_to_remove": [],
-      "ps3_rows_to_keep": [],
-      "line_mappings": [
-        {
-          "pc_row_idx": 1239,
-          "ps3_row_idx": 925,
-          "relation": "carried_in_merged_line",
-          "note": "PC r1239「…一応、初めて渡す本命チョコなわけですし」是 PC r1238（voice 2313_0825_03）同一句台词被拆出的下半截（无语音、speaker 仍标小春）；PS3 r925 把整句并成一行「どうしてもバレンタイン当日に渡したかったんです。／…一応、初めて渡す本命チョコなわけですし」（中文「…因为，姑且是第一次送给喜欢的人的巧克力」亦逐字在内），下半句已无损落在 PS3 r925 内，故不插回"
-        },
-        {
-          "pc_row_idx": 1238,
-          "ps3_row_idx": 925,
-          "relation": "voice_line_merged_upper_half",
-          "note": "PC r1238（上半句，块#51 与 PS3 r925 配对保留）+ PC r1239（下半句，本块）共同构成 PS3 r925 这一行；块#51 判 no_action 保留 PS3 r925 整句，因此本块下半句只能判 already_carried，绝不单独插回，否则「因为，姑且是第一次送给喜欢的人的巧克力」读两遍"
-        }
-      ],
-      "anti_dup_note": "PS3 r925 已用一行完整承载 PC r1238 + r1239 的双行拆句，PC r1239 判为已承载不插回、本块无 PS3 行可删，读序中该台词只出现一次且是完整整句，不存在半句重复或截断。",
       "audit_group": "G2"
     },
     {

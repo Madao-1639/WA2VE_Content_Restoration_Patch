@@ -4,15 +4,15 @@ Usage:
     python script/checks/check_relocation_and_variants.py
 
 Offline gate (tracked resource files only, no tmp/ dependency):
-1. resource/pc_ps3_relocation_audit.json: 39/39 relocated_or_partial blocks
+1. resource/pc_ps3_relocation_audit.json: all relocated_or_partial blocks
    closed; per block the PC partition (insert ∪ already_carried) equals the
    scope PC row set and is disjoint; the PS3 partition (remove ∪ keep) equals
    the scope PS3 row set and is disjoint; relocation_type in closed enum;
    paired_blocks / line_mappings / anti_dup_note valid; zero local paths.
-2. resource/pc_ps3_variant_spec.json: 2/2 coexist_candidate blocks closed;
+2. resource/pc_ps3_variant_spec.json: all coexist_candidate blocks closed;
    branch ranges/voices/media exactly match pc_ps3_restore_scope.json;
    anchors/branch media cross-checked against the tracked asset manifest;
-   bilingual choice_ui wording non-empty; zero local paths.
+   status is approved; bilingual choice_ui wording non-empty; zero local paths.
 """
 
 from __future__ import annotations
@@ -338,8 +338,8 @@ def check_variant_spec(
             "needs_global_flag_basis"
         ].strip():
             fail(f"{label}: needs_global_flag_basis must be non-empty")
-        if variant.get("status") != "draft_pending_maintainer_approval":
-            fail(f"{label}: status must be draft_pending_maintainer_approval")
+        if variant.get("status") != "approved":
+            fail(f"{label}: status must be approved")
 
         ui = variant.get("choice_ui")
         if not isinstance(ui, dict):

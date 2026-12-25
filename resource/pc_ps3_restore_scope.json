@@ -28,8 +28,8 @@
     "zero_diff_scripts_total": 83,
     "candidate_scripts_total": 104,
     "blocks_total": 1057,
-    "restore_blocks_total": 785,
-    "restore_scripts_total": 53,
+    "restore_blocks_total": 781,
+    "restore_scripts_total": 52,
     "blocks_by_kind": {
       "diff_gap": 265,
       "pc_only": 205,
@@ -38,19 +38,19 @@
     },
     "blocks_by_verdict": {
       "coexist_candidate": 2,
-      "no_action": 191,
+      "no_action": 195,
       "non_story_system": 70,
       "overwrite_censor": 567,
       "ps3_pure_addition": 11,
-      "pure_delete": 177,
-      "relocated_or_partial": 39
+      "pure_delete": 176,
+      "relocated_or_partial": 36
     },
     "blocks_by_action": {
-      "insert_pc_original": 177,
+      "insert_pc_original": 176,
       "keep_target": 11,
-      "manual_line_audit": 39,
+      "manual_line_audit": 36,
       "native_choice_coexist": 2,
-      "no_action": 261,
+      "no_action": 265,
       "overwrite_with_pc": 567
     },
     "chapters": {
@@ -73,18 +73,18 @@
       },
       "2xxx CC": {
         "blocks_total": 539,
-        "restore_blocks": 423,
-        "restore_pc_rows": 3803,
-        "restore_voices": 2106,
+        "restore_blocks": 419,
+        "restore_pc_rows": 3799,
+        "restore_voices": 2103,
         "restore_cg_or_bg_events": 87,
-        "restore_bgm_se_events": 35,
+        "restore_bgm_se_events": 33,
         "verdicts": {
           "coexist_candidate": 1,
-          "no_action": 111,
+          "no_action": 115,
           "overwrite_censor": 318,
           "ps3_pure_addition": 5,
-          "pure_delete": 91,
-          "relocated_or_partial": 13
+          "pure_delete": 90,
+          "relocated_or_partial": 10
         }
       },
       "3xxx Coda": {
@@ -114,9 +114,9 @@
       }
     },
     "restore_media_totals": {
-      "voices": 3416,
+      "voices": 3413,
       "cg_or_bg_events": 155,
-      "bgm_se_events": 61
+      "bgm_se_events": 59
     },
     "verdict_action_map": {
       "pure_delete": "insert_pc_original",
@@ -857,8 +857,8 @@
       "verdict_counts": {
         "no_action": 2,
         "overwrite_censor": 17,
-        "pure_delete": 3,
-        "ps3_pure_addition": 2
+        "ps3_pure_addition": 2,
+        "pure_delete": 3
       },
       "restore_blocks": 20,
       "restore_pc_rows": 20,
@@ -2116,12 +2116,12 @@
       "ps3_rows": 521,
       "blocks_total": 57,
       "verdict_counts": {
-        "overwrite_censor": 37,
-        "pure_delete": 11,
-        "ps3_pure_addition": 4,
+        "coexist_candidate": 1,
         "no_action": 1,
-        "relocated_or_partial": 3,
-        "coexist_candidate": 1
+        "overwrite_censor": 37,
+        "ps3_pure_addition": 4,
+        "pure_delete": 11,
+        "relocated_or_partial": 3
       },
       "restore_blocks": 52,
       "restore_pc_rows": 195,
@@ -4848,40 +4848,14 @@
       "ps3_rows": 313,
       "blocks_total": 3,
       "verdict_counts": {
-        "relocated_or_partial": 2,
-        "pure_delete": 1
+        "no_action": 3
       },
-      "restore_blocks": 3,
-      "restore_pc_rows": 3,
+      "restore_blocks": 0,
+      "restore_pc_rows": 0,
       "restore_media": {
-        "voices": [
-          "2017_0102_30.OGG",
-          "2017_0103_31.OGG",
-          "2017_0106_30.OGG"
-        ],
+        "voices": [],
         "cg_or_bg_events": [],
-        "bgm_se_events": [
-          {
-            "kind": "se",
-            "fn": "SEP",
-            "args": [
-              0,
-              8196,
-              0,
-              0,
-              255,
-              0
-            ]
-          },
-          {
-            "kind": "se",
-            "fn": "SES",
-            "args": [
-              0,
-              30
-            ]
-          }
-        ]
+        "bgm_se_events": []
       },
       "blocks": [
         {
@@ -4897,40 +4871,12 @@
           ],
           "pc_row_count": 1,
           "ps3_row_count": 1,
-          "verdict": "relocated_or_partial",
-          "censor_category": "relocated_dialogue",
-          "action": "manual_line_audit",
-          "confidence": "medium",
-          "rationale": "PC 浜田台词完整列举「横纲○雪饭团○贝／还有奇○饭○也…」，PS3 r162 仅留「不过这些…」，列举部分被并入 PS3 r163 松冈台词，属跨行挪位合并",
-          "restore_required": true,
-          "pc_media": {
-            "voices": [
-              "2017_0102_30.OGG"
-            ],
-            "cg_or_bg_events": [],
-            "bgm_se_events": [
-              {
-                "kind": "se",
-                "fn": "SEP",
-                "args": [
-                  0,
-                  8196,
-                  0,
-                  0,
-                  255,
-                  0
-                ]
-              },
-              {
-                "kind": "se",
-                "fn": "SES",
-                "args": [
-                  0,
-                  30
-                ]
-              }
-            ]
-          }
+          "verdict": "no_action",
+          "censor_category": "other",
+          "action": "no_action",
+          "confidence": "high",
+          "rationale": "PS3 对现实零食商品名（横纲米果/饭团仙贝/芝士米饼）做商标避嫌并合并至松冈句首，实质内容一致且无全年龄审查，终审按最小改动原则不改动。",
+          "restore_required": false
         },
         {
           "block_index": 1,
@@ -4945,19 +4891,12 @@
           ],
           "pc_row_count": 1,
           "ps3_row_count": 1,
-          "verdict": "relocated_or_partial",
-          "censor_category": "relocated_dialogue",
-          "action": "manual_line_audit",
-          "confidence": "medium",
-          "rationale": "PC r163 只有「而且还全都是经济装…」，PS3 r163 句首多出「雪饼、仙贝还有米饼…。」（即 PC r162 被挪来的列举），恢复 PC r162 后会与 PS3 r163 前缀重复",
-          "restore_required": true,
-          "pc_media": {
-            "voices": [
-              "2017_0103_31.OGG"
-            ],
-            "cg_or_bg_events": [],
-            "bgm_se_events": []
-          }
+          "verdict": "no_action",
+          "censor_category": "other",
+          "action": "no_action",
+          "confidence": "high",
+          "rationale": "承接 2017#0 零食商标避嫌后的句首合并，实质内容一致且无全年龄审查，终审按最小改动原则不改动。",
+          "restore_required": false
         },
         {
           "block_index": 2,
@@ -4969,19 +4908,12 @@
           "ps3_row_range": [],
           "pc_row_count": 1,
           "ps3_row_count": 0,
-          "verdict": "pure_delete",
+          "verdict": "no_action",
           "censor_category": "other",
-          "action": "insert_pc_original",
-          "confidence": "medium",
-          "rationale": "PC 浜田另有台词「字○巧○力…」（巧克力零食列举），PS3 整行缺失且无对应改写；非 H 的日常搞笑对白删减，需按原版补入",
-          "restore_required": true,
-          "pc_media": {
-            "voices": [
-              "2017_0106_30.OGG"
-            ],
-            "cg_or_bg_events": [],
-            "bgm_se_events": []
-          }
+          "action": "no_action",
+          "confidence": "high",
+          "rationale": "同场零食商标伏字列举删减（ア○ファベッ○チョコレート…），无全年龄审查，终审按最小改动原则不改动。",
+          "restore_required": false
         }
       ]
     },
@@ -4991,8 +4923,8 @@
       "ps3_rows": 973,
       "blocks_total": 10,
       "verdict_counts": {
-        "pure_delete": 5,
-        "overwrite_censor": 5
+        "overwrite_censor": 5,
+        "pure_delete": 5
       },
       "restore_blocks": 10,
       "restore_pc_rows": 15,
@@ -11446,9 +11378,9 @@
       "ps3_rows": 591,
       "blocks_total": 17,
       "verdict_counts": {
+        "no_action": 2,
         "overwrite_censor": 12,
-        "pure_delete": 3,
-        "no_action": 2
+        "pure_delete": 3
       },
       "restore_blocks": 15,
       "restore_pc_rows": 209,
@@ -12498,14 +12430,14 @@
       "ps3_rows": 1026,
       "blocks_total": 77,
       "verdict_counts": {
+        "no_action": 8,
         "overwrite_censor": 42,
-        "no_action": 7,
-        "pure_delete": 24,
         "ps3_pure_addition": 2,
-        "relocated_or_partial": 2
+        "pure_delete": 24,
+        "relocated_or_partial": 1
       },
-      "restore_blocks": 68,
-      "restore_pc_rows": 622,
+      "restore_blocks": 67,
+      "restore_pc_rows": 621,
       "restore_media": {
         "voices": [
           "2313_0210_03.OGG",
@@ -14973,17 +14905,12 @@
           "ps3_row_range": [],
           "pc_row_count": 1,
           "ps3_row_count": 0,
-          "verdict": "relocated_or_partial",
-          "censor_category": "relocated_dialogue",
-          "action": "manual_line_audit",
+          "verdict": "no_action",
+          "censor_category": "translation_polish",
+          "action": "no_action",
           "confidence": "high",
-          "rationale": "PC r1239「小春: …因为，姑且是第一次送给喜欢的人的巧克力」是 PC r1238 同一句台词的下半截（JP …一応、初めて渡す本命チョコなわけですし」），该半句已完整落在 PS3 r925 内；直接插入会出现半句重复，须整句回源统一处置。",
-          "restore_required": true,
-          "pc_media": {
-            "voices": [],
-            "cg_or_bg_events": [],
-            "bgm_se_events": []
-          }
+          "rationale": "小春情人节巧克力台词在 PC 拆为 r1238+r1239 两行、PS3 合并为 r925 单行完整承载，无全年龄审查，终审按最小改动原则不改动。",
+          "restore_required": false
         },
         {
           "block_index": 53,
@@ -16140,10 +16067,10 @@
       "ps3_rows": 371,
       "blocks_total": 58,
       "verdict_counts": {
-        "overwrite_censor": 44,
         "no_action": 2,
-        "pure_delete": 11,
-        "ps3_pure_addition": 1
+        "overwrite_censor": 44,
+        "ps3_pure_addition": 1,
+        "pure_delete": 11
       },
       "restore_blocks": 55,
       "restore_pc_rows": 237,
@@ -18320,9 +18247,9 @@
       "verdict_counts": {
         "no_action": 58,
         "overwrite_censor": 37,
-        "relocated_or_partial": 5,
+        "ps3_pure_addition": 1,
         "pure_delete": 11,
-        "ps3_pure_addition": 1
+        "relocated_or_partial": 5
       },
       "restore_blocks": 53,
       "restore_pc_rows": 523,
@@ -22343,8 +22270,8 @@
       "ps3_rows": 356,
       "blocks_total": 2,
       "verdict_counts": {
-        "overwrite_censor": 1,
-        "no_action": 1
+        "no_action": 1,
+        "overwrite_censor": 1
       },
       "restore_blocks": 1,
       "restore_pc_rows": 1,
@@ -26167,10 +26094,10 @@
       "ps3_rows": 213,
       "blocks_total": 16,
       "verdict_counts": {
+        "coexist_candidate": 1,
         "overwrite_censor": 11,
         "pure_delete": 3,
-        "relocated_or_partial": 1,
-        "coexist_candidate": 1
+        "relocated_or_partial": 1
       },
       "restore_blocks": 16,
       "restore_pc_rows": 333,
@@ -27742,9 +27669,9 @@
       "ps3_rows": 768,
       "blocks_total": 24,
       "verdict_counts": {
-        "relocated_or_partial": 2,
         "overwrite_censor": 17,
-        "pure_delete": 5
+        "pure_delete": 5,
+        "relocated_or_partial": 2
       },
       "restore_blocks": 24,
       "restore_pc_rows": 65,
@@ -28722,9 +28649,9 @@
       "ps3_rows": 431,
       "blocks_total": 12,
       "verdict_counts": {
+        "no_action": 2,
         "overwrite_censor": 9,
-        "pure_delete": 1,
-        "no_action": 2
+        "pure_delete": 1
       },
       "restore_blocks": 10,
       "restore_pc_rows": 259,
@@ -29852,8 +29779,8 @@
       "ps3_rows": 1262,
       "blocks_total": 2,
       "verdict_counts": {
-        "pure_delete": 1,
-        "overwrite_censor": 1
+        "overwrite_censor": 1,
+        "pure_delete": 1
       },
       "restore_blocks": 2,
       "restore_pc_rows": 5,
@@ -32521,8 +32448,8 @@
       "ps3_rows": 602,
       "blocks_total": 5,
       "verdict_counts": {
-        "pure_delete": 2,
-        "overwrite_censor": 3
+        "overwrite_censor": 3,
+        "pure_delete": 2
       },
       "restore_blocks": 5,
       "restore_pc_rows": 12,
@@ -32953,8 +32880,8 @@
       "ps3_rows": 1098,
       "blocks_total": 6,
       "verdict_counts": {
-        "pure_delete": 3,
-        "overwrite_censor": 3
+        "overwrite_censor": 3,
+        "pure_delete": 3
       },
       "restore_blocks": 6,
       "restore_pc_rows": 304,
@@ -34295,10 +34222,10 @@
       "ps3_rows": 148,
       "blocks_total": 33,
       "verdict_counts": {
+        "no_action": 2,
         "overwrite_censor": 18,
         "pure_delete": 6,
-        "relocated_or_partial": 7,
-        "no_action": 2
+        "relocated_or_partial": 7
       },
       "restore_blocks": 31,
       "restore_pc_rows": 210,
@@ -35574,10 +35501,10 @@
       "ps3_rows": 516,
       "blocks_total": 38,
       "verdict_counts": {
+        "no_action": 1,
         "overwrite_censor": 23,
         "pure_delete": 13,
-        "relocated_or_partial": 1,
-        "no_action": 1
+        "relocated_or_partial": 1
       },
       "restore_blocks": 37,
       "restore_pc_rows": 250,
@@ -37460,8 +37387,8 @@
       "verdict_counts": {
         "no_action": 2,
         "overwrite_censor": 8,
-        "relocated_or_partial": 3,
-        "pure_delete": 5
+        "pure_delete": 5,
+        "relocated_or_partial": 3
       },
       "restore_blocks": 16,
       "restore_pc_rows": 146,
@@ -38369,10 +38296,10 @@
       "ps3_rows": 522,
       "blocks_total": 34,
       "verdict_counts": {
+        "no_action": 2,
         "overwrite_censor": 24,
-        "relocated_or_partial": 3,
         "pure_delete": 5,
-        "no_action": 2
+        "relocated_or_partial": 3
       },
       "restore_blocks": 32,
       "restore_pc_rows": 51,
@@ -39430,9 +39357,9 @@
       "ps3_rows": 553,
       "blocks_total": 40,
       "verdict_counts": {
+        "no_action": 1,
         "overwrite_censor": 28,
         "pure_delete": 10,
-        "no_action": 1,
         "relocated_or_partial": 1
       },
       "restore_blocks": 39,

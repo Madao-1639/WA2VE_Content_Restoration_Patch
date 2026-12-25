@@ -35,8 +35,8 @@ LOCAL_PATH_PATTERNS = [
 ]
 
 # Curated native-choice wording per coexist point. Wording is deliberately
-# restrained and in-story (no fourth-wall/meta language); status stays
-# "draft_pending_maintainer_approval" until the maintainer signs off.
+# restrained and in-story (no fourth-wall/meta language); approved during P2
+# maintainer sign-off.
 CHOICE_UI: dict[tuple[str, int], dict[str, str]] = {
     ("1012_030", 52): {
         "prompt_zh": "夜还很长——",
@@ -369,7 +369,7 @@ def build_variants(
                     "console_voice_range": compact_voice_range(console_voices),
                     "shared_voices": shared_voices,
                 },
-                "status": "draft_pending_maintainer_approval",
+                "status": "approved",
             }
             variants.append(variant)
         # end blocks
@@ -438,8 +438,8 @@ def main() -> int:
                 )
             },
             "status_definitions": {
-                "draft_pending_maintainer_approval": (
-                    "声明式规格草案，选项文案与升格槽位待维护者终审拍板"
+                "approved": (
+                    "经维护者本篇终审拍板通过的声明式共存规格（选项文案已定案，待发售后 S2 映射至目标引擎写回）"
                 )
             },
             "field_notes": {

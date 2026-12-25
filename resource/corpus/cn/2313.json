@@ -2,8 +2,8 @@
   "schema": "wa2_restore_corpus_script/v1",
   "script_id": "2313",
   "chapter": "2xxx CC",
-  "block_count": 68,
-  "row_count": 622,
+  "block_count": 67,
+  "row_count": 621,
   "rows": [
     {
       "block_index": 0,
@@ -4592,19 +4592,6 @@
       "speaker_cn": "孝宏",
       "text_cn": "「真的？　真的！　真的！？\\n等等，把详细的事情都告诉我吧！」",
       "voice": "2313_0749_15.OGG",
-      "has_unmapped_ck": false
-    },
-    {
-      "block_index": 52,
-      "verdict": "relocated_or_partial",
-      "action": "manual_line_audit",
-      "row_idx": 1239,
-      "kind": "dialogue",
-      "speaker_jp": "小春",
-      "text_jp": "…一応、初めて渡す本命チョコなわけですし」",
-      "speaker_cn": "小春",
-      "text_cn": "…因为，姑且是第一次送给喜欢的人的巧克力」",
-      "voice": null,
       "has_unmapped_ck": false
     },
     {

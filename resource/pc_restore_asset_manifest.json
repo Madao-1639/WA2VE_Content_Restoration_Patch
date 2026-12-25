@@ -78,22 +78,22 @@
       }
     },
     "counts": {
-      "restore_scripts": 53,
-      "restore_blocks": 785,
-      "voice_total": 3416,
-      "voice_resolved": 3416,
+      "restore_scripts": 52,
+      "restore_blocks": 781,
+      "voice_total": 3413,
+      "voice_resolved": 3413,
       "voice_missing": 0,
       "voice_archive_counts": {
         "IC/VOICE.PAK": 154,
-        "VOICE.PAK": 3262
+        "VOICE.PAK": 3259
       },
       "cg_bg_event_total": 155,
       "cg_bg_resolved": 154,
       "cg_bg_control_only": 1,
       "cg_bg_unresolved": 0,
-      "bgm_se_event_total": 61,
-      "bgm_se_resolved": 48,
-      "bgm_se_control_only": 13,
+      "bgm_se_event_total": 59,
+      "bgm_se_resolved": 47,
+      "bgm_se_control_only": 12,
       "bgm_se_unresolved": 0
     },
     "status_definitions": {
@@ -1839,39 +1839,6 @@
       ],
       "scripts": [
         "2012"
-      ],
-      "block_count": 1
-    },
-    {
-      "voice": "2017_0102_30.OGG",
-      "present": true,
-      "archives": [
-        "VOICE.PAK"
-      ],
-      "scripts": [
-        "2017"
-      ],
-      "block_count": 1
-    },
-    {
-      "voice": "2017_0103_31.OGG",
-      "present": true,
-      "archives": [
-        "VOICE.PAK"
-      ],
-      "scripts": [
-        "2017"
-      ],
-      "block_count": 1
-    },
-    {
-      "voice": "2017_0106_30.OGG",
-      "present": true,
-      "archives": [
-        "VOICE.PAK"
-      ],
-      "scripts": [
-        "2017"
       ],
       "block_count": 1
     },
@@ -37712,10 +37679,7 @@
         "1010_030"
       ],
       "block_refs": [
-        {
-          "script_id": "1010_030",
-          "block_index": 10
-        }
+        "1010_030#10"
       ],
       "resolution_note": "background transition control (bg_id < 0 keeps current picture; no file)",
       "time_modes": [
@@ -37756,10 +37720,7 @@
         "2401"
       ],
       "block_refs": [
-        {
-          "script_id": "2401",
-          "block_index": 10
-        }
+        "2401#10"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -37797,7 +37758,7 @@
         "IC/bak.pak",
         "bak.pak"
       ],
-      "occurrences": 32,
+      "occurrences": 25,
       "scripts": [
         "2031",
         "2310",
@@ -37818,106 +37779,31 @@
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 57
-        },
-        {
-          "script_id": "2310",
-          "block_index": 0
-        },
-        {
-          "script_id": "2313",
-          "block_index": 4
-        },
-        {
-          "script_id": "2313",
-          "block_index": 61
-        },
-        {
-          "script_id": "2401",
-          "block_index": 5
-        },
-        {
-          "script_id": "2402",
-          "block_index": 10
-        },
-        {
-          "script_id": "2402",
-          "block_index": 107
-        },
-        {
-          "script_id": "2507",
-          "block_index": 17
-        },
-        {
-          "script_id": "2511",
-          "block_index": 9
-        },
-        {
-          "script_id": "2511",
-          "block_index": 12
-        },
-        {
-          "script_id": "2511",
-          "block_index": 14
-        },
-        {
-          "script_id": "3001",
-          "block_index": 8
-        },
-        {
-          "script_id": "3013",
-          "block_index": 0
-        },
-        {
-          "script_id": "3015",
-          "block_index": 1
-        },
-        {
-          "script_id": "3015",
-          "block_index": 2
-        },
-        {
-          "script_id": "3015",
-          "block_index": 22
-        },
-        {
-          "script_id": "3107",
-          "block_index": 1
-        },
-        {
-          "script_id": "3210",
-          "block_index": 0
-        },
-        {
-          "script_id": "3901",
-          "block_index": 29
-        },
-        {
-          "script_id": "3902",
-          "block_index": 7
-        },
-        {
-          "script_id": "3902",
-          "block_index": 13
-        },
-        {
-          "script_id": "3905",
-          "block_index": 6
-        },
-        {
-          "script_id": "3906",
-          "block_index": 30
-        },
-        {
-          "script_id": "3906",
-          "block_index": 31
-        },
-        {
-          "script_id": "3907",
-          "block_index": 10
-        }
+        "2031#57",
+        "2310#0",
+        "2313#4",
+        "2313#61",
+        "2401#5",
+        "2402#10",
+        "2402#107",
+        "2507#17",
+        "2511#12",
+        "2511#14",
+        "2511#9",
+        "3001#8",
+        "3013#0",
+        "3015#1",
+        "3015#2",
+        "3015#22",
+        "3107#1",
+        "3210#0",
+        "3901#29",
+        "3902#13",
+        "3902#7",
+        "3905#6",
+        "3906#30",
+        "3906#31",
+        "3907#10"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -37965,26 +37851,11 @@
         "3902"
       ],
       "block_refs": [
-        {
-          "script_id": "2312",
-          "block_index": 4
-        },
-        {
-          "script_id": "2410",
-          "block_index": 13
-        },
-        {
-          "script_id": "2513",
-          "block_index": 22
-        },
-        {
-          "script_id": "3210",
-          "block_index": 0
-        },
-        {
-          "script_id": "3902",
-          "block_index": 23
-        }
+        "2312#4",
+        "2410#13",
+        "2513#22",
+        "3210#0",
+        "3902#23"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -38022,7 +37893,7 @@
         "IC/bak.pak",
         "bak.pak"
       ],
-      "occurrences": 6,
+      "occurrences": 5,
       "scripts": [
         "2031",
         "2313",
@@ -38031,26 +37902,11 @@
         "3902"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 71
-        },
-        {
-          "script_id": "2313",
-          "block_index": 76
-        },
-        {
-          "script_id": "2513",
-          "block_index": 0
-        },
-        {
-          "script_id": "3210",
-          "block_index": 0
-        },
-        {
-          "script_id": "3902",
-          "block_index": 36
-        }
+        "2031#71",
+        "2313#76",
+        "2513#0",
+        "3210#0",
+        "3902#36"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -38092,14 +37948,8 @@
         "1012_030"
       ],
       "block_refs": [
-        {
-          "script_id": "1012_030",
-          "block_index": 17
-        },
-        {
-          "script_id": "1012_030",
-          "block_index": 28
-        }
+        "1012_030#17",
+        "1012_030#28"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -38140,10 +37990,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "3210#0"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -38186,14 +38033,8 @@
         "2312"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 13
-        },
-        {
-          "script_id": "2312",
-          "block_index": 10
-        }
+        "2031#13",
+        "2312#10"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -38232,7 +38073,7 @@
         "IC/bak.pak",
         "bak.pak"
       ],
-      "occurrences": 33,
+      "occurrences": 25,
       "scripts": [
         "2019",
         "2031",
@@ -38251,106 +38092,31 @@
         "3904"
       ],
       "block_refs": [
-        {
-          "script_id": "2019",
-          "block_index": 6
-        },
-        {
-          "script_id": "2031",
-          "block_index": 9
-        },
-        {
-          "script_id": "2031",
-          "block_index": 44
-        },
-        {
-          "script_id": "2031",
-          "block_index": 57
-        },
-        {
-          "script_id": "2312",
-          "block_index": 10
-        },
-        {
-          "script_id": "2313",
-          "block_index": 16
-        },
-        {
-          "script_id": "2313",
-          "block_index": 19
-        },
-        {
-          "script_id": "2313",
-          "block_index": 60
-        },
-        {
-          "script_id": "2401",
-          "block_index": 41
-        },
-        {
-          "script_id": "2401",
-          "block_index": 53
-        },
-        {
-          "script_id": "2401",
-          "block_index": 56
-        },
-        {
-          "script_id": "2402",
-          "block_index": 13
-        },
-        {
-          "script_id": "2402",
-          "block_index": 23
-        },
-        {
-          "script_id": "2402",
-          "block_index": 25
-        },
-        {
-          "script_id": "2402",
-          "block_index": 111
-        },
-        {
-          "script_id": "2504",
-          "block_index": 15
-        },
-        {
-          "script_id": "2507",
-          "block_index": 7
-        },
-        {
-          "script_id": "2507",
-          "block_index": 14
-        },
-        {
-          "script_id": "2508",
-          "block_index": 4
-        },
-        {
-          "script_id": "3001",
-          "block_index": 8
-        },
-        {
-          "script_id": "3013",
-          "block_index": 0
-        },
-        {
-          "script_id": "3015",
-          "block_index": 1
-        },
-        {
-          "script_id": "3901",
-          "block_index": 21
-        },
-        {
-          "script_id": "3902",
-          "block_index": 23
-        },
-        {
-          "script_id": "3904",
-          "block_index": 10
-        }
+        "2019#6",
+        "2031#44",
+        "2031#57",
+        "2031#9",
+        "2312#10",
+        "2313#16",
+        "2313#19",
+        "2313#60",
+        "2401#41",
+        "2401#53",
+        "2401#56",
+        "2402#111",
+        "2402#13",
+        "2402#23",
+        "2402#25",
+        "2504#15",
+        "2507#14",
+        "2507#7",
+        "2508#4",
+        "3001#8",
+        "3013#0",
+        "3015#1",
+        "3901#21",
+        "3902#23",
+        "3904#10"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -38392,10 +38158,7 @@
         "1012_030"
       ],
       "block_refs": [
-        {
-          "script_id": "1012_030",
-          "block_index": 11
-        }
+        "1012_030#11"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -38432,10 +38195,7 @@
         "1012_030"
       ],
       "block_refs": [
-        {
-          "script_id": "1012_030",
-          "block_index": 17
-        }
+        "1012_030#17"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -38472,10 +38232,7 @@
         "1012_030"
       ],
       "block_refs": [
-        {
-          "script_id": "1012_030",
-          "block_index": 28
-        }
+        "1012_030#28"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -38512,10 +38269,7 @@
         "1012_030"
       ],
       "block_refs": [
-        {
-          "script_id": "1012_030",
-          "block_index": 52
-        }
+        "1012_030#52"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -38554,10 +38308,7 @@
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "3907",
-          "block_index": 18
-        }
+        "3907#18"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -38598,10 +38349,7 @@
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "3907",
-          "block_index": 11
-        }
+        "3907#11"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -38641,10 +38389,7 @@
         "2401"
       ],
       "block_refs": [
-        {
-          "script_id": "2401",
-          "block_index": 10
-        }
+        "2401#10"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -38684,10 +38429,7 @@
         "2019"
       ],
       "block_refs": [
-        {
-          "script_id": "2019",
-          "block_index": 6
-        }
+        "2019#6"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -38724,10 +38466,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 10
-        }
+        "2031#10"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -38764,10 +38503,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 15
-        }
+        "2031#15"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -38804,10 +38540,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 31
-        }
+        "2031#31"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -38844,10 +38577,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 44
-        }
+        "2031#44"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -38884,10 +38614,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 44
-        }
+        "2031#44"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -38924,10 +38651,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 44
-        }
+        "2031#44"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -38964,10 +38688,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 44
-        }
+        "2031#44"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39004,10 +38725,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 44
-        }
+        "2031#44"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39044,10 +38762,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 52
-        }
+        "2031#52"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39084,10 +38799,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 57
-        }
+        "2031#57"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39119,15 +38831,12 @@
       "archives": [
         "grp.pak"
       ],
-      "occurrences": 2,
+      "occurrences": 1,
       "scripts": [
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 57
-        }
+        "2031#57"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39164,10 +38873,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 57
-        }
+        "2031#57"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39204,10 +38910,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 57
-        }
+        "2031#57"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39244,10 +38947,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 57
-        }
+        "2031#57"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39284,10 +38984,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 57
-        }
+        "2031#57"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39324,10 +39021,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 57
-        }
+        "2031#57"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39364,10 +39058,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 57
-        }
+        "2031#57"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39404,10 +39095,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 71
-        }
+        "2031#71"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39444,10 +39132,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 71
-        }
+        "2031#71"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39484,10 +39169,7 @@
         "2312"
       ],
       "block_refs": [
-        {
-          "script_id": "2312",
-          "block_index": 10
-        }
+        "2312#10"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39524,10 +39206,7 @@
         "2312"
       ],
       "block_refs": [
-        {
-          "script_id": "2312",
-          "block_index": 10
-        }
+        "2312#10"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39564,10 +39243,7 @@
         "2312"
       ],
       "block_refs": [
-        {
-          "script_id": "2312",
-          "block_index": 10
-        }
+        "2312#10"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39604,10 +39280,7 @@
         "2312"
       ],
       "block_refs": [
-        {
-          "script_id": "2312",
-          "block_index": 10
-        }
+        "2312#10"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39644,10 +39317,7 @@
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 4
-        }
+        "2313#4"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39679,19 +39349,13 @@
       "archives": [
         "grp.pak"
       ],
-      "occurrences": 3,
+      "occurrences": 2,
       "scripts": [
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 4
-        },
-        {
-          "script_id": "2313",
-          "block_index": 16
-        }
+        "2313#16",
+        "2313#4"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39728,14 +39392,8 @@
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 4
-        },
-        {
-          "script_id": "2313",
-          "block_index": 17
-        }
+        "2313#17",
+        "2313#4"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39767,15 +39425,12 @@
       "archives": [
         "grp.pak"
       ],
-      "occurrences": 2,
+      "occurrences": 1,
       "scripts": [
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 19
-        }
+        "2313#19"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39812,10 +39467,7 @@
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 60
-        }
+        "2313#60"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39852,10 +39504,7 @@
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 60
-        }
+        "2313#60"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39887,15 +39536,12 @@
       "archives": [
         "grp.pak"
       ],
-      "occurrences": 2,
+      "occurrences": 1,
       "scripts": [
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 60
-        }
+        "2313#60"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39932,10 +39578,7 @@
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 60
-        }
+        "2313#60"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -39972,10 +39615,7 @@
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 60
-        }
+        "2313#60"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40012,10 +39652,7 @@
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 61
-        }
+        "2313#61"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40052,10 +39689,7 @@
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 65
-        }
+        "2313#65"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40092,10 +39726,7 @@
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 76
-        }
+        "2313#76"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40132,10 +39763,7 @@
         "2401"
       ],
       "block_refs": [
-        {
-          "script_id": "2401",
-          "block_index": 29
-        }
+        "2401#29"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40172,10 +39800,7 @@
         "2401"
       ],
       "block_refs": [
-        {
-          "script_id": "2401",
-          "block_index": 41
-        }
+        "2401#41"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40212,10 +39837,7 @@
         "2401"
       ],
       "block_refs": [
-        {
-          "script_id": "2401",
-          "block_index": 53
-        }
+        "2401#53"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40252,10 +39874,7 @@
         "2401"
       ],
       "block_refs": [
-        {
-          "script_id": "2401",
-          "block_index": 56
-        }
+        "2401#56"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40292,10 +39911,7 @@
         "2401"
       ],
       "block_refs": [
-        {
-          "script_id": "2401",
-          "block_index": 56
-        }
+        "2401#56"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40332,10 +39948,7 @@
         "2401"
       ],
       "block_refs": [
-        {
-          "script_id": "2401",
-          "block_index": 56
-        }
+        "2401#56"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40372,10 +39985,7 @@
         "2402"
       ],
       "block_refs": [
-        {
-          "script_id": "2402",
-          "block_index": 16
-        }
+        "2402#16"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40412,10 +40022,7 @@
         "2402"
       ],
       "block_refs": [
-        {
-          "script_id": "2402",
-          "block_index": 23
-        }
+        "2402#23"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40452,10 +40059,7 @@
         "2402"
       ],
       "block_refs": [
-        {
-          "script_id": "2402",
-          "block_index": 25
-        }
+        "2402#25"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40492,10 +40096,7 @@
         "2402"
       ],
       "block_refs": [
-        {
-          "script_id": "2402",
-          "block_index": 25
-        }
+        "2402#25"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40532,10 +40133,7 @@
         "2402"
       ],
       "block_refs": [
-        {
-          "script_id": "2402",
-          "block_index": 107
-        }
+        "2402#107"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40572,10 +40170,7 @@
         "2402"
       ],
       "block_refs": [
-        {
-          "script_id": "2402",
-          "block_index": 111
-        }
+        "2402#111"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40612,10 +40207,7 @@
         "2402"
       ],
       "block_refs": [
-        {
-          "script_id": "2402",
-          "block_index": 111
-        }
+        "2402#111"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40652,10 +40244,7 @@
         "3902"
       ],
       "block_refs": [
-        {
-          "script_id": "3902",
-          "block_index": 7
-        }
+        "3902#7"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -40695,10 +40284,7 @@
         "2402"
       ],
       "block_refs": [
-        {
-          "script_id": "2402",
-          "block_index": 111
-        }
+        "2402#111"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40735,10 +40321,7 @@
         "2402"
       ],
       "block_refs": [
-        {
-          "script_id": "2402",
-          "block_index": 111
-        }
+        "2402#111"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -40775,10 +40358,7 @@
         "3013"
       ],
       "block_refs": [
-        {
-          "script_id": "3013",
-          "block_index": 0
-        }
+        "3013#0"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -40813,15 +40393,12 @@
       "archives": [
         "bak.pak"
       ],
-      "occurrences": 3,
+      "occurrences": 1,
       "scripts": [
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 57
-        }
+        "2031#57"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -40861,10 +40438,7 @@
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 61
-        }
+        "2313#61"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -40906,10 +40480,7 @@
         "2401"
       ],
       "block_refs": [
-        {
-          "script_id": "2401",
-          "block_index": 5
-        }
+        "2401#5"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -40949,10 +40520,7 @@
         "3902"
       ],
       "block_refs": [
-        {
-          "script_id": "3902",
-          "block_index": 22
-        }
+        "3902#22"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -40992,10 +40560,7 @@
         "2508"
       ],
       "block_refs": [
-        {
-          "script_id": "2508",
-          "block_index": 4
-        }
+        "2508#4"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -41035,10 +40600,7 @@
         "2511"
       ],
       "block_refs": [
-        {
-          "script_id": "2511",
-          "block_index": 3
-        }
+        "2511#3"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -41078,10 +40640,7 @@
         "2504"
       ],
       "block_refs": [
-        {
-          "script_id": "2504",
-          "block_index": 16
-        }
+        "2504#16"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41118,10 +40677,7 @@
         "2504"
       ],
       "block_refs": [
-        {
-          "script_id": "2504",
-          "block_index": 16
-        }
+        "2504#16"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41158,10 +40714,7 @@
         "2511"
       ],
       "block_refs": [
-        {
-          "script_id": "2511",
-          "block_index": 12
-        }
+        "2511#12"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41198,10 +40751,7 @@
         "2511"
       ],
       "block_refs": [
-        {
-          "script_id": "2511",
-          "block_index": 14
-        }
+        "2511#14"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41238,10 +40788,7 @@
         "2507"
       ],
       "block_refs": [
-        {
-          "script_id": "2507",
-          "block_index": 7
-        }
+        "2507#7"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41278,10 +40825,7 @@
         "2507"
       ],
       "block_refs": [
-        {
-          "script_id": "2507",
-          "block_index": 14
-        }
+        "2507#14"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41318,10 +40862,7 @@
         "2507"
       ],
       "block_refs": [
-        {
-          "script_id": "2507",
-          "block_index": 14
-        }
+        "2507#14"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41358,10 +40899,7 @@
         "2507"
       ],
       "block_refs": [
-        {
-          "script_id": "2507",
-          "block_index": 17
-        }
+        "2507#17"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41398,10 +40936,7 @@
         "2507"
       ],
       "block_refs": [
-        {
-          "script_id": "2507",
-          "block_index": 17
-        }
+        "2507#17"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41438,10 +40973,7 @@
         "2511"
       ],
       "block_refs": [
-        {
-          "script_id": "2511",
-          "block_index": 10
-        }
+        "2511#10"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41478,10 +41010,7 @@
         "2511"
       ],
       "block_refs": [
-        {
-          "script_id": "2511",
-          "block_index": 12
-        }
+        "2511#12"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41518,10 +41047,7 @@
         "2511"
       ],
       "block_refs": [
-        {
-          "script_id": "2511",
-          "block_index": 12
-        }
+        "2511#12"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41558,10 +41084,7 @@
         "2511"
       ],
       "block_refs": [
-        {
-          "script_id": "2511",
-          "block_index": 12
-        }
+        "2511#12"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41598,10 +41121,7 @@
         "2511"
       ],
       "block_refs": [
-        {
-          "script_id": "2511",
-          "block_index": 12
-        }
+        "2511#12"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41638,10 +41158,7 @@
         "2511"
       ],
       "block_refs": [
-        {
-          "script_id": "2511",
-          "block_index": 12
-        }
+        "2511#12"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41678,10 +41195,7 @@
         "2513"
       ],
       "block_refs": [
-        {
-          "script_id": "2513",
-          "block_index": 0
-        }
+        "2513#0"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41718,10 +41232,7 @@
         "2513"
       ],
       "block_refs": [
-        {
-          "script_id": "2513",
-          "block_index": 21
-        }
+        "2513#21"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41758,10 +41269,7 @@
         "3001"
       ],
       "block_refs": [
-        {
-          "script_id": "3001",
-          "block_index": 8
-        }
+        "3001#8"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41798,10 +41306,7 @@
         "3001"
       ],
       "block_refs": [
-        {
-          "script_id": "3001",
-          "block_index": 8
-        }
+        "3001#8"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41838,10 +41343,7 @@
         "3001"
       ],
       "block_refs": [
-        {
-          "script_id": "3001",
-          "block_index": 8
-        }
+        "3001#8"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41878,10 +41380,7 @@
         "3001"
       ],
       "block_refs": [
-        {
-          "script_id": "3001",
-          "block_index": 8
-        }
+        "3001#8"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41918,10 +41417,7 @@
         "3001"
       ],
       "block_refs": [
-        {
-          "script_id": "3001",
-          "block_index": 8
-        }
+        "3001#8"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41958,10 +41454,7 @@
         "3015"
       ],
       "block_refs": [
-        {
-          "script_id": "3015",
-          "block_index": 1
-        }
+        "3015#1"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -41998,10 +41491,7 @@
         "3015"
       ],
       "block_refs": [
-        {
-          "script_id": "3015",
-          "block_index": 1
-        }
+        "3015#1"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42038,10 +41528,7 @@
         "3015"
       ],
       "block_refs": [
-        {
-          "script_id": "3015",
-          "block_index": 2
-        }
+        "3015#2"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42078,10 +41565,7 @@
         "3015"
       ],
       "block_refs": [
-        {
-          "script_id": "3015",
-          "block_index": 10
-        }
+        "3015#10"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42113,15 +41597,12 @@
       "archives": [
         "grp.pak"
       ],
-      "occurrences": 4,
+      "occurrences": 1,
       "scripts": [
         "3015"
       ],
       "block_refs": [
-        {
-          "script_id": "3015",
-          "block_index": 10
-        }
+        "3015#10"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42153,15 +41634,12 @@
       "archives": [
         "grp.pak"
       ],
-      "occurrences": 4,
+      "occurrences": 1,
       "scripts": [
         "3015"
       ],
       "block_refs": [
-        {
-          "script_id": "3015",
-          "block_index": 10
-        }
+        "3015#10"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42198,10 +41676,7 @@
         "3015"
       ],
       "block_refs": [
-        {
-          "script_id": "3015",
-          "block_index": 22
-        }
+        "3015#22"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42238,10 +41713,7 @@
         "3015"
       ],
       "block_refs": [
-        {
-          "script_id": "3015",
-          "block_index": 22
-        }
+        "3015#22"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42278,10 +41750,7 @@
         "3015"
       ],
       "block_refs": [
-        {
-          "script_id": "3015",
-          "block_index": 30
-        }
+        "3015#30"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42318,10 +41787,7 @@
         "3901"
       ],
       "block_refs": [
-        {
-          "script_id": "3901",
-          "block_index": 0
-        }
+        "3901#0"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42358,10 +41824,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "3210#0"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42400,10 +41863,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "3210#0"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42440,10 +41900,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "3210#0"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42480,10 +41937,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "3210#0"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42520,10 +41974,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "3210#0"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42560,10 +42011,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "3210#0"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42600,10 +42048,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 5
-        }
+        "3210#5"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42640,10 +42085,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 5
-        }
+        "3210#5"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42682,10 +42124,7 @@
         "3015"
       ],
       "block_refs": [
-        {
-          "script_id": "3015",
-          "block_index": 3
-        }
+        "3015#3"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -42727,10 +42166,7 @@
         "3015"
       ],
       "block_refs": [
-        {
-          "script_id": "3015",
-          "block_index": 1
-        }
+        "3015#1"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -42770,10 +42206,7 @@
         "3901"
       ],
       "block_refs": [
-        {
-          "script_id": "3901",
-          "block_index": 21
-        }
+        "3901#21"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42810,10 +42243,7 @@
         "3901"
       ],
       "block_refs": [
-        {
-          "script_id": "3901",
-          "block_index": 29
-        }
+        "3901#29"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42850,10 +42280,7 @@
         "3901"
       ],
       "block_refs": [
-        {
-          "script_id": "3901",
-          "block_index": 31
-        }
+        "3901#31"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42890,10 +42317,7 @@
         "3901"
       ],
       "block_refs": [
-        {
-          "script_id": "3901",
-          "block_index": 31
-        }
+        "3901#31"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42930,10 +42354,7 @@
         "3902"
       ],
       "block_refs": [
-        {
-          "script_id": "3902",
-          "block_index": 14
-        }
+        "3902#14"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -42970,10 +42391,7 @@
         "3902"
       ],
       "block_refs": [
-        {
-          "script_id": "3902",
-          "block_index": 23
-        }
+        "3902#23"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43010,10 +42428,7 @@
         "3902"
       ],
       "block_refs": [
-        {
-          "script_id": "3902",
-          "block_index": 23
-        }
+        "3902#23"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43050,10 +42465,7 @@
         "3902"
       ],
       "block_refs": [
-        {
-          "script_id": "3902",
-          "block_index": 23
-        }
+        "3902#23"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43090,14 +42502,8 @@
         "3902"
       ],
       "block_refs": [
-        {
-          "script_id": "3902",
-          "block_index": 23
-        },
-        {
-          "script_id": "3902",
-          "block_index": 30
-        }
+        "3902#23",
+        "3902#30"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43134,10 +42540,7 @@
         "3902"
       ],
       "block_refs": [
-        {
-          "script_id": "3902",
-          "block_index": 24
-        }
+        "3902#24"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43174,10 +42577,7 @@
         "3902"
       ],
       "block_refs": [
-        {
-          "script_id": "3902",
-          "block_index": 34
-        }
+        "3902#34"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43215,10 +42615,7 @@
         "3904"
       ],
       "block_refs": [
-        {
-          "script_id": "3904",
-          "block_index": 3
-        }
+        "3904#3"
       ],
       "resolution_note": "static .bnr local-array constant analysis: 3904.bnr: L0[0] reachable values {0, 1} from `L0[0] = (SetSelect(0) + 1) [SetSelect -> 0..1 from 2 SetSelectMess registrations]` @0xcf04 -> {1, 2}; `L0[0] -= 1` @0xd940 -> {0, 1}; variant arg evaluates to {0, 1}; resolved exact grp members ['v210300.tga', 'v210301.tga']",
       "candidate_members": [
@@ -43260,10 +42657,7 @@
         "3904"
       ],
       "block_refs": [
-        {
-          "script_id": "3904",
-          "block_index": 7
-        }
+        "3904#7"
       ],
       "resolution_note": "static .bnr local-array constant analysis: 3904.bnr: L0[0] reachable values {0, 1} from `L0[0] = (SetSelect(0) + 1) [SetSelect -> 0..1 from 2 SetSelectMess registrations]` @0xcf04 -> {1, 2}; `L0[0] -= 1` @0xd940 -> {0, 1}; variant arg evaluates to {0, 1}; resolved exact grp members ['v210400.tga', 'v210401.tga']",
       "candidate_members": [
@@ -43311,10 +42705,7 @@
         "3904"
       ],
       "block_refs": [
-        {
-          "script_id": "3904",
-          "block_index": 10
-        }
+        "3904#10"
       ],
       "resolution_note": "static .bnr local-array constant analysis: 3904.bnr: L0[0] reachable values {2, 3} from `L0[0] = (SetSelect(0) + 1) [SetSelect -> 0..1 from 2 SetSelectMess registrations]` @0xcf04 -> {1, 2}; `L0[0] -= 1` @0xd940 -> {0, 1}; variant arg evaluates to {2, 3}; resolved exact grp members ['v210402.tga', 'v210403.tga']",
       "candidate_members": [
@@ -43362,10 +42753,7 @@
         "3904"
       ],
       "block_refs": [
-        {
-          "script_id": "3904",
-          "block_index": 10
-        }
+        "3904#10"
       ],
       "resolution_note": "static .bnr local-array constant analysis: 3904.bnr: L0[0] reachable values {4, 5} from `L0[0] = (SetSelect(0) + 1) [SetSelect -> 0..1 from 2 SetSelectMess registrations]` @0xcf04 -> {1, 2}; `L0[0] -= 1` @0xd940 -> {0, 1}; variant arg evaluates to {4, 5}; resolved exact grp members ['v210404.tga', 'v210405.tga']",
       "candidate_members": [
@@ -43413,10 +42801,7 @@
         "3904"
       ],
       "block_refs": [
-        {
-          "script_id": "3904",
-          "block_index": 16
-        }
+        "3904#16"
       ],
       "resolution_note": "static .bnr local-array constant analysis: 3904.bnr: L0[0] reachable values {6, 7} from `L0[0] = (SetSelect(0) + 1) [SetSelect -> 0..1 from 2 SetSelectMess registrations]` @0xcf04 -> {1, 2}; `L0[0] -= 1` @0xd940 -> {0, 1}; variant arg evaluates to {6, 7}; resolved exact grp members ['v210406.tga', 'v210407.tga']",
       "candidate_members": [
@@ -43463,10 +42848,7 @@
         "3906"
       ],
       "block_refs": [
-        {
-          "script_id": "3906",
-          "block_index": 1
-        }
+        "3906#1"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43503,14 +42885,8 @@
         "3906"
       ],
       "block_refs": [
-        {
-          "script_id": "3906",
-          "block_index": 25
-        },
-        {
-          "script_id": "3906",
-          "block_index": 31
-        }
+        "3906#25",
+        "3906#31"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43547,10 +42923,7 @@
         "3906"
       ],
       "block_refs": [
-        {
-          "script_id": "3906",
-          "block_index": 38
-        }
+        "3906#38"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43587,10 +42960,7 @@
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "3907",
-          "block_index": 10
-        }
+        "3907#10"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43622,15 +42992,12 @@
       "archives": [
         "grp.pak"
       ],
-      "occurrences": 3,
+      "occurrences": 1,
       "scripts": [
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "3907",
-          "block_index": 10
-        }
+        "3907#10"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43662,15 +43029,12 @@
       "archives": [
         "grp.pak"
       ],
-      "occurrences": 2,
+      "occurrences": 1,
       "scripts": [
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "3907",
-          "block_index": 10
-        }
+        "3907#10"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43707,10 +43071,7 @@
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "3907",
-          "block_index": 10
-        }
+        "3907#10"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43747,10 +43108,7 @@
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "3907",
-          "block_index": 10
-        }
+        "3907#10"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43787,10 +43145,7 @@
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "3907",
-          "block_index": 10
-        }
+        "3907#10"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43827,10 +43182,7 @@
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "3907",
-          "block_index": 10
-        }
+        "3907#10"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43867,10 +43219,7 @@
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "3907",
-          "block_index": 10
-        }
+        "3907#10"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43907,10 +43256,7 @@
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "3907",
-          "block_index": 42
-        }
+        "3907#42"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43947,10 +43293,7 @@
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "3907",
-          "block_index": 51
-        }
+        "3907#51"
       ],
       "resolution_note": "matched existing grp archive member"
     },
@@ -43987,10 +43330,7 @@
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 36
-        }
+        "2313#36"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -44031,14 +43371,8 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "2312",
-          "block_index": 1
-        },
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "2312#1",
+        "3210#0"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -44084,26 +43418,11 @@
         "3905"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 36
-        },
-        {
-          "script_id": "2402",
-          "block_index": 10
-        },
-        {
-          "script_id": "3107",
-          "block_index": 1
-        },
-        {
-          "script_id": "3902",
-          "block_index": 13
-        },
-        {
-          "script_id": "3905",
-          "block_index": 25
-        }
+        "2313#36",
+        "2402#10",
+        "3107#1",
+        "3902#13",
+        "3905#25"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -44145,10 +43464,7 @@
         "3905"
       ],
       "block_refs": [
-        {
-          "script_id": "3905",
-          "block_index": 8
-        }
+        "3905#8"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -44188,10 +43504,7 @@
         "2032"
       ],
       "block_refs": [
-        {
-          "script_id": "2032",
-          "block_index": 0
-        }
+        "2032#0"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -44231,10 +43544,7 @@
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "3907",
-          "block_index": 9
-        }
+        "3907#9"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -44274,10 +43584,7 @@
         "2507"
       ],
       "block_refs": [
-        {
-          "script_id": "2507",
-          "block_index": 2
-        }
+        "2507#2"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -44317,10 +43624,7 @@
         "2511"
       ],
       "block_refs": [
-        {
-          "script_id": "2511",
-          "block_index": 0
-        }
+        "2511#0"
       ],
       "resolution_note": "matched existing bak archive member",
       "time_modes": [
@@ -44362,10 +43666,7 @@
         "2310"
       ],
       "block_refs": [
-        {
-          "script_id": "2310",
-          "block_index": 0
-        }
+        "2310#0"
       ],
       "resolution_note": "matched existing grp archive member"
     }
@@ -44391,10 +43692,7 @@
         "1012_030"
       ],
       "block_refs": [
-        {
-          "script_id": "1012_030",
-          "block_index": 33
-        }
+        "1012_030#33"
       ],
       "resolution_note": "SE channel control (SES; no file)"
     },
@@ -44413,7 +43711,7 @@
       "status": "control_only",
       "matched_members": [],
       "archives": [],
-      "occurrences": 15,
+      "occurrences": 10,
       "scripts": [
         "2030",
         "2031",
@@ -44426,46 +43724,16 @@
         "3902"
       ],
       "block_refs": [
-        {
-          "script_id": "2030",
-          "block_index": 0
-        },
-        {
-          "script_id": "2031",
-          "block_index": 13
-        },
-        {
-          "script_id": "2312",
-          "block_index": 4
-        },
-        {
-          "script_id": "2312",
-          "block_index": 10
-        },
-        {
-          "script_id": "2313",
-          "block_index": 61
-        },
-        {
-          "script_id": "2401",
-          "block_index": 21
-        },
-        {
-          "script_id": "2402",
-          "block_index": 19
-        },
-        {
-          "script_id": "3015",
-          "block_index": 1
-        },
-        {
-          "script_id": "3210",
-          "block_index": 0
-        },
-        {
-          "script_id": "3902",
-          "block_index": 7
-        }
+        "2030#0",
+        "2031#13",
+        "2312#10",
+        "2312#4",
+        "2313#61",
+        "2401#21",
+        "2402#19",
+        "3015#1",
+        "3210#0",
+        "3902#7"
       ],
       "resolution_note": "SE channel control (SEW; no file)"
     },
@@ -44501,10 +43769,7 @@
         "3013"
       ],
       "block_refs": [
-        {
-          "script_id": "3013",
-          "block_index": 0
-        }
+        "3013#0"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -44531,22 +43796,10 @@
         "3904"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 61
-        },
-        {
-          "script_id": "2402",
-          "block_index": 107
-        },
-        {
-          "script_id": "2511",
-          "block_index": 0
-        },
-        {
-          "script_id": "3904",
-          "block_index": 4
-        }
+        "2313#61",
+        "2402#107",
+        "2511#0",
+        "3904#4"
       ],
       "resolution_note": "SE channel control (SES; no file)"
     },
@@ -44583,14 +43836,8 @@
         "3015"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 9
-        },
-        {
-          "script_id": "3015",
-          "block_index": 1
-        }
+        "2031#9",
+        "3015#1"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -44614,10 +43861,7 @@
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 59
-        }
+        "2313#59"
       ],
       "resolution_note": "SE channel control (SES; no file)"
     },
@@ -44653,10 +43897,7 @@
         "2312"
       ],
       "block_refs": [
-        {
-          "script_id": "2312",
-          "block_index": 4
-        }
+        "2312#4"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -44692,10 +43933,7 @@
         "3015"
       ],
       "block_refs": [
-        {
-          "script_id": "3015",
-          "block_index": 22
-        }
+        "3015#22"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -44733,18 +43971,9 @@
         "3015"
       ],
       "block_refs": [
-        {
-          "script_id": "2312",
-          "block_index": 10
-        },
-        {
-          "script_id": "2313",
-          "block_index": 60
-        },
-        {
-          "script_id": "3015",
-          "block_index": 1
-        }
+        "2312#10",
+        "2313#60",
+        "3015#1"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -44780,10 +44009,7 @@
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 61
-        }
+        "2313#61"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -44814,52 +44040,16 @@
         "SE.PAK",
         "IC/SE.PAK"
       ],
-      "occurrences": 7,
+      "occurrences": 3,
       "scripts": [
         "3906"
       ],
       "block_refs": [
-        {
-          "script_id": "3906",
-          "block_index": 15
-        },
-        {
-          "script_id": "3906",
-          "block_index": 19
-        },
-        {
-          "script_id": "3906",
-          "block_index": 31
-        }
+        "3906#15",
+        "3906#19",
+        "3906#31"
       ],
       "resolution_note": "matched SE archive member"
-    },
-    {
-      "event_id": "bgmse_0012",
-      "kind": "se",
-      "fn": "SES",
-      "params": {
-        "channel": 0,
-        "value": 30,
-        "raw_args": [
-          0,
-          30
-        ]
-      },
-      "status": "control_only",
-      "matched_members": [],
-      "archives": [],
-      "occurrences": 1,
-      "scripts": [
-        "2017"
-      ],
-      "block_refs": [
-        {
-          "script_id": "2017",
-          "block_index": 0
-        }
-      ],
-      "resolution_note": "SE channel control (SES; no file)"
     },
     {
       "event_id": "bgmse_0013",
@@ -44893,10 +44083,7 @@
         "3904"
       ],
       "block_refs": [
-        {
-          "script_id": "3904",
-          "block_index": 3
-        }
+        "3904#3"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -44932,10 +44119,7 @@
         "2402"
       ],
       "block_refs": [
-        {
-          "script_id": "2402",
-          "block_index": 107
-        }
+        "2402#107"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -44971,10 +44155,7 @@
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 59
-        }
+        "2313#59"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45010,10 +44191,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "3210#0"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45049,10 +44227,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "3210#0"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45088,10 +44263,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "3210#0"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45129,18 +44301,9 @@
         "3902"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 13
-        },
-        {
-          "script_id": "3107",
-          "block_index": 1
-        },
-        {
-          "script_id": "3902",
-          "block_index": 7
-        }
+        "2031#13",
+        "3107#1",
+        "3902#7"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45159,20 +44322,14 @@
       "status": "control_only",
       "matched_members": [],
       "archives": [],
-      "occurrences": 3,
+      "occurrences": 2,
       "scripts": [
         "2402",
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "2402",
-          "block_index": 95
-        },
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "2402#95",
+        "3210#0"
       ],
       "resolution_note": "SE channel control (SES; no file)"
     },
@@ -45208,10 +44365,7 @@
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "3907",
-          "block_index": 11
-        }
+        "3907#11"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45251,26 +44405,11 @@
         "3904"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 60
-        },
-        {
-          "script_id": "2410",
-          "block_index": 9
-        },
-        {
-          "script_id": "3210",
-          "block_index": 0
-        },
-        {
-          "script_id": "3902",
-          "block_index": 23
-        },
-        {
-          "script_id": "3904",
-          "block_index": 10
-        }
+        "2313#60",
+        "2410#9",
+        "3210#0",
+        "3902#23",
+        "3904#10"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45306,10 +44445,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "3210#0"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45345,10 +44481,7 @@
         "2511"
       ],
       "block_refs": [
-        {
-          "script_id": "2511",
-          "block_index": 1
-        }
+        "2511#1"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45384,10 +44517,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "3210#0"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45423,49 +44553,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
-      ],
-      "resolution_note": "matched SE archive member"
-    },
-    {
-      "event_id": "bgmse_0027",
-      "kind": "se",
-      "fn": "SEP",
-      "params": {
-        "channel": 0,
-        "se_id": 8196,
-        "fade": 0,
-        "loop": 0,
-        "volume": 255,
-        "raw_args": [
-          0,
-          8196,
-          0,
-          0,
-          255,
-          0
-        ]
-      },
-      "status": "resolved",
-      "matched_members": [
-        "SE_8196.WAV"
-      ],
-      "archives": [
-        "SE.PAK",
-        "IC/SE.PAK"
-      ],
-      "occurrences": 1,
-      "scripts": [
-        "2017"
-      ],
-      "block_refs": [
-        {
-          "script_id": "2017",
-          "block_index": 0
-        }
+        "3210#0"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45501,10 +44589,7 @@
         "1010_030"
       ],
       "block_refs": [
-        {
-          "script_id": "1010_030",
-          "block_index": 11
-        }
+        "1010_030#11"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45540,10 +44625,7 @@
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 61
-        }
+        "2313#61"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45579,10 +44661,7 @@
         "2507"
       ],
       "block_refs": [
-        {
-          "script_id": "2507",
-          "block_index": 7
-        }
+        "2507#7"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45612,15 +44691,12 @@
       "archives": [
         "SE.PAK"
       ],
-      "occurrences": 2,
+      "occurrences": 1,
       "scripts": [
         "2402"
       ],
       "block_refs": [
-        {
-          "script_id": "2402",
-          "block_index": 19
-        }
+        "2402#19"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45655,10 +44731,7 @@
         "2403"
       ],
       "block_refs": [
-        {
-          "script_id": "2403",
-          "block_index": 0
-        }
+        "2403#0"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45693,10 +44766,7 @@
         "2401"
       ],
       "block_refs": [
-        {
-          "script_id": "2401",
-          "block_index": 21
-        }
+        "2401#21"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45731,10 +44801,7 @@
         "2511"
       ],
       "block_refs": [
-        {
-          "script_id": "2511",
-          "block_index": 12
-        }
+        "2511#12"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45769,10 +44836,7 @@
         "3015"
       ],
       "block_refs": [
-        {
-          "script_id": "3015",
-          "block_index": 1
-        }
+        "3015#1"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45807,10 +44871,7 @@
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 36
-        }
+        "2313#36"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45845,10 +44906,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "3210#0"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45884,14 +44942,8 @@
         "3902"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        },
-        {
-          "script_id": "3902",
-          "block_index": 8
-        }
+        "3210#0",
+        "3902#8"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45927,14 +44979,8 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "2312",
-          "block_index": 10
-        },
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "2312#10",
+        "3210#0"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -45969,10 +45015,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "3210#0"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -46007,10 +45050,7 @@
         "3904"
       ],
       "block_refs": [
-        {
-          "script_id": "3904",
-          "block_index": 10
-        }
+        "3904#10"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -46045,10 +45085,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "3210#0"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -46084,10 +45121,7 @@
         "2030"
       ],
       "block_refs": [
-        {
-          "script_id": "2030",
-          "block_index": 0
-        }
+        "2030#0"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -46111,10 +45145,7 @@
         "2410"
       ],
       "block_refs": [
-        {
-          "script_id": "2410",
-          "block_index": 12
-        }
+        "2410#12"
       ],
       "resolution_note": "SE channel control (SES; no file)"
     },
@@ -46142,46 +45173,16 @@
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "2310",
-          "block_index": 0
-        },
-        {
-          "script_id": "2313",
-          "block_index": 4
-        },
-        {
-          "script_id": "2313",
-          "block_index": 60
-        },
-        {
-          "script_id": "2402",
-          "block_index": 10
-        },
-        {
-          "script_id": "2402",
-          "block_index": 12
-        },
-        {
-          "script_id": "2402",
-          "block_index": 25
-        },
-        {
-          "script_id": "2511",
-          "block_index": 9
-        },
-        {
-          "script_id": "3013",
-          "block_index": 0
-        },
-        {
-          "script_id": "3905",
-          "block_index": 7
-        },
-        {
-          "script_id": "3907",
-          "block_index": 10
-        }
+        "2310#0",
+        "2313#4",
+        "2313#60",
+        "2402#10",
+        "2402#12",
+        "2402#25",
+        "2511#9",
+        "3013#0",
+        "3905#7",
+        "3907#10"
       ],
       "resolution_note": "BGM stop/fade control (MS; no file)"
     },
@@ -46205,18 +45206,9 @@
         "2513"
       ],
       "block_refs": [
-        {
-          "script_id": "2312",
-          "block_index": 4
-        },
-        {
-          "script_id": "2410",
-          "block_index": 13
-        },
-        {
-          "script_id": "2513",
-          "block_index": 22
-        }
+        "2312#4",
+        "2410#13",
+        "2513#22"
       ],
       "resolution_note": "BGM stop/fade control (MS; no file)"
     },
@@ -46252,18 +45244,9 @@
         "2402"
       ],
       "block_refs": [
-        {
-          "script_id": "2310",
-          "block_index": 0
-        },
-        {
-          "script_id": "2313",
-          "block_index": 36
-        },
-        {
-          "script_id": "2402",
-          "block_index": 10
-        }
+        "2310#0",
+        "2313#36",
+        "2402#10"
       ],
       "resolution_note": "matched BGM A/B pair"
     },
@@ -46289,26 +45272,11 @@
         "3902"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 71
-        },
-        {
-          "script_id": "2313",
-          "block_index": 76
-        },
-        {
-          "script_id": "2513",
-          "block_index": 0
-        },
-        {
-          "script_id": "3210",
-          "block_index": 0
-        },
-        {
-          "script_id": "3902",
-          "block_index": 36
-        }
+        "2031#71",
+        "2313#76",
+        "2513#0",
+        "3210#0",
+        "3902#36"
       ],
       "resolution_note": "BGM stop/fade control (MS; no file)"
     },
@@ -46342,10 +45310,7 @@
         "1010_030"
       ],
       "block_refs": [
-        {
-          "script_id": "1010_030",
-          "block_index": 22
-        }
+        "1010_030#22"
       ],
       "resolution_note": "matched BGM A/B pair"
     },
@@ -46369,10 +45334,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 57
-        }
+        "2031#57"
       ],
       "resolution_note": "SE channel control (SES; no file)"
     },
@@ -46398,10 +45360,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 57
-        }
+        "2031#57"
       ],
       "resolution_note": "SE channel control (SEV; no file)"
     },
@@ -46436,10 +45395,7 @@
         "2031"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 57
-        }
+        "2031#57"
       ],
       "resolution_note": "matched SE archive member"
     },
@@ -46472,10 +45428,7 @@
         "2032"
       ],
       "block_refs": [
-        {
-          "script_id": "2032",
-          "block_index": 0
-        }
+        "2032#0"
       ],
       "resolution_note": "matched BGM A/B pair"
     },
@@ -46515,50 +45468,17 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "2031",
-          "block_index": 57
-        },
-        {
-          "script_id": "2031",
-          "block_index": 71
-        },
-        {
-          "script_id": "2313",
-          "block_index": 4
-        },
-        {
-          "script_id": "2313",
-          "block_index": 60
-        },
-        {
-          "script_id": "2401",
-          "block_index": 21
-        },
-        {
-          "script_id": "2402",
-          "block_index": 16
-        },
-        {
-          "script_id": "2402",
-          "block_index": 107
-        },
-        {
-          "script_id": "2511",
-          "block_index": 10
-        },
-        {
-          "script_id": "2513",
-          "block_index": 0
-        },
-        {
-          "script_id": "3001",
-          "block_index": 8
-        },
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "2031#57",
+        "2031#71",
+        "2313#4",
+        "2313#60",
+        "2401#21",
+        "2402#107",
+        "2402#16",
+        "2511#10",
+        "2513#0",
+        "3001#8",
+        "3210#0"
       ],
       "resolution_note": "matched BGM A/B pair"
     },
@@ -46591,10 +45511,7 @@
         "2313"
       ],
       "block_refs": [
-        {
-          "script_id": "2313",
-          "block_index": 61
-        }
+        "2313#61"
       ],
       "resolution_note": "matched BGM A/B pair"
     },
@@ -46630,26 +45547,11 @@
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "3901",
-          "block_index": 0
-        },
-        {
-          "script_id": "3902",
-          "block_index": 14
-        },
-        {
-          "script_id": "3902",
-          "block_index": 22
-        },
-        {
-          "script_id": "3904",
-          "block_index": 7
-        },
-        {
-          "script_id": "3907",
-          "block_index": 10
-        }
+        "3901#0",
+        "3902#14",
+        "3902#22",
+        "3904#7",
+        "3907#10"
       ],
       "resolution_note": "matched BGM A/B pair"
     },
@@ -46682,10 +45584,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "3210#0"
       ],
       "resolution_note": "matched BGM A/B pair"
     },
@@ -46707,10 +45606,7 @@
         "3210"
       ],
       "block_refs": [
-        {
-          "script_id": "3210",
-          "block_index": 0
-        }
+        "3210#0"
       ],
       "resolution_note": "BGM stop/fade control (MS; no file)"
     },
@@ -46743,10 +45639,7 @@
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "3907",
-          "block_index": 42
-        }
+        "3907#42"
       ],
       "resolution_note": "matched BGM A/B pair"
     },
@@ -46781,14 +45674,8 @@
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "3906",
-          "block_index": 1
-        },
-        {
-          "script_id": "3907",
-          "block_index": 18
-        }
+        "3906#1",
+        "3907#18"
       ],
       "resolution_note": "matched BGM A/B pair"
     },
@@ -46823,14 +45710,8 @@
         "3907"
       ],
       "block_refs": [
-        {
-          "script_id": "3905",
-          "block_index": 8
-        },
-        {
-          "script_id": "3907",
-          "block_index": 11
-        }
+        "3905#8",
+        "3907#11"
       ],
       "resolution_note": "matched BGM A/B pair"
     }
@@ -46845,16 +45726,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "1008_050": {
@@ -46868,16 +45742,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "1010": {
@@ -46891,16 +45758,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "1010_030": {
@@ -46929,16 +45789,9 @@
         "bgmse_0049"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 1,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 2,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 2,
+        "control_only": 1,
+        "unresolved": 0
       }
     },
     "1010_050": {
@@ -46958,16 +45811,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "1010_070": {
@@ -46977,16 +45823,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "1011_030": {
@@ -46999,16 +45838,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "1012_030": {
@@ -47150,16 +45982,9 @@
         "bgmse_0001"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 5,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 1,
-          "unresolved": 0
-        }
+        "resolved": 5,
+        "control_only": 1,
+        "unresolved": 0
       }
     },
     "2007": {
@@ -47172,16 +45997,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2012": {
@@ -47194,42 +46012,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
-      }
-    },
-    "2017": {
-      "chapter": "2xxx CC",
-      "restore_blocks": 3,
-      "voices": [
-        "2017_0102_30.OGG",
-        "2017_0103_31.OGG",
-        "2017_0106_30.OGG"
-      ],
-      "cg_bg_event_ids": [],
-      "bgm_se_event_ids": [
-        "bgmse_0012",
-        "bgmse_0027"
-      ],
-      "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 1,
-          "control_only": 1,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2019": {
@@ -47255,16 +46040,9 @@
       ],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 2,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 2,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2030": {
@@ -47279,16 +46057,9 @@
         "bgmse_0043"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 1,
-          "control_only": 1,
-          "unresolved": 0
-        }
+        "resolved": 1,
+        "control_only": 1,
+        "unresolved": 0
       }
     },
     "2031": {
@@ -47955,16 +46726,9 @@
         "bgmse_0054"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 24,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 4,
-          "control_only": 4,
-          "unresolved": 0
-        }
+        "resolved": 28,
+        "control_only": 4,
+        "unresolved": 0
       }
     },
     "2032": {
@@ -47988,16 +46752,9 @@
         "bgmse_0053"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 1,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 1,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 2,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2310": {
@@ -48024,16 +46781,9 @@
         "bgmse_0047"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 2,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 1,
-          "control_only": 1,
-          "unresolved": 0
-        }
+        "resolved": 3,
+        "control_only": 1,
+        "unresolved": 0
       }
     },
     "2311": {
@@ -48045,16 +46795,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2312": {
@@ -48208,21 +46951,14 @@
         "bgmse_0046"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 8,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 3,
-          "control_only": 2,
-          "unresolved": 0
-        }
+        "resolved": 11,
+        "control_only": 2,
+        "unresolved": 0
       }
     },
     "2313": {
       "chapter": "2xxx CC",
-      "restore_blocks": 68,
+      "restore_blocks": 67,
       "voices": [
         "2313_0210_03.OGG",
         "2313_0217_03.OGG",
@@ -48632,16 +47368,9 @@
         "bgmse_0055"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 18,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 9,
-          "control_only": 5,
-          "unresolved": 0
-        }
+        "resolved": 27,
+        "control_only": 5,
+        "unresolved": 0
       }
     },
     "2317": {
@@ -48653,16 +47382,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2401": {
@@ -48830,16 +47552,9 @@
         "bgmse_0054"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 11,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 2,
-          "control_only": 1,
-          "unresolved": 0
-        }
+        "resolved": 13,
+        "control_only": 1,
+        "unresolved": 0
       }
     },
     "2402": {
@@ -49182,16 +47897,9 @@
         "bgmse_0054"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 12,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 4,
-          "control_only": 4,
-          "unresolved": 0
-        }
+        "resolved": 16,
+        "control_only": 4,
+        "unresolved": 0
       }
     },
     "2403": {
@@ -49205,16 +47913,9 @@
         "bgmse_0032"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 1,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 1,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2404": {
@@ -49226,16 +47927,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2406": {
@@ -49248,16 +47942,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2408": {
@@ -49275,16 +47962,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2409": {
@@ -49296,16 +47976,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2410": {
@@ -49330,16 +48003,9 @@
         "bgmse_0046"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 1,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 1,
-          "control_only": 2,
-          "unresolved": 0
-        }
+        "resolved": 2,
+        "control_only": 2,
+        "unresolved": 0
       }
     },
     "2411": {
@@ -49351,16 +48017,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2412": {
@@ -49372,16 +48031,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2413": {
@@ -49391,16 +48043,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2501": {
@@ -49413,16 +48058,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2504": {
@@ -49494,16 +48132,9 @@
       ],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 3,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 3,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2507": {
@@ -49693,16 +48324,9 @@
         "bgmse_0030"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 8,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 1,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 9,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2508": {
@@ -49722,16 +48346,9 @@
       ],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 2,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 2,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2509": {
@@ -49759,16 +48376,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "2511": {
@@ -49985,16 +48595,9 @@
         "bgmse_0054"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 11,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 3,
-          "control_only": 2,
-          "unresolved": 0
-        }
+        "resolved": 14,
+        "control_only": 2,
+        "unresolved": 0
       }
     },
     "2513": {
@@ -50047,16 +48650,9 @@
         "bgmse_0054"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 4,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 1,
-          "control_only": 2,
-          "unresolved": 0
-        }
+        "resolved": 5,
+        "control_only": 2,
+        "unresolved": 0
       }
     },
     "2516": {
@@ -50068,16 +48664,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "3001": {
@@ -50219,16 +48808,9 @@
         "bgmse_0054"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 7,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 1,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 8,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "3013": {
@@ -50247,16 +48829,9 @@
         "bgmse_0045"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 3,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 1,
-          "control_only": 1,
-          "unresolved": 0
-        }
+        "resolved": 4,
+        "control_only": 1,
+        "unresolved": 0
       }
     },
     "3015": {
@@ -50490,16 +49065,9 @@
         "bgmse_0035"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 13,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 4,
-          "control_only": 1,
-          "unresolved": 0
-        }
+        "resolved": 17,
+        "control_only": 1,
+        "unresolved": 0
       }
     },
     "3016": {
@@ -50509,16 +49077,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "3102": {
@@ -50530,16 +49091,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "3107": {
@@ -50561,16 +49115,9 @@
         "bgmse_0019"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 2,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 1,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 3,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "3210": {
@@ -50789,16 +49336,9 @@
         "bgmse_0058"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 13,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 14,
-          "control_only": 4,
-          "unresolved": 0
-        }
+        "resolved": 27,
+        "control_only": 4,
+        "unresolved": 0
       }
     },
     "3901": {
@@ -50922,16 +49462,9 @@
         "bgmse_0056"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 7,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 1,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 8,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "3902": {
@@ -51109,16 +49642,9 @@
         "bgmse_0056"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 14,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 4,
-          "control_only": 2,
-          "unresolved": 0
-        }
+        "resolved": 18,
+        "control_only": 2,
+        "unresolved": 0
       }
     },
     "3904": {
@@ -51221,16 +49747,9 @@
         "bgmse_0056"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 6,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 4,
-          "control_only": 1,
-          "unresolved": 0
-        }
+        "resolved": 10,
+        "control_only": 1,
+        "unresolved": 0
       }
     },
     "3905": {
@@ -51281,16 +49800,9 @@
         "bgmse_0061"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 3,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 1,
-          "control_only": 1,
-          "unresolved": 0
-        }
+        "resolved": 4,
+        "control_only": 1,
+        "unresolved": 0
       }
     },
     "3906": {
@@ -51357,16 +49869,9 @@
         "bgmse_0060"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 4,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 2,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 6,
+        "control_only": 0,
+        "unresolved": 0
       }
     },
     "3907": {
@@ -51639,16 +50144,9 @@
         "bgmse_0061"
       ],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 14,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 5,
-          "control_only": 1,
-          "unresolved": 0
-        }
+        "resolved": 19,
+        "control_only": 1,
+        "unresolved": 0
       }
     },
     "3908": {
@@ -51660,16 +50158,9 @@
       "cg_bg_event_ids": [],
       "bgm_se_event_ids": [],
       "status_counts": {
-        "cg_bg": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        },
-        "bgm_se": {
-          "resolved": 0,
-          "control_only": 0,
-          "unresolved": 0
-        }
+        "resolved": 0,
+        "control_only": 0,
+        "unresolved": 0
       }
     }
   }

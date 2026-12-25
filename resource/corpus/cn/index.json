@@ -7,22 +7,22 @@
       "pc_timeline": "tmp/pc_ee_timeline.json",
       "pc_cn_timeline": "tmp/pc_ee_cn_timeline.json"
     },
-    "script_count": 53,
-    "block_count": 785,
-    "row_count": 6216,
-    "non_empty_text_jp": 6216,
-    "non_empty_text_cn": 6216,
-    "non_empty_speaker_jp": 3418,
-    "non_empty_speaker_cn": 3418,
+    "script_count": 52,
+    "block_count": 781,
+    "row_count": 6212,
+    "non_empty_text_jp": 6212,
+    "non_empty_text_cn": 6212,
+    "non_empty_speaker_jp": 3414,
+    "non_empty_speaker_cn": 3414,
     "row_kind_counts": {
-      "dialogue": 6215,
+      "dialogue": 6211,
       "system_text": 1
     },
     "verdict_counts": {
-      "coexist_candidate": 2,
-      "overwrite_censor": 567,
-      "pure_delete": 177,
-      "relocated_or_partial": 39
+      "coexist_candidate": 52,
+      "overwrite_censor": 3400,
+      "pure_delete": 2270,
+      "relocated_or_partial": 490
     },
     "unmapped_ck_row_count": 0,
     "unmapped_ck_rows": [],
@@ -94,12 +94,6 @@
       "block_count": 1,
       "row_count": 2
     },
-    "2017": {
-      "file": "2017.json",
-      "chapter": "2xxx CC",
-      "block_count": 3,
-      "row_count": 3
-    },
     "2019": {
       "file": "2019.json",
       "chapter": "2xxx CC",
@@ -145,8 +139,8 @@
     "2313": {
       "file": "2313.json",
       "chapter": "2xxx CC",
-      "block_count": 68,
-      "row_count": 622
+      "block_count": 67,
+      "row_count": 621
     },
     "2317": {
       "file": "2317.json",
