@@ -53,6 +53,15 @@ Little-Endian 布局：
 - **`GFLAG.dat` 与 `Global.vrb`**：`GFLAG.dat` 为 `u32 count` + `count × (u32 index, char[256] cp932_name)`（62 条）；`Global.vrb` 为 CRLF 文本 CSV `type,name,init`（29 条全局变量）。
 - **动态 CG 变体表达式的静态求解**：`V`/`V2`/`H`/`H2` 的第 3 参数可为局部数组表达式（`3904.bnr` 中为 `(0+L0[0])`、`(2+L0[0])`、`(4+L0[0])`、`(6+L0[0])`）。`SetSelectMess`（op `208`）连续注册条目数即选项数，`SetSelect`（op `209`）返回当前选项下标（0 起）；`3904` 中 `L0[0] = SetSelect(0)+1` 经选项分支后 `L0[0] -= 1`，故全部 5 处调用点的 `L0[0]` 精确可达值集合为 `{0, 1}`（对应 `v210300/301`、`v210400..407`）。`script/scope/build_restore_asset_manifest.py` 对 `.bnr` 做语句级 CFG 前向抽象解释，自动求解该有限取值域并解析为精确 `grp` 成员，不写死映射。
 
+### 4. 立绘归档与演出状态机（`char.pak` / `LSCR` 演出指令）
+
+只读勘察脚本：`script/scan/build_pc_portrait_state_map.py`（入库表 `resource/pc_portrait_state_map.json`，离线验收闸 `script/checks/check_pc_portrait_state_map.py`）。
+
+- **`char.pak`**（KCAP 格式）：`char.pak` 含 1,293 条（1,292 个 `.tga` + 1 个非 TGA 条目 `buf`），`IC/char.pak` 含 405 条（401 个 `.tga`）；主归档 30 个 3 字母角色前缀分组（`set` 322、`kaz` 278、`koh` 152、`izu` 126、`mar` 79 等）。全部 TGA 命名严格服从 `^[a-z]{3}\d{6}\.tga$`（3 位角色前缀 + 6 位数字）。
+- **立绘指令与 `pose_id` 映射**：`C`（op `154`，8 参数，12,224 次）、`CW`（op `155`，6 参数，2,095 次）、`CR`（op `156`，3 参数，559 次）、`CRW`（op `157`，1 参数，187 次），合计 15,065 次 sprite 事件。`C`/`CW` 第 2 参数 `pose_id` 等于 `<prefix3>\d{6}.tga` 中 6 位数字的整数值（如 `1101` → `kaz001101.tga`，`13101` → `kaz013101.tga`）；全库 14,319 次 `pose_id` 引用中 13,167 次（91.95%）命中 `char.pak` 的 920 个 `pose_id` 键，219 个唯一 `pose_id`（1,152 次）未命中，196 个键存在多角色前缀碰撞。
+- **未解析口径**：碰撞与未命中项不得猜测补全，统一标 `pending_s0_calibration`，待发售后 `S0` 引擎标定结合角色槽位、脚本上下文与实机演出收敛。
+- **演出状态机指令**：`EroMode`（op `221`，2 参数，46 次 / 19 剧本）以 `arg[0]=1` 开、`arg[0]=0` 关，其中 4 个剧本（`1012_030`、`1012_030_2`、`3901`、`3904`）仅开未关，标 `unclosed_open`（脚本边界或回想副本由引擎统一清态，待 `S0` 核实）；`NevelMode`（op `220`，1 参数，12 次）由 `5000`/`5100` 系系统脚本与测试脚本 `LF3` 设置。
+
 ---
 
 ## 二、PS3 版《WHITE ALBUM2 幸せの向こう側》（`BLJM60571`）✅ / ⚠️

@@ -2,7 +2,7 @@
 
 本目录存放还原流水线的**声明式输入表**（对齐承载图、范围定案、共存配置、画面/语音判定表与语料）。表是产出端脚本的产物、消费端脚本的输入；修改结构时必须同步更新产出端、消费端与本索引。
 
-> **状态**：当前处于发售前预研阶段，已落地 `pc_ps3_carrier_map.json`（正式非降级双锚点）、`pc_ps3_restore_scope.json`、`pc_ps3_relocation_audit.json`、`pc_ps3_variant_spec.json`、`corpus/cn/` 与 `pc_restore_asset_manifest.json`（CG/BG 零未解析）。每张表落地时在此补充字段定义、生产者与消费方。
+> **状态**：当前处于发售前预研阶段，已落地 `pc_ps3_carrier_map.json`（正式非降级双锚点）、`pc_ps3_restore_scope.json`、`pc_ps3_relocation_audit.json`、`pc_ps3_variant_spec.json`、`corpus/cn/`、`pc_restore_asset_manifest.json`（CG/BG 零未解析）与 `pc_portrait_state_map.json`（PC 立绘归档与演出状态机只读勘察）。每张表落地时在此补充字段定义、生产者与消费方。
 
 ---
 
@@ -20,6 +20,7 @@
 | `variant_routes.json` | 发售后 | 原生选项变体共存表（现场选项落点、一线一变量映射、双线隔离资源） | 人工定案 | 写盘器、变体验收闸 | ⬜ 待发售 |
 | `corpus/cn/` | 发售前/后 | 还原区间中文语料（面向 VE 缺失 H 段的中文覆盖，逐行附日文原文核对） | `script/scope/extract_restore_corpus.py` | `script/checks/check_p2_wrapup.py`、多语言文本构建、内容面闸 | ✅ 已落地（53 剧本 / 785 区间 / 6,216 行；CK 占位符 0） |
 | `pc_restore_asset_manifest.json` | 发售前 | PC 原版还原区间素材闭环清单（3,416 语音存在性 + CG/BG/BGM/SE 归档归属与状态） | `script/scope/build_restore_asset_manifest.py` | `script/checks/check_p2_wrapup.py`、素材写盘与发布前缺失审计 | ✅ 已落地（语音 3,416/3,416，CG/BG 155 事件全解析、BGM/SE 61 事件） |
+| `pc_portrait_state_map.json` | 发售前 | PC `char.pak` 立绘归档与脚本演出指令 / 状态机只读勘察表（`pose_id` 映射、碰撞与未解析集、`EroMode`/`NevelMode` 窗口） | `script/scan/build_pc_portrait_state_map.py` | `script/checks/check_pc_portrait_state_map.py`、发售后 `S0` 引擎标定与跨脚本接缝治理 | ✅ 已落地（只读勘察，未解析项标待 `S0` 实机标定） |
 
 ---
 
@@ -79,6 +80,14 @@
 - **变体字段**：`variant_id`、`script_id`、`block_index`、`chapter`、`trigger_basis`（固定 `story_independent_rewrite`）、`censor_category`、`confidence`、`rationale`、`anchor_before` / `anchor_after`（`pc_row_idx`、`ps3_row_idx`、`text_jp`、`text_cn`、`ps3_text_jp`、`alignment_basis`）、`needs_global_flag`（`false`）与 `needs_global_flag_basis`、`choice_ui`（`prompt_zh`/`prompt_jp`/`option_a_zh`/`option_a_jp`/`option_b_zh`/`option_b_jp`）、`option_semantics`（`option_a` 为 PC 原版还原分支、`option_b` 为全年龄改写分支）、`branch_a_original`（`pc_row_range`、`pc_row_indices`、`line_count`、`voices`、`cg_bg_events`、`bgm_se_events`、`media_summary`）、`branch_b_all_ages`（`ps3_row_range`、`ps3_row_indices`、`line_count`、`console_voices`、`console_voice_range`、`shared_voices`）、`status`。
 - **数据约束**：2 / 2 个 `coexist_candidate` 块 100% 闭合（`1012_030#52`、`2511#14`）；分支范围、行数、语音清单与 `pc_ps3_restore_scope.json` 严格一致且分支素材事件可在 `pc_restore_asset_manifest.json` 回查；选项双语文案非空；`status` 固定为 `draft_pending_maintainer_approval`；全表零本机绝对路径。
 - **VE 专属新绘 CG 升格槽位**：发售后确认 WA2VE 含 PS3/PC 基线均无的专属新绘 CG（`S1` 差分核验新增 / `S2` 图像比对无和谐重绘）时，在 `ve_exclusive_cg_promotions` 追加声明式条目，复用本表 anchor/choice_ui 机制进入原生选项共存，不修改既有 PC/PS3 两支。
+
+### `pc_portrait_state_map.json`
+
+- **生产者**：`script/scan/build_pc_portrait_state_map.py`（消费只读 PC EE 目录的 `char.pak`、`IC/char.pak` 与 `tmp/pc_ee_timeline.json`；EE 目录经 `--ee-dir` 或环境变量 `WA2_ORIG_DIR` 注入，时间线经 `--pc-timeline` 注入；幂等复跑，不修改任何只读基线）。
+- **消费方**：`script/checks/check_pc_portrait_state_map.py` 自动化验收闸；发售后 `S0` 引擎标定、立绘接缝清场/恢复与跨脚本演出状态迁移。
+- **顶层字段**：`schema`（`wa2_pc_portrait_state_map/v1`）、`meta`（`generator`、`inputs`、`counts`、`status_definitions`、`field_notes`）、`char_archive`（归档成员、命名规则、前缀分组与 `pose_id` 映射统计）、`commands`（`C`/`CW`/`CR`/`CRW` 参数形态与引用统计）、`mode_windows[]`（`EroMode`/`NevelMode` 逐剧本事件序列）与 `unresolved_poses[]`（未命中 `char.pak` 的 `pose_id` 清单）。
+- **命名与映射口径**：`char.pak` 成员为 `^[a-z]{3}\d{6}\.tga$`（前 3 位角色前缀 + 6 位数字）；`C`/`CW` 的第 2 参数 `pose_id` 等于该 6 位数字的整数值。多个角色前缀可能共用同一 `pose_id`（碰撞），需结合脚本上下文与 `S0` 实机标定收敛；未命中项严禁猜测补全，统一标 `pending_s0_calibration`。
+- **数据约束**：`char_archive` 计数与 `pc_restore_asset_manifest.json` 的 `archive_inventory` 一致；`commands` 事件数与 `pc_ee_timeline.json` 的 `media_events` 严格一致；`mode_windows` 覆盖全部 `EroMode`/`NevelMode` 事件，未闭合的 `EroMode` 开态单独汇总到 `unclosed_ero_mode` 并说明待 `S0` 核实；全表零本机绝对路径。
 
 ---
 
