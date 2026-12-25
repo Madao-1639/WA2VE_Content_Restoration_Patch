@@ -36,3 +36,6 @@ jobs:
 
       - name: Relocation audit & variant spec gate
         run: python script/checks/check_relocation_and_variants.py
+
+      - name: PC portrait state map gate
+        run: python script/checks/check_pc_portrait_state_map.py

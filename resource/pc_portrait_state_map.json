@@ -1,0 +1,1875 @@
+{
+  "schema": "wa2_pc_portrait_state_map/v1",
+  "meta": {
+    "generator": "script/scan/build_pc_portrait_state_map.py",
+    "inputs": {
+      "char_archives": [
+        "char.pak",
+        "IC/char.pak"
+      ],
+      "pc_timeline": "tmp/pc_ee_timeline.json"
+    },
+    "counts": {
+      "char_entries_main": 1293,
+      "char_entries_ic": 405,
+      "tga_main": 1292,
+      "tga_ic": 401,
+      "prefix_groups_main": 30,
+      "pose_keys_main": 920,
+      "pose_collision_keys": 196,
+      "sprite_events_total": 15065,
+      "pose_ref_events": 14319,
+      "pose_matched_events": 13167,
+      "pose_match_rate": 0.919547,
+      "unique_poses": 959,
+      "pose_keys_referenced": 740,
+      "unresolved_pose_count": 219,
+      "mode_events_total": 58,
+      "ero_mode_events": 46,
+      "nevel_mode_events": 12,
+      "unclosed_ero_mode_scripts": 4
+    },
+    "status_definitions": {
+      "closed": "EroMode open/close balanced within the script",
+      "unclosed_open": "EroMode opened without explicit close in the script; reset at script boundary or by engine (pending S0)",
+      "irregular": "EroMode close/open ordering not balanced",
+      "system_mode_set": "NevelMode set by system/test script",
+      "pending_s0_calibration": "pose_id has no matching char.pak TGA; do not guess, verify after S0 engine calibration"
+    },
+    "field_notes": {
+      "pose_id_rule": "C/CW arg[1] equals int(6-digit numeric field) of <prefix3><digits6>.tga",
+      "collision": "multiple character prefixes may share one pose_id; disambiguation requires script context and S0 verification",
+      "char_archive_note": "IC/char.pak is included for completeness; pose_index (pose_id -> TGA names) is derived from char.pak on demand and not stored in resource/ (no derived cache)"
+    }
+  },
+  "char_archive": {
+    "naming_pattern": "^([a-z]{3})(\\d{6})\\.tga$",
+    "archives": {
+      "char.pak": {
+        "entries": 1293,
+        "tga_count": 1292,
+        "non_tga": [
+          "元データ"
+        ],
+        "prefix_groups": {
+          "set": 322,
+          "kaz": 278,
+          "koh": 152,
+          "izu": 126,
+          "mar": 79,
+          "tak": 50,
+          "tom": 48,
+          "ioo": 44,
+          "oto": 26,
+          "mih": 20,
+          "saw": 18,
+          "you": 18,
+          "nak": 16,
+          "mat": 11,
+          "sat": 10,
+          "say": 10,
+          "ueh": 9,
+          "ham": 8,
+          "suz": 8,
+          "aco": 7,
+          "yos": 7,
+          "kiz": 6,
+          "mam": 4,
+          "tan": 4,
+          "yan": 3,
+          "hon": 2,
+          "miy": 2,
+          "pap": 2,
+          "har": 1,
+          "shi": 1
+        },
+        "pose_keys_count": 920,
+        "pose_collision_keys": 196,
+        "malformed_tga_names": []
+      },
+      "IC/char.pak": {
+        "entries": 405,
+        "tga_count": 401,
+        "non_tga": [
+          "buf",
+          "old",
+          "vssver2.scc",
+          "α削り"
+        ],
+        "prefix_groups": {
+          "set": 193,
+          "kaz": 136,
+          "tak": 23,
+          "ioo": 22,
+          "chi": 7,
+          "oto": 6,
+          "mam": 4,
+          "you": 4,
+          "tan": 3,
+          "pap": 2,
+          "shi": 1
+        },
+        "pose_keys_count": 299,
+        "pose_collision_keys": 68,
+        "malformed_tga_names": []
+      }
+    }
+  },
+  "commands": {
+    "C": {
+      "op": 154,
+      "arg_shapes": {
+        "int,int,int,int,int,int,int,int": 12224
+      },
+      "event_count": 12224
+    },
+    "CW": {
+      "op": 155,
+      "arg_shapes": {
+        "int,int,int,int,int,int": 2095
+      },
+      "event_count": 2095
+    },
+    "CR": {
+      "op": 156,
+      "arg_shapes": {
+        "int,int,int": 559
+      },
+      "event_count": 559
+    },
+    "CRW": {
+      "op": 157,
+      "arg_shapes": {
+        "int": 187
+      },
+      "event_count": 187
+    },
+    "EroMode": {
+      "op": 221,
+      "arg_shapes": {
+        "int,int": 46
+      },
+      "event_count": 46
+    },
+    "NevelMode": {
+      "op": 220,
+      "arg_shapes": {
+        "int": 12
+      },
+      "event_count": 12
+    }
+  },
+  "mode_windows": [
+    {
+      "script_id": "1012_030",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 309,
+          "args": [
+            1,
+            0
+          ]
+        }
+      ],
+      "status": "unclosed_open",
+      "note": "script boundary or recall script copy; clear on engine state reset (pending S0 verification)"
+    },
+    {
+      "script_id": "1012_030_2",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 0,
+          "args": [
+            1,
+            0
+          ]
+        }
+      ],
+      "status": "unclosed_open",
+      "note": "script boundary or recall script copy; clear on engine state reset (pending S0 verification)"
+    },
+    {
+      "script_id": "2031",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 531,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 891,
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "row_idx": 1014,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 1816,
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "row_idx": 2085,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 2213,
+          "args": [
+            0,
+            0
+          ]
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "script_id": "2312",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 406,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 626,
+          "args": [
+            0,
+            0
+          ]
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "script_id": "2313",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 295,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 646,
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "row_idx": 1314,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 1572,
+          "args": [
+            0,
+            0
+          ]
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "script_id": "2401",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 163,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 500,
+          "args": [
+            0,
+            0
+          ]
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "script_id": "2402",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 464,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 728,
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "row_idx": 1526,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 1760,
+          "args": [
+            0,
+            0
+          ]
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "script_id": "2504",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 440,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 649,
+          "args": [
+            0,
+            0
+          ]
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "script_id": "2507",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 360,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 743,
+          "args": [
+            0,
+            0
+          ]
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "script_id": "2511",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 115,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 435,
+          "args": [
+            0,
+            0
+          ]
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "script_id": "2513",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 669,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 774,
+          "args": [
+            0,
+            0
+          ]
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "script_id": "3001",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 166,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 414,
+          "args": [
+            0,
+            0
+          ]
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "script_id": "3015",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 0,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 505,
+          "args": [
+            0,
+            0
+          ]
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "script_id": "3210",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 975,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 1310,
+          "args": [
+            0,
+            0
+          ]
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "script_id": "3901",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 0,
+          "args": [
+            1,
+            0
+          ]
+        }
+      ],
+      "status": "unclosed_open",
+      "note": "script boundary or recall script copy; clear on engine state reset (pending S0 verification)"
+    },
+    {
+      "script_id": "3902",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 210,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 237,
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "row_idx": 439,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 654,
+          "args": [
+            0,
+            0
+          ]
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "script_id": "3904",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 203,
+          "args": [
+            1,
+            0
+          ]
+        }
+      ],
+      "status": "unclosed_open",
+      "note": "script boundary or recall script copy; clear on engine state reset (pending S0 verification)"
+    },
+    {
+      "script_id": "3906",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 372,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 524,
+          "args": [
+            0,
+            0
+          ]
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "script_id": "3907",
+      "fn": "EroMode",
+      "events": [
+        {
+          "row_idx": 310,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 565,
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "row_idx": 929,
+          "args": [
+            1,
+            0
+          ]
+        },
+        {
+          "row_idx": 971,
+          "args": [
+            0,
+            0
+          ]
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "script_id": "5000",
+      "fn": "NevelMode",
+      "events": [
+        {
+          "row_idx": 0,
+          "args": [
+            1
+          ]
+        }
+      ],
+      "status": "system_mode_set"
+    },
+    {
+      "script_id": "5001",
+      "fn": "NevelMode",
+      "events": [
+        {
+          "row_idx": 0,
+          "args": [
+            1
+          ]
+        }
+      ],
+      "status": "system_mode_set"
+    },
+    {
+      "script_id": "5002",
+      "fn": "NevelMode",
+      "events": [
+        {
+          "row_idx": 0,
+          "args": [
+            1
+          ]
+        }
+      ],
+      "status": "system_mode_set"
+    },
+    {
+      "script_id": "5003",
+      "fn": "NevelMode",
+      "events": [
+        {
+          "row_idx": 0,
+          "args": [
+            1
+          ]
+        }
+      ],
+      "status": "system_mode_set"
+    },
+    {
+      "script_id": "5004",
+      "fn": "NevelMode",
+      "events": [
+        {
+          "row_idx": 0,
+          "args": [
+            1
+          ]
+        }
+      ],
+      "status": "system_mode_set"
+    },
+    {
+      "script_id": "5100",
+      "fn": "NevelMode",
+      "events": [
+        {
+          "row_idx": 0,
+          "args": [
+            1
+          ]
+        }
+      ],
+      "status": "system_mode_set"
+    },
+    {
+      "script_id": "5101",
+      "fn": "NevelMode",
+      "events": [
+        {
+          "row_idx": 0,
+          "args": [
+            1
+          ]
+        }
+      ],
+      "status": "system_mode_set"
+    },
+    {
+      "script_id": "5102",
+      "fn": "NevelMode",
+      "events": [
+        {
+          "row_idx": 0,
+          "args": [
+            1
+          ]
+        }
+      ],
+      "status": "system_mode_set"
+    },
+    {
+      "script_id": "5103",
+      "fn": "NevelMode",
+      "events": [
+        {
+          "row_idx": 0,
+          "args": [
+            1
+          ]
+        }
+      ],
+      "status": "system_mode_set"
+    },
+    {
+      "script_id": "5104",
+      "fn": "NevelMode",
+      "events": [
+        {
+          "row_idx": 0,
+          "args": [
+            1
+          ]
+        }
+      ],
+      "status": "system_mode_set"
+    },
+    {
+      "script_id": "LF3",
+      "fn": "NevelMode",
+      "events": [
+        {
+          "row_idx": 6,
+          "args": [
+            0
+          ]
+        },
+        {
+          "row_idx": 25,
+          "args": [
+            1
+          ]
+        }
+      ],
+      "status": "system_mode_set"
+    }
+  ],
+  "unclosed_ero_mode": [
+    "1012_030",
+    "1012_030_2",
+    "3901",
+    "3904"
+  ],
+  "unresolved_poses": [
+    {
+      "pose_id": 1108,
+      "event_count": 22,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1110,
+      "event_count": 53,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1111,
+      "event_count": 28,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1112,
+      "event_count": 8,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1113,
+      "event_count": 34,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1115,
+      "event_count": 18,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1118,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1127,
+      "event_count": 6,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1128,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1203,
+      "event_count": 11,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1204,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1206,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1209,
+      "event_count": 8,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1210,
+      "event_count": 38,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1216,
+      "event_count": 10,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1217,
+      "event_count": 8,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1218,
+      "event_count": 22,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1222,
+      "event_count": 7,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1303,
+      "event_count": 19,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1305,
+      "event_count": 14,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1307,
+      "event_count": 10,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1308,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1311,
+      "event_count": 11,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1314,
+      "event_count": 29,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1319,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1323,
+      "event_count": 6,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 1429,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2111,
+      "event_count": 8,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2112,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2113,
+      "event_count": 23,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2125,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2127,
+      "event_count": 9,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2203,
+      "event_count": 10,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2204,
+      "event_count": 5,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2206,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2212,
+      "event_count": 21,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2213,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2218,
+      "event_count": 32,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2219,
+      "event_count": 13,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2224,
+      "event_count": 7,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2307,
+      "event_count": 20,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2308,
+      "event_count": 8,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2319,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2320,
+      "event_count": 16,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2321,
+      "event_count": 17,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 2322,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 3104,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 3106,
+      "event_count": 7,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 3108,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 3110,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 3113,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 3115,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 3203,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 3204,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 3205,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 3212,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 3217,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 3218,
+      "event_count": 6,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 3219,
+      "event_count": 7,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 3303,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 3305,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 3308,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 3314,
+      "event_count": 5,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 3320,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4113,
+      "event_count": 7,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4118,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4203,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4204,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4205,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4209,
+      "event_count": 8,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4210,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4212,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4216,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4217,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4218,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4219,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4222,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4224,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4303,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4305,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4307,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4311,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4314,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4320,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 4321,
+      "event_count": 5,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5101,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5102,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5104,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5106,
+      "event_count": 7,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5109,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5110,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5113,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5115,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5118,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5124,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5203,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5205,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5210,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5212,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5217,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5219,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5303,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5305,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5307,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5308,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5311,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5314,
+      "event_count": 6,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5320,
+      "event_count": 7,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5321,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5322,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 5323,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6101,
+      "event_count": 45,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6102,
+      "event_count": 5,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6103,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6104,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6105,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6106,
+      "event_count": 13,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6107,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6108,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6109,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6110,
+      "event_count": 5,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6111,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6113,
+      "event_count": 13,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6115,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6118,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6205,
+      "event_count": 11,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6209,
+      "event_count": 6,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6210,
+      "event_count": 6,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6212,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6213,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6216,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6217,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6218,
+      "event_count": 8,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6219,
+      "event_count": 8,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6222,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6303,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6307,
+      "event_count": 9,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6308,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6314,
+      "event_count": 13,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6316,
+      "event_count": 5,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6319,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6320,
+      "event_count": 7,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6321,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 6323,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 7101,
+      "event_count": 8,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 7203,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 7205,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 7219,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 7314,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 7316,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 8106,
+      "event_count": 6,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 8113,
+      "event_count": 11,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 8216,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 8303,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 8321,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 9101,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 9106,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 9113,
+      "event_count": 7,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 9115,
+      "event_count": 11,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 9118,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 9212,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 9216,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 9217,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 9303,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 9305,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 9311,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 9314,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 9320,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 10101,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 10102,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 10106,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 10108,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 10113,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 10115,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 10209,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 10210,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 10217,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 10303,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 10305,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 10307,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 10311,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 11312,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 11315,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 101101,
+      "event_count": 10,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 101102,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 101106,
+      "event_count": 6,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 101110,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 101113,
+      "event_count": 6,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 101115,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 101203,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 101205,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 101212,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 101218,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 101219,
+      "event_count": 3,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 101303,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 101307,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 101311,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 101314,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 102102,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 102106,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 102115,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 102124,
+      "event_count": 4,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 102125,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 102204,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 102205,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 102212,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 102308,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 102316,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 103101,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 103106,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 103108,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 103124,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 103125,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 103212,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 103303,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 103307,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 104115,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 104125,
+      "event_count": 2,
+      "status": "pending_s0_calibration"
+    },
+    {
+      "pose_id": 104212,
+      "event_count": 1,
+      "status": "pending_s0_calibration"
+    }
+  ]
+}
