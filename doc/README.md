@@ -14,6 +14,7 @@
 | 了解 WA2VE 的版本谱系、基线判断与同厂引擎探针实测结论 | [baseline-inference.md](baseline-inference.md) |
 | 了解还原范围分层、差分判定标准、演出接缝与变体共存方案 | [restoration-plan.md](restoration-plan.md) |
 | 查看已实测的 PC / PS3 / STING 静态文件格式与字节布局 | [file-formats.md](file-formats.md) |
+| 查看已实证的引擎运行时机制（派发表、状态机、存档与变量持久化） | [engine-mechanics.md](engine-mechanics.md) |
 | 查看尚未归入专题文档的开放问题与踩坑记录 | [lessons-learned.md](lessons-learned.md) |
 | 查看声明式输入表与数据契约 | [resource/README.md](../resource/README.md) |
 
@@ -27,8 +28,8 @@
 | [baseline-inference.md](baseline-inference.md) | WA2 历史版本谱系、WA2VE 剧本与引擎基线判断、同厂探针（WA1 Steam）实测事实、开源格式线索、预研素材清单。*不写*具体写盘方案 | ✅ 已建立 |
 | [restoration-plan.md](restoration-plan.md) | 还原目标、范围分层、差分形态与语义判定标准、演出接缝治理、原生选项共存方案、阶段路线图与远期待办。*不写*字节级格式定义 | ✅ 已建立 |
 | [lessons-learned.md](lessons-learned.md) | 尚未沉淀到专题文档的待验证项与踩坑台账。问题闭合并沉淀后及时清理 | ✅ 已建立 |
-| [file-formats.md](file-formats.md) | 静态文件格式与字节布局（PC 原版 `KCAP`/`LAC0`/`LSCR`、PS3 `DAR`/`ELZMA`、STING `PCK`/`SDAT`；发售后增补 WA2VE 卷） | ✅ 已建立 |
-| `engine-mechanics.md` | 运行时引擎机制（多语言、脚本执行、图层、成就与存档行为） | ⬜ 待发售后标定 |
+| [file-formats.md](file-formats.md) | 静态文件格式与字节布局（PC 原版 `KCAP`/`LAC0`/`LSCR`、PS3 `DAR`/`ELZMA`、STING `PCK`/`SDAT`/`.mes.bin`；发售后增补 WA2VE 卷） | ✅ 已建立 |
+| [engine-mechanics.md](engine-mechanics.md) | 运行时引擎机制（PC 原版 `WA2.exe` 派发表、`EroMode`/`NevelMode`、持久化分层与存档；发售后增补 WA2VE 卷） | ✅ PC 卷已实证 / WA2VE 卷待 S0 |
 | `acceptance-criteria.md` | 机检基线与全量验收清单 | ⬜ 待进入构建期建档 |
 
 ---

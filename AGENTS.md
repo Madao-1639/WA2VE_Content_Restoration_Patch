@@ -36,7 +36,7 @@
 - 产品总边界、红线、四语/画廊口径或验收闸变更 → 更新 `doc/spec.md`
 - 基线推断、同厂探针与版本谱系变更 → 更新 `doc/baseline-inference.md`
 - 还原范围分层、差分判定标准、接缝与共存方案变更 → 更新 `doc/restoration-plan.md`
-- 已实测或发售后标定的文件格式与引擎机制 → 分别更新 `doc/file-formats.md`、`doc/engine-mechanics.md`（发售后建档）
+- 已实测或发售后标定的文件格式与引擎机制 → 分别更新 `doc/file-formats.md`、`doc/engine-mechanics.md`
 - 新增或修改 `resource/` 输入表 → 更新 `resource/README.md`（表结构、生产者、消费方）
 - 尚未沉淀到专题文档的踩坑与待验证表现 → 记入 `doc/lessons-learned.md`，问题闭合后迁移或清理
 - 文档索引变化 → 同步 `doc/README.md`
@@ -81,5 +81,6 @@
 - [doc/baseline-inference.md](doc/baseline-inference.md) — 还原基线推断与同厂引擎探针结论
 - [doc/restoration-plan.md](doc/restoration-plan.md) — 还原范围、判定标准、接缝与共存方案
 - [doc/file-formats.md](doc/file-formats.md) — PC / PS3 / STING 静态文件格式规范
+- [doc/engine-mechanics.md](doc/engine-mechanics.md) — 引擎运行时机制规范（PC `WA2.exe` 实证 + WA2VE `S0` 槽位）
 - [doc/lessons-learned.md](doc/lessons-learned.md) — 开放问题与未沉淀踩坑台账
 - [resource/README.md](resource/README.md) — 入库表索引与数据契约
