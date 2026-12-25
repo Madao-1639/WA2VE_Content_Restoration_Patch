@@ -20,7 +20,7 @@
 | `variant_routes.json` | 发售后 | 原生选项变体共存表（现场选项落点、一线一变量映射、双线隔离资源） | 人工定案 | 写盘器、变体验收闸 | ⬜ 待发售 |
 | `corpus/cn/` | 发售前/后 | 还原区间中文语料（面向 VE 缺失 H 段的中文覆盖，逐行附日文原文核对） | `script/scope/extract_restore_corpus.py` | `script/checks/check_p2_wrapup.py`、多语言文本构建、内容面闸 | ✅ 已落地（53 剧本 / 785 区间 / 6,216 行；CK 占位符 0） |
 | `pc_restore_asset_manifest.json` | 发售前 | PC 原版还原区间素材闭环清单（3,416 语音存在性 + CG/BG/BGM/SE 归档归属与状态） | `script/scope/build_restore_asset_manifest.py` | `script/checks/check_p2_wrapup.py`、素材写盘与发布前缺失审计 | ✅ 已落地（语音 3,416/3,416，CG/BG 155 事件全解析、BGM/SE 61 事件） |
-| `pc_portrait_state_map.json` | 发售前 | PC `char.pak` 立绘归档与脚本演出指令 / 状态机只读勘察表（`pose_id` 映射、碰撞与未解析集、`EroMode`/`NevelMode` 窗口） | `script/scan/build_pc_portrait_state_map.py` | `script/checks/check_pc_portrait_state_map.py`、发售后 `S0` 引擎标定与跨脚本接缝治理 | ✅ 已落地（只读勘察，未解析项标待 `S0` 实机标定） |
+| `pc_portrait_state_map.json` | 发售前 | PC `char.pak` 立绘归档与脚本演出指令 / 状态机只读勘察表（`pose_id` 映射汇总统计、碰撞与未解析集、`EroMode`/`NevelMode` 窗口；不存 `pose_index` 派生明细） | `script/scan/build_pc_portrait_state_map.py` | `script/checks/check_pc_portrait_state_map.py`、发售后 `S0` 引擎标定与跨脚本接缝治理 | ✅ 已落地（只读勘察，未解析项标待 `S0` 实机标定） |
 
 ---
 
@@ -85,9 +85,10 @@
 
 - **生产者**：`script/scan/build_pc_portrait_state_map.py`（消费只读 PC EE 目录的 `char.pak`、`IC/char.pak` 与 `tmp/pc_ee_timeline.json`；EE 目录经 `--ee-dir` 或环境变量 `WA2_ORIG_DIR` 注入，时间线经 `--pc-timeline` 注入；幂等复跑，不修改任何只读基线）。
 - **消费方**：`script/checks/check_pc_portrait_state_map.py` 自动化验收闸；发售后 `S0` 引擎标定、立绘接缝清场/恢复与跨脚本演出状态迁移。
-- **顶层字段**：`schema`（`wa2_pc_portrait_state_map/v1`）、`meta`（`generator`、`inputs`、`counts`、`status_definitions`、`field_notes`）、`char_archive`（归档成员、命名规则、前缀分组与 `pose_id` 映射统计）、`commands`（`C`/`CW`/`CR`/`CRW` 参数形态与引用统计）、`mode_windows[]`（`EroMode`/`NevelMode` 逐剧本事件序列）与 `unresolved_poses[]`（未命中 `char.pak` 的 `pose_id` 清单）。
+- **顶层字段**：`schema`（`wa2_pc_portrait_state_map/v1`）、`meta`（`generator`、`inputs`、`counts`、`status_definitions`、`field_notes`）、`char_archive`（归档成员、命名规则、前缀分组与 `pose_id` 汇总统计）、`commands`（`C`/`CW`/`CR`/`CRW` 参数形态与引用统计）、`mode_windows[]`（`EroMode`/`NevelMode` 逐剧本事件序列）与 `unresolved_poses[]`（未命中 `char.pak` 的 `pose_id` 清单）。
 - **命名与映射口径**：`char.pak` 成员为 `^[a-z]{3}\d{6}\.tga$`（前 3 位角色前缀 + 6 位数字）；`C`/`CW` 的第 2 参数 `pose_id` 等于该 6 位数字的整数值。多个角色前缀可能共用同一 `pose_id`（碰撞），需结合脚本上下文与 `S0` 实机标定收敛；未命中项严禁猜测补全，统一标 `pending_s0_calibration`。
 - **数据约束**：`char_archive` 计数与 `pc_restore_asset_manifest.json` 的 `archive_inventory` 一致；`commands` 事件数与 `pc_ee_timeline.json` 的 `media_events` 严格一致；`mode_windows` 覆盖全部 `EroMode`/`NevelMode` 事件，未闭合的 `EroMode` 开态单独汇总到 `unclosed_ero_mode` 并说明待 `S0` 核实；全表零本机绝对路径。
+- **不存派生缓存**：`pose_index`（`pose_id` → TGA 文件名列表）可由只读 `char.pak` 实时重建，不作为静态明细入库；表内仅保留 `pose_keys_count`、`pose_collision_keys`、`prefix_groups` 与 `unresolved_poses` 等汇总与判定项。
 
 ---
 

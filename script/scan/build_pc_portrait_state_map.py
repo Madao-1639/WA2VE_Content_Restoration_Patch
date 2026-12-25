@@ -35,13 +35,15 @@ MODE_FNS = ("EroMode", "NevelMode")
 FN_OP = {"C": 154, "CW": 155, "CR": 156, "CRW": 157, "EroMode": 221, "NevelMode": 220}
 
 
-def scan_archive(path: Path) -> dict[str, Any]:
+def scan_archive(path: Path) -> tuple[dict[str, Any], set[int]]:
+    """Return archive summary plus in-memory pose key set (derived detail not stored)."""
     with KcapArchive(path) as archive:
         names = [entry.name for entry in archive.entries]
     tga = [n for n in names if n.lower().endswith(".tga")]
     non_tga = sorted(n for n in names if not n.lower().endswith(".tga"))
     prefix_groups: Counter[str] = Counter()
-    pose_index: dict[int, list[str]] = defaultdict(list)
+    pose_keys: set[int] = set()
+    collided_poses: set[int] = set()
     malformed: list[str] = []
     for raw in tga:
         m = TGA_NAME_RE.match(raw.lower())
@@ -49,15 +51,20 @@ def scan_archive(path: Path) -> dict[str, Any]:
             malformed.append(raw)
             continue
         prefix_groups[m.group(1)] += 1
-        pose_index[int(m.group(2))].append(raw.lower())
-    return {
+        pose = int(m.group(2))
+        if pose in pose_keys:
+            collided_poses.add(pose)
+        pose_keys.add(pose)
+    summary = {
         "entries": len(names),
         "tga_count": len(tga),
         "non_tga": non_tga,
         "prefix_groups": dict(sorted(prefix_groups.items(), key=lambda kv: (-kv[1], kv[0]))),
-        "pose_index": {str(k): sorted(pose_index[k]) for k in sorted(pose_index)},
+        "pose_keys_count": len(pose_keys),
+        "pose_collision_keys": len(collided_poses),
         "malformed_tga_names": sorted(malformed),
     }
+    return summary, pose_keys
 
 
 def main() -> int:
@@ -85,8 +92,8 @@ def main() -> int:
         print(f"ERROR: missing PC timeline: {timeline_path}", file=sys.stderr)
         return 2
 
-    main_char = scan_archive(ee_dir / "char.pak")
-    ic_char = scan_archive(ee_dir / "IC/char.pak")
+    main_char, pose_keys = scan_archive(ee_dir / "char.pak")
+    ic_char, _ = scan_archive(ee_dir / "IC/char.pak")
     timeline = json.loads(timeline_path.read_text(encoding="utf-8"))
 
     fn_shape: dict[str, Counter[str]] = defaultdict(Counter)
@@ -136,14 +143,12 @@ def main() -> int:
                 entry["status"] = "system_mode_set"
             mode_windows.append(entry)
 
-    pose_index = main_char["pose_index"]
-    matched_events = sum(cnt for pose, cnt in pose_refs.items() if str(pose) in pose_index)
+    matched_events = sum(cnt for pose, cnt in pose_refs.items() if pose in pose_keys)
     total_pose_events = sum(pose_refs.values())
-    collision_keys = sum(1 for files in pose_index.values() if len(files) > 1)
     unresolved = [
         {"pose_id": pose, "event_count": cnt, "status": "pending_s0_calibration"}
         for pose, cnt in sorted(pose_refs.items())
-        if str(pose) not in pose_index
+        if pose not in pose_keys
     ]
 
     payload = {
@@ -160,14 +165,14 @@ def main() -> int:
                 "tga_main": main_char["tga_count"],
                 "tga_ic": ic_char["tga_count"],
                 "prefix_groups_main": len(main_char["prefix_groups"]),
-                "pose_keys_main": len(pose_index),
-                "pose_collision_keys": collision_keys,
+                "pose_keys_main": len(pose_keys),
+                "pose_collision_keys": main_char["pose_collision_keys"],
                 "sprite_events_total": sum(fn_count[f] for f in SPRITE_FNS),
                 "pose_ref_events": total_pose_events,
                 "pose_matched_events": matched_events,
                 "pose_match_rate": round(matched_events / total_pose_events, 6) if total_pose_events else 0.0,
                 "unique_poses": len(pose_refs),
-                "pose_keys_referenced": sum(1 for p in pose_refs if str(p) in pose_index),
+                "pose_keys_referenced": sum(1 for p in pose_refs if p in pose_keys),
                 "unresolved_pose_count": len(unresolved),
                 "mode_events_total": sum(fn_count[f] for f in MODE_FNS),
                 "ero_mode_events": fn_count["EroMode"],
@@ -184,7 +189,7 @@ def main() -> int:
             "field_notes": {
                 "pose_id_rule": "C/CW arg[1] equals int(6-digit numeric field) of <prefix3><digits6>.tga",
                 "collision": "multiple character prefixes may share one pose_id; disambiguation requires script context and S0 verification",
-                "char_archive_note": "IC/char.pak is included for completeness; pose_index is built from char.pak only",
+                "char_archive_note": "IC/char.pak is included for completeness; pose_index (pose_id -> TGA names) is derived from char.pak on demand and not stored in resource/ (no derived cache)",
             },
         },
         "char_archive": {

@@ -5,7 +5,7 @@ Usage:
 
 Checks (tracked resource files only, no tmp/ dependency):
 1. archive entry counts match resource/pc_restore_asset_manifest.json inventory;
-   all TGA names obey ^[a-z]{3}\\d{6}\\.tga$ and pose_index equals int(digits6).
+   prefix_groups cover all TGA names and no pose_index derived cache is stored.
 2. command event counts and arg shapes are self-consistent with meta.counts;
    C/CW pose references partition exactly into matched and unresolved_poses.
 3. mode_windows cover all EroMode/NevelMode events; unclosed_ero_mode matches
@@ -18,7 +18,6 @@ import json
 from pathlib import Path
 import re
 import sys
-from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 MAP = ROOT / "resource" / "pc_portrait_state_map.json"
@@ -30,7 +29,6 @@ LOCAL_PATH_PATTERNS = [
     (r"(?i)[\\/]Users[\\/]", "user home path"),
     (r"(?i)/home/", "unix home path"),
 ]
-NAME_RE = re.compile(r"^([a-z]{3})(\d{6})\.tga$")
 SPRITE_FNS = ("C", "CW", "CR", "CRW")
 MODE_FNS = ("EroMode", "NevelMode")
 
@@ -81,27 +79,24 @@ def main() -> int:
             fail(f"{label}: count mismatch with meta.counts")
 
     main_archive = archives["char.pak"]
-    pose_index = main_archive["pose_index"]
-    if len(pose_index) != counts["pose_keys_main"]:
+    if main_archive["pose_keys_count"] != counts["pose_keys_main"]:
         fail("pose_keys_main mismatch")
-    if sum(len(v) for v in pose_index.values()) != main_archive["tga_count"]:
-        fail("pose_index does not cover all main TGA members")
-    collisions = 0
-    prefix_groups: dict[str, int] = {}
-    for key, files in pose_index.items():
-        if not is_int(int(key)) or str(int(key)) != key:
-            fail(f"invalid pose key {key!r}")
-        if len(files) > 1:
-            collisions += 1
-        for name in files:
-            m = NAME_RE.match(name)
-            if not m or int(m.group(2)) != int(key):
-                fail(f"pose_index mismatch: {key} -> {name}")
-            prefix_groups[m.group(1)] = prefix_groups.get(m.group(1), 0) + 1
-    if collisions != counts["pose_collision_keys"]:
+    if main_archive["pose_collision_keys"] != counts["pose_collision_keys"]:
         fail("pose_collision_keys mismatch")
-    if prefix_groups != main_archive["prefix_groups"]:
-        fail("prefix_groups mismatch with pose_index")
+    if any("pose_index" in a for a in archives.values()):
+        fail("pose_index derived cache must not be stored in resource/")
+    prefix_groups: dict[str, int] = {}
+    for label, a in archives.items():
+        pg = a["prefix_groups"]
+        if sum(pg.values()) != a["tga_count"]:
+            fail(f"{label}: prefix_groups sum != tga_count")
+        for prefix, cnt in pg.items():
+            if not re.fullmatch(r"[a-z]{3}", prefix) or not is_int(cnt) or cnt <= 0:
+                fail(f"{label}: invalid prefix group {prefix!r}")
+        if any(n.lower().endswith(".tga") for n in a["non_tga"]):
+            fail(f"{label}: TGA member listed in non_tga")
+        if label == "char.pak":
+            prefix_groups = pg
     if len(prefix_groups) != counts["prefix_groups_main"]:
         fail("prefix_groups_main mismatch")
 
@@ -121,14 +116,14 @@ def main() -> int:
     unresolved_ids = {item["pose_id"] for item in unresolved}
     if len(unresolved) != counts["unresolved_pose_count"] or len(unresolved_ids) != len(unresolved):
         fail("unresolved_poses duplicate or count mismatch")
-    if unresolved_ids & set(pose_index.keys()):
-        fail("unresolved_poses intersects pose_index")
     if commands["C"]["event_count"] + commands["CW"]["event_count"] != counts["pose_ref_events"]:
         fail("pose_ref_events mismatch")
+    if sum(item["event_count"] for item in unresolved) + counts["pose_matched_events"] != counts["pose_ref_events"]:
+        fail("pose ref events do not partition into matched + unresolved")
     if counts["pose_keys_referenced"] + len(unresolved_ids) != counts["unique_poses"]:
         fail("unique_poses mismatch")
-    if counts["pose_keys_referenced"] > len(pose_index):
-        fail("pose_keys_referenced exceeds pose_index")
+    if counts["pose_keys_referenced"] > counts["pose_keys_main"]:
+        fail("pose_keys_referenced exceeds pose_keys_main")
 
     windows = data["mode_windows"]
     ero_events = sum(len(w["events"]) for w in windows if w["fn"] == "EroMode")
@@ -152,7 +147,7 @@ def main() -> int:
 
     print("schema:", data["schema"])
     print("char.pak:", main_archive["entries"], "entries /", main_archive["tga_count"], "TGA /",
-          len(pose_index), "pose keys /", collisions, "collisions")
+          counts["pose_keys_main"], "pose keys /", counts["pose_collision_keys"], "collisions")
     print("sprite events:", sprite_total, "| pose refs:", counts["pose_ref_events"],
           "| unresolved poses:", len(unresolved))
     print("mode events:", ero_events, "EroMode +", nevel_events, "NevelMode | unclosed:",
