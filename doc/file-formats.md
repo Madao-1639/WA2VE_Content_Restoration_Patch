@@ -96,7 +96,7 @@ Little-Endian 布局：
 
 ## 三、STING / AQUAPLUS 现代移植引擎（探针：《WHITE ALBUM》Steam 版）✅
 
-只读解析库：`tool/stingpck.py`（纯 Python 标准库，自动兼容三代段头宽度与大小端）。
+只读解析库：`tool/stingpck.py`（纯 Python 标准库，自动兼容三代段头宽度与大小端）；脚本流解析：`tool/stingmes.py`（纯 Python 标准库，仅覆盖已实证的文本行记录、控制码与指令段切分）。
 
 ### 1. `Filename` + `Pack` 容器（`*.pck` 与 `Script.sdat`）
 
@@ -115,5 +115,14 @@ Little-Endian 布局：
 
 - **跨语言共享区**：`Data/Game/BG.pck`（290 `.tex`）、`Voice.pck`（13,769 `.voice`）、`MP/C.pck`（101 个嵌套 `.pck`，Motion Portrait）。
 - **语言隔离区（`Data/Game/ENG/`）**：
-  - `Script.sdat`（20B 头 PCK，1,107 成员 = 1,106 个 `P*.mes.bin` + 1 个 `.flag`）：内部 `.mes.bin` 为紧凑二进制指令流 + 明文 UTF-8/ASCII 对白字符串（无加密）。
+  - `Script.sdat`（20B 头 PCK，1,107 成员 = 1,106 个 `P*.mes.bin` + 1 个 `.flag`）：内部 `.mes.bin` 为紧凑二进制指令流 + 明文 UTF-8/ASCII 对白字符串（无加密），详见下节。
   - `Font.pck`（3 个 `.fnt`）、全部界面 `*.tex`（16B 魔数 `"Texture         "`）、带字幕 `*.movie`（标准 MP4 `ftypisom`，FFmpeg 解码）。
+
+### 3. `P*.mes.bin` 文本行记录与指令段切分
+
+只读解析库：`tool/stingmes.py`（与 `tool/stingpck.py` 成套，纯 Python 标准库，支持 `--sdat <Script.sdat>` 与 `--mes <单文件>` 输出字节布局摘要）。
+
+- **已实证的文本行记录（8 字节头 + 双 NUL 终止文本）**：`0x0f + u16 msg_id (LE，可跳号) + byte[5] header_flags + UTF-8 文本 + 0x0000`。`header_flags[0]` 恒 `0x00`；文本记录之外的字节归入非文本指令段（位于相邻文本行之间及文件首尾）。`msg_id` 是脚本内消息编号而非行序号。
+- **未证实字段口径**：`header_flags` 内部的 `param` / `attr` 字段划分与语义、以及非文本指令段的 opcode 操作数均标「待 `S0` 标定」，不猜测、不下语义定案。
+- **繁中 `CHN/Script.sdat` 统计摘要**：1,107 成员（1,106 `.mes.bin` + 1 `Script.flag`），`.mes.bin` 总 3,327,565 B；解析出 46,935 条文本行、覆盖 1,066 个文件；控制码 `\k` 5,356 行、`\n` 3,970 行；`header_flags` 最常见 `00 00 00 00 00`（4,255 行）、`00 00 01 00 00`（2,765 行）、`00 00 02 00 00`（2,475 行）；非文本指令段首字节 `0x41` 41,535 次、`0x11` 1,089 次（≈每文件 1 次文件头），前 2 字节 `41 00` 41,535 次、`11 01` 1,089 次。
+- **范围边界**：WA1 属同厂探针而非目标游戏，全量勘察大表不入库 `resource/`，仅在此保留字节布局与统计摘要；跨语言 `Script.sdat` 对照（改写 UTF-8 文本长度后的偏移表重定基、`msg_id` / `header_flags` 跨语言恒等性）待合并后由维护方以 `ENG/Script.sdat` 实机对拍。
